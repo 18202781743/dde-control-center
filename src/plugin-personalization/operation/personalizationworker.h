@@ -33,6 +33,7 @@ public:
     void refreshTheme();
     void refreshFont();
     bool checkWallpaperLockStatus();
+    QString activeColors() const;
 
 public Q_SLOTS:
     void setDiabledCompactToTitleHeight();
@@ -67,6 +68,7 @@ public Q_SLOTS:
     virtual void setActiveColor(const QString &hexColor);
     virtual void setWindowRadius(int radius);
     virtual void setTitleBarHeight(int value);
+    virtual void setGlobalMenu(bool value);
     virtual void setGlobalTheme(const QString &themeId);
     virtual void setAppearanceTheme(const QString &id, bool keepAuto = false);
     virtual void setIconTheme(const QString &id);
@@ -77,6 +79,7 @@ public Q_SLOTS:
 
 signals:
     void personalizationChanged(const QString &propertyName, const QString &value);
+    void wallpaperListReady();
 
 private Q_SLOTS:
     void FontSizeChanged(const double value) const;

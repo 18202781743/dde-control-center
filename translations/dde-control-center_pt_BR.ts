@@ -35,7 +35,7 @@
     </message>
     <message>
         <source>done</source>
-        <translation>Feito</translation>
+        <translation>Concluído</translation>
     </message>
     <message>
         <source>Group name</source>
@@ -148,11 +148,11 @@
     </message>
     <message>
         <source>I have read and agree to the</source>
-        <translation>Li e concordo com os termos</translation>
+        <translation>Li e concordo com o</translation>
     </message>
     <message>
         <source>Disclaimer</source>
-        <translation>Isenção de responsabilidade</translation>
+        <translation>Aviso legal</translation>
     </message>
     <message>
         <source>Next</source>
@@ -164,11 +164,11 @@
     </message>
     <message>
         <source>Failed to enroll your face</source>
-        <translation>Falha ao cadastrar seu rosto</translation>
+        <translation>Falha ao cadastrar o rosto</translation>
     </message>
     <message>
         <source>Done</source>
-        <translation>Feito</translation>
+        <translation>Concluído</translation>
     </message>
     <message>
         <source>Cancel</source>
@@ -176,17 +176,17 @@
     </message>
     <message>
         <source>Retry Enroll</source>
-        <translation>Tentar cadastrar seu rosto novamente</translation>
+        <translation>Tentar novamente</translation>
     </message>
     <message>
         <source>Face recognition does not support liveness detection, and the verification method may carry risks.
 To ensure successful entry:
 1. Keep your facial features clearly visible and do not cover them (hats, sunglasses, masks, etc.).
 2. Ensure sufficient lighting and avoid direct sunlight.</source>
-        <translation>O reconhecimento facial não possui detecção de vivacidade, e o método de verificação pode apresentar riscos.
-Para garantir o acesso:
-1. Mantenha o rosto visível e não o cubra (chapéus, óculos escuros, máscaras e etc.).
-2. Garanta boa iluminação e evite luz solar direta.</translation>
+        <translation>O reconhecimento facial não oferece detecção de vivacidade, e esse método de autenticação pode apresentar riscos.
+Para garantir o reconhecimento:
+1. Mantenha o rosto totalmente visível, sem cobri-lo com acessórios (chapéus, óculos escuros, máscaras e etc.).
+2. Certifique-se de que o ambiente esteja bem iluminado e evite a luz solar direta.</translation>
     </message>
     <message>
         <source>&quot;Biometric authentication&quot; is a function for user identity authentication provided by UnionTech Software Technology Co., Ltd. Through &quot;biometric authentication&quot;, the biometric data collected will be compared with that stored in the device, and the user identity will be verified based on the comparison result.
@@ -213,19 +213,19 @@ A UnionTech Software Technology Ltda. está comprometida em pesquisar e melhorar
     </message>
     <message>
         <source>Enroll Finger</source>
-        <translation>Cadastrar biometria</translation>
+        <translation>Cadastrar impressão digital</translation>
     </message>
     <message>
         <source>Place the finger to be entered into the fingerprint sensor and move it from bottom to top. After completing the action, please lift your finger.</source>
-        <translation>Coloque o dedo que será usado no sensor de impressão digital e mova-o de baixo para cima. Após concluir a ação, levante o dedo.</translation>
+        <translation>Posicione o dedo a ser cadastrado sobre o leitor de digitais e mova-o conforme as orientações.</translation>
     </message>
     <message>
         <source>I have read and agree to the</source>
-        <translation>Li e concordo com os termos</translation>
+        <translation>Li e concordo com o</translation>
     </message>
     <message>
         <source>Disclaimer</source>
-        <translation>Isenção de responsabilidade</translation>
+        <translation>Aviso legal</translation>
     </message>
     <message>
         <source>Next</source>
@@ -233,7 +233,7 @@ A UnionTech Software Technology Ltda. está comprometida em pesquisar e melhorar
     </message>
     <message>
         <source>Retry Enroll</source>
-        <translation>Tentar cadastrar biometria novamente</translation>
+        <translation>Tentar novamente</translation>
     </message>
     <message>
         <source>&quot;Biometric authentication&quot; is a function for user identity authentication provided by UnionTech Software Technology Co., Ltd. Through &quot;biometric authentication&quot;, the biometric data collected will be compared with that stored in the device, and the user identity will be verified based on the comparison result.
@@ -252,7 +252,7 @@ UnionTech Software Technology Co., Ltd. is committed to research and improve the
     </message>
     <message>
         <source>I have read and agree to the</source>
-        <translation>Li e concordo com os</translation>
+        <translation>Li e concordo com o</translation>
     </message>
     <message>
         <source>Disclaimer</source>
@@ -272,7 +272,7 @@ UnionTech Software Technology Co., Ltd. is committed to research and improve the
     </message>
     <message>
         <source>Retry Enroll</source>
-        <translation>Tentar cadastrar novamente</translation>
+        <translation>Tentar novamente</translation>
     </message>
     <message>
         <source>Iris enrolled</source>
@@ -303,22 +303,26 @@ A UnionTech Software Technology Ltda. está comprometida em pesquisar e melhorar
     <name>Authentication</name>
     <message>
         <source>Biometric Authentication</source>
-        <translation>Autenticação biométrica</translation>
+        <translation>Biometria</translation>
     </message>
 </context>
 <context>
     <name>AuthenticationMain</name>
     <message>
+        <source>Automatically unlock and enter the desktop after successful face recognition</source>
+        <translation>Desbloquear automaticamente e acessar a área de trabalho após o reconhecimento facial bem-sucedido</translation>
+    </message>
+    <message>
         <source>Biometric Authentication</source>
-        <translation>Autenticação biométrica</translation>
+        <translation>Biometria</translation>
     </message>
     <message>
         <source>Face</source>
-        <translation>Rosto</translation>
+        <translation>Facial</translation>
     </message>
     <message>
         <source>Up to 5 facial data can be entered</source>
-        <translation>É possível cadastrar até 5 dados faciais</translation>
+        <translation>É possível cadastrar até 5 rostos</translation>
     </message>
     <message>
         <source>Fingerprint</source>
@@ -326,7 +330,7 @@ A UnionTech Software Technology Ltda. está comprometida em pesquisar e melhorar
     </message>
     <message>
         <source>Identifying user identity through scanning fingerprints</source>
-        <translation>Identificando o usuário por meio da leitura de impressões digitais</translation>
+        <translation>Identificação do usuário por meio da leitura de impressões digitais</translation>
     </message>
     <message>
         <source>Iris</source>
@@ -354,7 +358,7 @@ A UnionTech Software Technology Ltda. está comprometida em pesquisar e melhorar
     </message>
     <message>
         <source>Add a new %1 ...</source>
-        <translation>Adicionar um novo %1 ...</translation>
+        <translation>Adicionar um(a) novo(a) %1...</translation>
     </message>
 </context>
 <context>
@@ -536,28 +540,6 @@ A UnionTech Software Technology Ltda. está comprometida em pesquisar e melhorar
     </message>
 </context>
 <context>
-    <name>BluetoothAdapterItem</name>
-    <message>
-        <source>My Devices</source>
-        <translation>Meus Dispositivos</translation>
-    </message>
-</context>
-<context>
-    <name>BluetoothApplet</name>
-    <message>
-        <source>Bluetooth settings</source>
-        <translation>Configurações de Bluetooth</translation>
-    </message>
-    <message>
-        <source>Disable [Airplane Mode](#) first if you want to connect to a Bluetooth</source>
-        <translation>Desative o [Modo Avião](#) antes de conectar ao Bluetooth</translation>
-    </message>
-    <message>
-        <source>Turned off</source>
-        <translation>Desligado</translation>
-    </message>
-</context>
-<context>
     <name>BluetoothCtl</name>
     <message>
         <source>Edit</source>
@@ -589,56 +571,6 @@ A UnionTech Software Technology Ltda. está comprometida em pesquisar e melhorar
     <message>
         <source>Not connected</source>
         <translation>Desconectado</translation>
-    </message>
-</context>
-<context>
-    <name>BluetoothItem</name>
-    <message>
-        <source>Bluetooth</source>
-        <translation>Bluetooth</translation>
-    </message>
-    <message>
-        <source>Turn off</source>
-        <translation>Desativar</translation>
-    </message>
-    <message>
-        <source>Turn on</source>
-        <translation>Ativar</translation>
-    </message>
-    <message>
-        <source>Bluetooth settings</source>
-        <translation>Configurações de Bluetooth</translation>
-    </message>
-    <message>
-        <source>%1 connected</source>
-        <translation>%1 conectado</translation>
-    </message>
-    <message>
-        <source>Connected %1</source>
-        <translation>Conectado %1</translation>
-    </message>
-    <message>
-        <source>Connecting...</source>
-        <translation>Conectando...</translation>
-    </message>
-    <message>
-        <source>Not connected</source>
-        <translation>Desconectado</translation>
-    </message>
-    <message>
-        <source>Turned off</source>
-        <translation>Desativado</translation>
-    </message>
-    <message>
-        <source>Off</source>
-        <translation>Desligado</translation>
-    </message>
-</context>
-<context>
-    <name>BluetoothPlugin</name>
-    <message>
-        <source>Bluetooth</source>
-        <translation>Bluetooth</translation>
     </message>
 </context>
 <context>
@@ -709,7 +641,7 @@ A UnionTech Software Technology Ltda. está comprometida em pesquisar e melhorar
     </message>
     <message>
         <source>Repeat password:</source>
-        <translation>Repetir senha:</translation>
+        <translation>Confirmar senha:</translation>
     </message>
     <message>
         <source>Cancel</source>
@@ -726,31 +658,6 @@ A UnionTech Software Technology Ltda. está comprometida em pesquisar e melhorar
     <message>
         <source>Adjust the size of the logo animation on the system startup interface</source>
         <translation>Ajuste o tamanho do logotipo na interface de inicialização do sistema</translation>
-    </message>
-</context>
-<context>
-    <name>BrightnessApplet</name>
-    <message>
-        <source>Brightness</source>
-        <translation>Brilho</translation>
-    </message>
-    <message>
-        <source>Display settings</source>
-        <translation>Configurações de exibição</translation>
-    </message>
-</context>
-<context>
-    <name>BrightnessItem</name>
-    <message>
-        <source>Display settings</source>
-        <translation>Configurações de exibição</translation>
-    </message>
-</context>
-<context>
-    <name>BrightnessPlugin</name>
-    <message>
-        <source>Brightness</source>
-        <translation>Brilho</translation>
     </message>
 </context>
 <context>
@@ -804,7 +711,7 @@ A UnionTech Software Technology Ltda. está comprometida em pesquisar e melhorar
     </message>
     <message>
         <source>Scan failed</source>
-        <translation>A leitura falhou</translation>
+        <translation>A leitura da impressão digital falhou</translation>
     </message>
     <message>
         <source>The fingerprint already exists</source>
@@ -820,7 +727,7 @@ A UnionTech Software Technology Ltda. está comprometida em pesquisar e melhorar
     </message>
     <message>
         <source>Scan suspended</source>
-        <translation>Leitura suspensa</translation>
+        <translation>Leitura interrompida</translation>
     </message>
     <message>
         <source>Cannot recognize</source>
@@ -1098,7 +1005,7 @@ A UnionTech Software Technology Ltda. está comprometida em pesquisar e melhorar
     </message>
     <message>
         <source>The Disclaimer of Developer Mode</source>
-        <translation>Isenção de responsabilidade do modo de desenvolvedor</translation>
+        <translation>Aviso legal do modo de desenvolvedor</translation>
     </message>
     <message>
         <source>Agree and Request Root Access</source>
@@ -1189,6 +1096,11 @@ A UnionTech Software Technology Ltda. está comprometida em pesquisar e melhorar
     <message>
         <source>Full name cannot contain colons</source>
         <translation>O nome completo não pode conter &quot;:&quot;</translation>
+    </message>
+
+    <message>
+        <source>Set Up Security Questions for Password Reset</source>
+        <translation>Configurar perguntas de segurança para redefinir a senha</translation>
     </message>
 </context>
 <context>
@@ -1811,13 +1723,6 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
 </context>
 <context>
-    <name>DeviceControlWidget</name>
-    <message>
-        <source>Other Devices</source>
-        <translation>Outros dispositivos</translation>
-    </message>
-</context>
-<context>
     <name>DisclaimerControl</name>
     <message>
         <source>Disclaimer</source>
@@ -2061,7 +1966,7 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     <name>DockMain</name>
     <message>
         <source>Dock</source>
-        <translation>Fixar no dock</translation>
+        <translation>Fixar na dock</translation>
     </message>
     <message>
         <source>Mode</source>
@@ -2077,7 +1982,7 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
     <message>
         <source>Dock size</source>
-        <translation>Tamanho do dock</translation>
+        <translation>Tamanho da dock</translation>
     </message>
     <message>
         <source>Small</source>
@@ -2145,7 +2050,7 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
     <message>
         <source>Select which icons appear in the Dock</source>
-        <translation>Selecione quais ícones aparecem no dock</translation>
+        <translation>Selecione quais ícones aparecem na dock</translation>
     </message>
     <message>
         <source>Lock the Dock</source>
@@ -2169,100 +2074,6 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     <message>
         <source>Confirm</source>
         <translation>Confirmar</translation>
-    </message>
-</context>
-<context>
-    <name>EyeComfortModeItem</name>
-    <message>
-        <source>Eye Comfort</source>
-        <translation>Conforto ocular</translation>
-    </message>
-    <message>
-        <source>Display settings</source>
-        <translation>Configurações de exibição</translation>
-    </message>
-    <message>
-        <source>Eye comfort</source>
-        <translation>Conforto ocular</translation>
-    </message>
-    <message>
-        <source>Theme</source>
-        <translation>Tema</translation>
-    </message>
-    <message>
-        <source>On</source>
-        <translation>Ligado</translation>
-    </message>
-    <message>
-        <source>Off</source>
-        <translation>Desligado</translation>
-    </message>
-    <message>
-        <source>Light</source>
-        <translation>Tema claro</translation>
-    </message>
-    <message>
-        <source>Dark</source>
-        <translation>Tema escuro</translation>
-    </message>
-    <message>
-        <source>Auto</source>
-        <translation>Automático</translation>
-    </message>
-    <message>
-        <source>Disable eye comfort</source>
-        <translation>Desativar conforto ocular</translation>
-    </message>
-    <message>
-        <source>Enable eye comfort</source>
-        <translation>Ativar conforto ocular</translation>
-    </message>
-    <message>
-        <source>Display Settings</source>
-        <translation>Configurações de exibição</translation>
-    </message>
-    <message>
-        <source>Eye comfort enabled</source>
-        <translation>Conforto ocular ativado</translation>
-    </message>
-    <message>
-        <source>Eye comfort disabled</source>
-        <translation>Conforto ocular desativado</translation>
-    </message>
-    <message>
-        <source>Theme: Light</source>
-        <translation>Tema: Claro</translation>
-    </message>
-    <message>
-        <source>Theme: Dark</source>
-        <translation>Tema: Escuro</translation>
-    </message>
-    <message>
-        <source>Theme: Auto</source>
-        <translation>Tema: Automático</translation>
-    </message>
-    <message>
-        <source>Visual effect</source>
-        <translation>Efeitos visuais</translation>
-    </message>
-</context>
-<context>
-    <name>EyeComfortmodeApplet</name>
-    <message>
-        <source>Light</source>
-        <translation>Tema claro</translation>
-    </message>
-    <message>
-        <source>Dark</source>
-        <translation>Tema escuro</translation>
-    </message>
-    <message>
-        <source>Auto</source>
-        <translation>Automático</translation>
-    </message>
-    <message>
-        <source>Theme</source>
-        <translation>Tema</translation>
     </message>
 </context>
 <context>
@@ -2387,11 +2198,11 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
     <message>
         <source>Device idle power saving</source>
-        <translation>Economia de energia com o dispositivo ocioso</translation>
+        <translation>Economia de energia em modo ocioso</translation>
     </message>
     <message>
-        <source>Reduce the power consumption of idle USB, PCIe and SATA storage devices when using battery to extend battery life. May affect device response speed or stability.</source>
-        <translation type="unfinished"/>
+        <source>Reduce power consumption of some idle USB, PCIe, and SATA storage devices when running on battery to extend battery life. May affect device responsiveness or stability.</source>
+        <translation>Reduz o consumo de energia de alguns dispositivos USB, PCIe e SATA inativos quando o computador estiver usando a bateria, prolongando sua duração. Isso pode afetar o tempo de resposta ou a estabilidade dos dispositivos.</translation>
     </message>
 </context>
 <context>
@@ -2484,7 +2295,7 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
     <message>
         <source>done</source>
-        <translation>Feito</translation>
+        <translation>Concluído</translation>
     </message>
     <message>
         <source>edit</source>
@@ -2542,7 +2353,7 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     <name>LoginMethod</name>
     <message>
         <source>Login method</source>
-        <translation>Método de login</translation>
+        <translation>Métodos de autenticação</translation>
     </message>
     <message>
         <source>Password, wechat, biometric authentication, security key</source>
@@ -2567,6 +2378,19 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     <message>
         <source>Reset password</source>
         <translation>Redefinir senha</translation>
+    </message>
+
+    <message>
+        <source>Password Reset Settings</source>
+        <translation>Configurações de redefinição de senha</translation>
+    </message>
+    <message>
+        <source>For logging in when you forget your password</source>
+        <translation>Para fazer login caso esqueça sua senha</translation>
+    </message>
+    <message>
+        <source>Settings</source>
+        <translation>Configurações</translation>
     </message>
 </context>
 <context>
@@ -2606,17 +2430,11 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
         <source>Input Device</source>
         <translation>Dispositivo de entrada</translation>
     </message>
-</context>
-<context>
-    <name>MonitorItemWidget</name>
     <message>
-        <source>Connecting</source>
-        <translation>Conectando</translation>
+        <source>Intelligent Noise Reduction</source>
+        <translation>Redução inteligente de ruído</translation>
     </message>
-    <message>
-        <source>Cancel</source>
-        <translation>Cancelar</translation>
-    </message>
+
 </context>
 <context>
     <name>Mouse</name>
@@ -2866,7 +2684,7 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
     <message>
         <source>Repeat Password</source>
-        <translation>Repetir senha</translation>
+        <translation>Confirmar senha</translation>
     </message>
     <message>
         <source>Password hint</source>
@@ -3020,14 +2838,7 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
     <message>
         <source>Select which icons appear in the Dock</source>
-        <translation>Selecione quais ícones devem aparecer no dock</translation>
-    </message>
-</context>
-<context>
-    <name>PluginItemWidget</name>
-    <message>
-        <source>Disconnect</source>
-        <translation>Desconectar</translation>
+        <translation>Selecione quais ícones devem aparecer na dock</translation>
     </message>
 </context>
 <context>
@@ -3319,6 +3130,70 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
         <comment>Language and region name, e.g. Chinese (China)</comment>
         <translation>%1 (%2)</translation>
     </message>
+    <message>
+        <source>What is the name of the city where you were born?</source>
+        <translation>Em qual cidade você nasceu?</translation>
+    </message>
+    <message>
+        <source>What is the name of your alma mater?</source>
+        <translation>Em qual escola você estudou?</translation>
+    </message>
+    <message>
+        <source>Who is the person you love the most?</source>
+        <translation>Quem é a pessoa que você mais ama?</translation>
+    </message>
+    <message>
+        <source>What is your favorite animal?</source>
+        <translation>Qual é o seu animal favorito?</translation>
+    </message>
+    <message>
+        <source>What is your favorite music?</source>
+        <translation>Qual é a sua música favorita?</translation>
+    </message>
+    <message>
+        <source>What is your nickname?</source>
+        <translation>Qual é o seu apelido?</translation>
+    </message>
+    <message>
+        <source>Reset Password</source>
+        <translation>Redefinir senha</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Cancelar</translation>
+    </message>
+    <message>
+        <source>Confirm</source>
+        <translation>Confirmar</translation>
+    </message>
+    <message>
+        <source>Answer %1 (Required)</source>
+        <translation>Resposta %1 (Obrigatório)</translation>
+    </message>
+    <message>
+        <source>Content cannot be empty</source>
+        <translation>O conteúdo não pode ficar vazio</translation>
+    </message>
+    <message>
+        <source>Remaining attempts: %1</source>
+        <translation>Tentativas restantes: %1</translation>
+    </message>
+    <message>
+        <source>Too many failed attempts. Please try again later.</source>
+        <translation>Muitas tentativas malsucedidas. Tente novamente mais tarde.</translation>
+    </message>
+    <message>
+        <source>Too many failed attempts. Please try again in %1 minutes.</source>
+        <translation>Muitas tentativas malsucedidas. Tente novamente em %1 minutos.</translation>
+    </message>
+    <message>
+        <source>One or more answers are incorrect. You can try %1 more times.</source>
+        <translation>Uma ou mais respostas estão incorretas. Restam %1 tentativas.</translation>
+    </message>
+    <message>
+        <source>It cannot be empty</source>
+        <translation>Não pode ficar em branco</translation>
+    </message>
 </context>
 <context>
     <name>RegionFormatDialog</name>
@@ -3394,7 +3269,7 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
     <message>
         <source>Repeat the password</source>
-        <translation>Repetir senha</translation>
+        <translation>Confirmar senha</translation>
     </message>
     <message>
         <source>Cancel</source>
@@ -3593,7 +3468,7 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
     <message>
         <source>done</source>
-        <translation>Feito</translation>
+        <translation>Concluído</translation>
     </message>
     <message>
         <source>edit</source>
@@ -3653,21 +3528,6 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     <message>
         <source>Output, input, sound effects, devices</source>
         <translation>Saída, entrada, efeitos sonoros, dispositivos</translation>
-    </message>
-</context>
-<context>
-    <name>SoundApplet</name>
-    <message>
-        <source>Volume</source>
-        <translation>Volume</translation>
-    </message>
-    <message>
-        <source>Output</source>
-        <translation>Saída</translation>
-    </message>
-    <message>
-        <source>Sound settings</source>
-        <translation>Configurações de som</translation>
     </message>
 </context>
 <context>
@@ -3775,33 +3635,14 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
 </context>
 <context>
-    <name>SoundPlugin</name>
+    <name>SoundWorker</name>
     <message>
-        <source>Sound</source>
-        <translation>Som</translation>
-    </message>
-</context>
-<context>
-    <name>SoundView</name>
-    <message>
-        <source>Unmute</source>
-        <translation>Desativar mudo</translation>
+        <source>Failed to enable intelligent noise reduction. Try again later.</source>
+        <translation>Falha ao ativar a redução inteligente de ruído. Tente novamente mais tarde.</translation>
     </message>
     <message>
-        <source>Mute</source>
-        <translation>Ativar mudo</translation>
-    </message>
-    <message>
-        <source>Sound settings</source>
-        <translation>Configurações de som</translation>
-    </message>
-    <message>
-        <source>No output devices</source>
-        <translation>Nenhum dispositivo de saída</translation>
-    </message>
-    <message>
-        <source>Volume %1</source>
-        <translation>Volume %1</translation>
+        <source>Failed to disable intelligent noise reduction. Try again later.</source>
+        <translation>Falha ao desativar a redução inteligente de ruído. Tente novamente mais tarde.</translation>
     </message>
 </context>
 <context>
@@ -4412,6 +4253,14 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
         <translation>Adequado somente para barras de título de janelas de aplicativos desenhadas pelo gerenciador de janelas.</translation>
     </message>
     <message>
+        <source>Show application menu in the title bar</source>
+        <translation>Exibir o menu do aplicativo na barra de título</translation>
+    </message>
+    <message>
+        <source>Only suitable for application window title bars drawn by the window manager. Restart the application for changes to take effect.</source>
+        <translation>Disponível apenas para barras de título de janelas de aplicativos desenhadas pelo gerenciador de janelas. Reinicie o aplicativo para aplicar as alterações.</translation>
+    </message>
+    <message>
         <source>Extremely small</source>
         <translation>Mínima</translation>
     </message>
@@ -4537,11 +4386,11 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
     <message>
         <source>Face</source>
-        <translation>Rosto</translation>
+        <translation>Facial</translation>
     </message>
     <message>
         <source>Use your face to unlock the device and make settings later</source>
-        <translation>Use seu rosto para desbloquear o dispositivo e configurar depois</translation>
+        <translation>Use seu rosto para desbloquear o dispositivo</translation>
     </message>
 </context>
 <context>
@@ -4556,7 +4405,7 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
     <message>
         <source>Place your finger firmly on the sensor until you&apos;re asked to lift it</source>
-        <translation>Posicione o dedo firmemente no sensor até ser solicitado a levantá-lo</translation>
+        <translation>Mantenha o dedo firmemente posicionado sobre o leitor até que seja solicitado a retirá-lo</translation>
     </message>
     <message>
         <source>Lift your finger</source>
@@ -4588,7 +4437,7 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
     <message>
         <source>Fingerprint added</source>
-        <translation>Impressão digital adicionada</translation>
+        <translation>A Impressão digital foi cadastrada</translation>
     </message>
 </context>
 <context>
@@ -4715,83 +4564,217 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
 </context>
 <context>
-    <name>dde::wirelesscasting::StatePanel</name>
+    <name>SecurityQuestionVerificationDialog</name>
     <message>
-        <source>No available casting wireless monitors found</source>
-        <translation>Nenhuma transmissão de monitor sem fio foi encontrada</translation>
+        <source>Remaining attempts: %1</source>
+        <translation>Tentativas restantes: %1</translation>
     </message>
     <message>
-        <source>Disconnect</source>
-        <translation>Desconectar</translation>
+        <source>Too many failed attempts. Please try again in %1 minutes.</source>
+        <translation>Muitas tentativas malsucedidas. Tente novamente em %1 minutos.</translation>
     </message>
     <message>
-        <source>Successfully cast the screen to %1</source>
-        <translation>A tela foi transmitida para %1 com êxito</translation>
+        <source>Content cannot be empty</source>
+        <translation>O conteúdo não pode ficar vazio</translation>
     </message>
     <message>
-        <source>The wireless card doesn&apos;t support this feature, and cannot cast the screen to a wireless monitor</source>
-        <translation>A placa Wi-Fi não é compatível com esse recurso e não pode transmitir a tela para um monitor sem fio</translation>
+        <source>Reset Password</source>
+        <translation>Redefinir senha</translation>
     </message>
     <message>
-        <source>You need to enable wireless network to cast the screen to a wireless monitor</source>
-        <translation>Você precisa ativar a placa Wi-Fi para transmitir a tela para um monitor sem fio</translation>
-    </message>
-</context>
-<context>
-    <name>dde::wirelesscasting::WirelessCastingApplet</name>
-    <message>
-        <source>Wireless Casting</source>
-        <translation>Transmissão sem fio</translation>
+        <source>Please answer the following security questions to reset your password</source>
+        <translation>Responda às seguintes perguntas de segurança para redefinir sua senha</translation>
     </message>
     <message>
-        <source>Multiple Display options</source>
-        <translation>Opções de várias telas</translation>
+        <source>question%1</source>
+        <translation>Pergunta %1</translation>
     </message>
     <message>
-        <source>Display settings</source>
-        <translation>Configurações de exibição</translation>
+        <source>answer%1</source>
+        <translation>Resposta %1</translation>
     </message>
     <message>
-        <source>Duplicate</source>
-        <translation>Duplicar</translation>
+        <source>Required</source>
+        <translation>Obrigatório</translation>
     </message>
     <message>
-        <source>Extend</source>
-        <translation>Estender</translation>
+        <source>Too many failed attempts. Please try again later.</source>
+        <translation>Muitas tentativas malsucedidas. Tente novamente mais tarde.</translation>
     </message>
     <message>
-        <source>Only on %1</source>
-        <translation>Somente em %1</translation>
-    </message>
-</context>
-<context>
-    <name>dde::wirelesscasting::WirelessCastingItem</name>
-    <message>
-        <source>Multiple services started</source>
-        <translation>Vários serviços iniciados</translation>
+        <source>One or more answers are incorrect. You can try %1 more times.</source>
+        <translation>Uma ou mais respostas estão incorretas. Restam %1 tentativas.</translation>
     </message>
     <message>
-        <source>Connecting</source>
-        <translation>Conectando</translation>
+        <source>Cancel</source>
+        <translation>Cancelar</translation>
     </message>
     <message>
-        <source>Not connected</source>
-        <translation>Desconectado</translation>
-    </message>
-    <message>
-        <source>Multiple Displays</source>
-        <translation>Várias telas</translation>
-    </message>
-    <message>
-        <source>Display settings</source>
-        <translation>Configurações de exibição</translation>
+        <source>Confirm</source>
+        <translation>Confirmar</translation>
     </message>
 </context>
 <context>
-    <name>dde::wirelesscasting::WirelessCastingPlugin</name>
+    <name>PasswordResetDialog</name>
     <message>
-        <source>Multiple Displays</source>
-        <translation>Várias telas</translation>
+        <source>Password cannot be empty</source>
+        <translation>A senha não pode ficar vazia</translation>
+    </message>
+    <message>
+        <source>Passwords do not match</source>
+        <translation>As senhas não coincidem</translation>
+    </message>
+    <message>
+        <source>The hint is visible to all users. Do not include the password here.</source>
+        <translation>A dica fica visível para todos os usuários. Não inclua a senha aqui.</translation>
+    </message>
+    <message>
+        <source>Reset Password</source>
+        <translation>Redefinir senha</translation>
+    </message>
+    <message>
+        <source>Resetting the password will clear the data stored in the keyring.</source>
+        <translation>Redefinir a senha apagará os dados armazenados no chaveiro</translation>
+    </message>
+    <message>
+        <source>New password</source>
+        <translation>Nova senha</translation>
+    </message>
+    <message>
+        <source>Repeat Password</source>
+        <translation>Confirmar senha</translation>
+    </message>
+    <message>
+        <source>Password hint</source>
+        <translation>Dica de senha</translation>
+    </message>
+    <message>
+        <source>Failed to reset password, please try again.</source>
+        <translation>Não foi possível redefinir a senha. Tente novamente.</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Cancelar</translation>
+    </message>
+</context>
+<context>
+    <name>SecurityQuestionsLayout</name>
+    <message>
+        <source>What is the name of the city where you were born?</source>
+        <translation>Em qual cidade você nasceu?</translation>
+    </message>
+    <message>
+        <source>What is the name of your alma mater?</source>
+        <translation>Em qual escola você estudou?</translation>
+    </message>
+    <message>
+        <source>Who is the person you love the most?</source>
+        <translation>Quem é a pessoa que você mais ama?</translation>
+    </message>
+    <message>
+        <source>What is your favorite animal?</source>
+        <translation>Qual é o seu animal favorito?</translation>
+    </message>
+    <message>
+        <source>What is your favorite music?</source>
+        <translation>Qual é a sua música favorita?</translation>
+    </message>
+    <message>
+        <source>What is your nickname?</source>
+        <translation>Qual é o seu apelido?</translation>
+    </message>
+    <message>
+        <source>Please select question%1</source>
+        <translation>Selecione a pergunta %1</translation>
+    </message>
+    <message>
+        <source>Please select a security question first</source>
+        <translation>Selecione uma pergunta de segurança</translation>
+    </message>
+    <message>
+        <source>This field is required</source>
+        <translation>Este campo é obrigatório</translation>
+    </message>
+    <message>
+        <source>question%1</source>
+        <translation>Pergunta %1</translation>
+    </message>
+    <message>
+        <source>answer%1</source>
+        <translation>Resposta %1</translation>
+    </message>
+    <message>
+        <source>Required</source>
+        <translation>Obrigatório</translation>
+    </message>
+    <message>
+        <source>Answer cannot exceed 30 characters</source>
+        <translation>A resposta não pode exceder 30 caracteres</translation>
+    </message>
+</context>
+<context>
+    <name>SecurityQuestionsDialog</name>
+    <message>
+        <source>Password Reset Settings</source>
+        <translation>Configurações de redefinição de senha</translation>
+    </message>
+    <message>
+        <source>If you forget your password, you can reset it via the following security questions</source>
+        <translation>Se esquecer sua senha, você poderá redefini-la respondendo às seguintes perguntas de segurança</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Cancelar</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Salvar</translation>
+    </message>
+</context>
+<context>
+    <name>PasswordWidget</name>
+    <message>
+        <source>New Password</source>
+        <translation>Nova senha</translation>
+    </message>
+    <message>
+        <source>Repeat Password</source>
+        <translation>Confirmar senha</translation>
+    </message>
+    <message>
+        <source>Password Hint</source>
+        <translation>Dica de senha</translation>
+    </message>
+    <message>
+        <source>Required</source>
+        <translation>Obrigatório</translation>
+    </message>
+    <message>
+        <source>Optional</source>
+        <translation>Opcional</translation>
+    </message>
+    <message>
+        <source>Passwords do not match</source>
+        <translation>As senhas não coincidem</translation>
+    </message>
+    <message>
+        <source>The hint is visible to all users. Do not include the password here.</source>
+        <translation>A dica é visível para todos os usuários. Não inclua a senha aqui.</translation>
+    </message>
+</context>
+<context>
+    <name>dcc::widgets::SecurityLevelItem</name>
+    <message>
+        <source>Weak</source>
+        <translation>Fraco</translation>
+    </message>
+    <message>
+        <source>Medium</source>
+        <translation>Mediano</translation>
+    </message>
+    <message>
+        <source>Strong</source>
+        <translation>Forte</translation>
     </message>
 </context>
 </TS>

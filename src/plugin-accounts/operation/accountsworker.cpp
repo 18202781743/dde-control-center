@@ -1,6 +1,10 @@
 //SPDX-FileCopyrightText: 2018 - 2026 UnionTech Software Technology Co., Ltd.
 //
 //SPDX-License-Identifier: GPL-3.0-or-later
+#ifndef _GNU_SOURCE
+#define _GNU_SOURCE
+#endif
+
 #include "accountsworker.h"
 #include "user.h"
 #include "usermodel.h"
@@ -14,11 +18,16 @@
 
 #include <QtConcurrent>
 #include <QFutureWatcher>
+#include <QPointer>
 #include <QStandardPaths>
 #include <QRegularExpression>
 #include <QRegularExpressionMatch>
+#include <QDBusArgument>
+#include <QDBusMessage>
+#include <QDBusPendingCallWatcher>
 #include <QDBusReply>
 #include <QDBusInterface>
+#include <QSharedPointer>
 #include <DSysInfo>
 #include <QDateTime>
 #include <QUrl>
@@ -36,8 +45,17 @@
 #include <libintl.h>
 #include <crypt.h>
 #include <errno.h>
+#include <fcntl.h>
+#include <mutex>
+#include <signal.h>
+#include <sys/mman.h>
+#include <sys/types.h>
 #include <PolkitQt1/Authority>
 #include <qlogging.h>
+#include <QDBusUnixFileDescriptor>
+#include <QJsonArray>
+#include <QJsonDocument>
+#include <QJsonObject>
 using namespace PolkitQt1;
 
 using namespace dccV25;
@@ -48,6 +66,11 @@ namespace {
 // 外部 AD 翻译资源约定的安装路径
 const QString kDomainPasswordTranslationPath =
     QStringLiteral("/usr/share/dde-control-center/addomain/dde-control-center_PABC_%1.ts");
+
+const QString kLoginService = QStringLiteral("org.freedesktop.login1");
+const QString kLoginManagerPath = QStringLiteral("/org/freedesktop/login1");
+const QString kLoginManagerInterface = QStringLiteral("org.freedesktop.login1.Manager");
+const QString kLoginSessionInterface = QStringLiteral("org.freedesktop.login1.Session");
 
 // 密码加密算法前缀映射，按优先级排序（从高到低）
 // 注意：顺序除非产品要求不要变更
@@ -66,6 +89,24 @@ QString getAlgorithmPrefix(const QString &algorithm) {
         }
     }
     return QString();
+}
+
+const QString SecurityQuestionsAction = QStringLiteral("securityQuestionsAction");
+
+// Serialize the questions into the JSON payload the daemon expects over the fd.
+QByteArray serializeSecurityQuestions(const QList<SecretQuestionItem> &securityQuestions)
+{
+    QJsonArray arr;
+    for (const auto &item : securityQuestions) {
+        QJsonObject obj;
+        obj[QStringLiteral("id")] = item.id;
+        obj[QStringLiteral("encryptedAnswer")] = QString::fromLatin1(item.encryptedAnswer.toBase64());
+        arr.append(obj);
+    }
+    QJsonObject payload;
+    payload[QStringLiteral("questions")] = arr;
+    payload[QStringLiteral("committed")] = true;
+    return QJsonDocument(payload).toJson(QJsonDocument::Compact);
 }
 } // anonymous namespace
 
@@ -92,6 +133,8 @@ AccountsWorker::AccountsWorker(UserModel *userList, QObject *parent)
                     updateHideUserlistForNonadmin();
                 else if (key == QLatin1String("domainUserModifyPasswordEnable"))
                     updateDomainUserModifyPasswordEnable();
+                else if (key == QLatin1String("securityQuestions"))
+                    Q_EMIT securityQuestionsStatusChanged();
             });
 
     // 账户配置须在用户数据加载前初始化。
@@ -117,6 +160,18 @@ AccountsWorker::AccountsWorker(UserModel *userList, QObject *parent)
     }
     onUserListChanged(m_accountsInter->userList());
     updateUserOnlineStatus(m_accountsInter->sessions());
+
+    auto bus = QDBusConnection::systemBus();
+    bus.connect(kLoginService, kLoginManagerPath, kLoginManagerInterface, QStringLiteral("SessionNew"),
+                this, SLOT(updateRemoteUsers()));
+    bus.connect(kLoginService, kLoginManagerPath, kLoginManagerInterface, QStringLiteral("SessionRemoved"),
+                this, SLOT(updateRemoteUsers()));
+    // The desktop logs out before logind necessarily removes its session record.
+    bus.connect(QStringLiteral("org.freedesktop.DisplayManager"), QStringLiteral("/org/freedesktop/DisplayManager"),
+                QStringLiteral("org.freedesktop.DisplayManager"), QStringLiteral("SessionRemoved"),
+                this, SLOT(updateRemoteUsers()));
+    QMetaObject::invokeMethod(this, &AccountsWorker::updateRemoteUsers, Qt::QueuedConnection);
+
     getAllGroups();
     getPresetGroups();
 
@@ -130,12 +185,21 @@ AccountsWorker::AccountsWorker(UserModel *userList, QObject *parent)
 
     m_userModel->setQuickLoginVisible(m_accountsInter->quickLoginEnabled());
     connect(m_accountsInter, &AccountsDBusProxy::QuickLoginEnabledChanged, m_userModel, &UserModel::setQuickLoginVisible);
+
+    checkHasSecretKeyInterface();
 }
 
 bool AccountsWorker::getAccountBoolConfig(const QString &key) const
 {
     return m_accountCfg && m_accountCfg->isValid()
         && m_accountCfg->value(key, false).toBool();
+}
+
+QString AccountsWorker::securityQuestionsStatus() const
+{
+    if (m_accountCfg && m_accountCfg->isValid())
+        return m_accountCfg->value(QStringLiteral("securityQuestions"), QStringLiteral("Enabled")).toString();
+    return QStringLiteral("Enabled");
 }
 
 void AccountsWorker::updateHideUserlistForNonadmin()
@@ -272,28 +336,33 @@ void AccountsWorker::startResetPasswordExec(User *user)
 
 void AccountsWorker::asyncSecurityQuestionsCheck(User *user)
 {
-    QFutureWatcher<QList<int>> *watcher = new QFutureWatcher<QList<int>>(this);
-    connect(watcher, &QFutureWatcher<QList<int>>::finished, [user, watcher] {
-        QList<int> result = watcher->result();
-        if (result.size() != SECURITY_QUESTIONS_ERROR_COUNT)
-            Q_EMIT user->startSecurityQuestionsCheckReplied(result);
+    QPointer<User> userGuard(user);
+    UserDBusProxy *userInter = m_userInters.value(user);
+    if (!userInter) {
+        qWarning() << "Security questions check failed, user interface is null, user:"
+                   << (user ? user->name() : "null");
+        return;
+    }
+
+    QDBusPendingCall call = userInter->GetSecretQuestions();
+    QDBusPendingCallWatcher *watcher = new QDBusPendingCallWatcher(call, this);
+    connect(watcher, &QDBusPendingCallWatcher::finished, this, [userGuard, watcher] {
+        QDBusPendingReply<QList<int>> reply = *watcher;
+        QList<int> result;
+        if (reply.isError()) {
+            qWarning() << "Security questions check failed, GetSecretQuestions error:"
+                       << reply.error().message();
+            result = {-1};
+        } else {
+            result = reply.value();
+        }
+
+        if (userGuard && result.size() != SECURITY_QUESTIONS_ERROR_COUNT) {
+            Q_EMIT userGuard->startSecurityQuestionsCheckReplied(result);
+        }
 
         watcher->deleteLater();
     });
-    QFuture<QList<int>> future = QtConcurrent::run(&AccountsWorker::securityQuestionsCheck, this);
-    watcher->setFuture(future);
-}
-
-QList<int> AccountsWorker::securityQuestionsCheck()
-{
-    QDBusPendingReply<QList<int>> reply = m_userQInter->GetSecretQuestions();
-    if (!reply.error().message().isEmpty()) {
-        qWarning() << reply.error().message();
-    }
-    if (reply.isValid()) {
-        return reply.value();
-    }
-    return {-1};
 }
 
 void AccountsWorker::setPasswordHint(User *user, const QString &passwordHint)
@@ -304,15 +373,164 @@ void AccountsWorker::setPasswordHint(User *user, const QString &passwordHint)
     userInter->SetPasswordHint(passwordHint);
 }
 
-void AccountsWorker::setSecurityQuestions(User *user, const QMap<int, QByteArray> &securityQuestions)
+bool AccountsWorker::requestSecurityQuestionsAuth()
 {
-    QDBusPendingReply<void> reply =  m_userQInter->SetSecretQuestions(securityQuestions);
-    if (reply.isValid()) {
-        Q_EMIT user->setSecurityQuestionsReplied(reply.error().message());
+    qInfo() << "Request security questions auth via daemon";
+
+    if (!m_userQInter) {
+        qWarning() << "Request security questions auth failed: invalid user interface";
+        return false;
     }
-    if (!reply.error().message().isEmpty()) {
-        Q_EMIT user->setSecurityQuestionsReplied(reply.error().message() + "error");
+
+    // Only one authentication session may own the pipe at a time; overlapping
+    // requests would otherwise overwrite m_sqWriteFd and lose a descriptor.
+    if (m_sqAuthPending || m_sqWriteFd >= 0) {
+        qWarning() << "Request security questions auth failed: another session is active";
+        return false;
     }
+
+    int fds[2];
+    if (::pipe2(fds, O_CLOEXEC) != 0) {
+        qWarning() << "Request security questions auth failed, pipe create error, errno:" << errno;
+        return false;
+    }
+
+    // The daemon authenticates before it starts reading, so opening the dialog
+    // only happens after polkit accepted the caller.
+    QDBusUnixFileDescriptor dbusReadFd(fds[0]);
+    ::close(fds[0]); // QDBusUnixFileDescriptor duplicated it already
+
+    const quint64 requestId = ++m_sqAuthRequestId;
+    m_sqAuthPending = true;
+    QDBusPendingReply<> reply = m_userQInter->SetSecretQuestions(dbusReadFd);
+    QDBusPendingCallWatcher *watcher = new QDBusPendingCallWatcher(reply, this);
+    connect(watcher, &QDBusPendingCallWatcher::finished, this,
+            [this, watcher, writeFd = fds[1], requestId]() {
+        watcher->deleteLater();
+        if (requestId != m_sqAuthRequestId) {
+            // A newer request or cancel superseded this one.
+            ::close(writeFd);
+            return;
+        }
+        m_sqAuthPending = false;
+        if (watcher->isError()) {
+            qWarning() << "Request security questions auth failed:" << watcher->error().message();
+            ::close(writeFd);
+            Q_EMIT checkAuthError(watcher->error().message(), SecurityQuestionsAction);
+            return;
+        }
+        m_sqWriteFd = writeFd;
+        Q_EMIT checkAuthSuccess(SecurityQuestionsAction);
+    });
+    return true;
+}
+
+void AccountsWorker::setSecurityQuestions(User *user,
+                                         const QList<SecretQuestionItem> &securityQuestions)
+{
+    if (m_sqWriteFd < 0) {
+        qWarning() << "Set security questions expired, no write fd, user:"
+                   << (user ? user->name() : "null");
+        Q_EMIT user->setSecurityQuestionsReplied(QStringLiteral("expired"));
+        return;
+    }
+
+    const QByteArray data = serializeSecurityQuestions(securityQuestions);
+
+    // Write the whole payload and close the pipe so the daemon's read returns.
+    const char *writePtr = data.constData();
+    size_t writeRemaining = static_cast<size_t>(data.size());
+    bool writeSucceeded = true;
+
+    // Ignore SIGPIPE once so a closed daemon read end is reported as EPIPE
+    // instead of terminating the control center.
+    static std::once_flag sigpipeOnce;
+    std::call_once(sigpipeOnce, [] { ::signal(SIGPIPE, SIG_IGN); });
+
+    while (writeRemaining > 0) {
+        ssize_t written = ::write(m_sqWriteFd, writePtr, writeRemaining);
+        if (written < 0 && errno == EINTR)
+            continue;
+        if (written <= 0) {
+            qWarning() << "write security questions data failed, errno:" << errno;
+            writeSucceeded = false;
+            break;
+        }
+        writePtr += written;
+        writeRemaining -= static_cast<size_t>(written);
+    }
+    ::close(m_sqWriteFd);
+    m_sqWriteFd = -1;
+
+    Q_EMIT user->setSecurityQuestionsReplied(writeSucceeded ? QString()
+                                                            : QStringLiteral("pipe write failed"));
+}
+
+void AccountsWorker::cancelSecurityQuestions()
+{
+    ++m_sqAuthRequestId;
+    m_sqAuthPending = false;
+    if (m_sqWriteFd >= 0) {
+        qInfo() << "Cancel security questions, closing fd without data";
+        ::close(m_sqWriteFd);
+        m_sqWriteFd = -1; // The daemon reads EOF, i.e. no data, and discards.
+    }
+}
+
+void AccountsWorker::checkHasSecretKeyInterface()
+{
+    if (!m_userQInter) {
+        qWarning() << "m_userQInter is null, can not check security question password reset interface";
+        return;
+    }
+
+    // Probe the daemon through D-Bus introspection instead of calling the
+    // method, so no side effect is triggered on old daemons.
+    const QDBusInterface *iface = m_userQInter->interface();
+    if (!iface) {
+        qWarning() << "Check security question password reset interface failed, user interface is null";
+        m_hasSecretKeyInterface = true;
+        Q_EMIT hasSecretKeyInterfaceAvailable(true);
+        return;
+    }
+
+    QDBusInterface introspectable(iface->service(), iface->path(),
+                                  QLatin1String("org.freedesktop.DBus.Introspectable"),
+                                  iface->connection());
+    QDBusPendingCall call = introspectable.asyncCall(QLatin1String("Introspect"));
+    QDBusPendingCallWatcher *watcher = new QDBusPendingCallWatcher(call, this);
+    connect(watcher, &QDBusPendingCallWatcher::finished, this,
+            [this, watcher]() {
+        watcher->deleteLater();
+        QDBusPendingReply<QString> reply = *watcher;
+
+        if (reply.isError()) {
+            qWarning() << "Check security question password reset interface failed:"
+                       << reply.error().message();
+            m_hasSecretKeyInterface = true;
+            Q_EMIT hasSecretKeyInterfaceAvailable(true);
+            return;
+        }
+
+        const QString xml = reply.value();
+        if (xml.isEmpty()) {
+            qWarning() << "Check security question password reset interface failed, introspect returned empty";
+            m_hasSecretKeyInterface = true;
+            Q_EMIT hasSecretKeyInterfaceAvailable(true);
+            return;
+        }
+
+        const bool found = xml.contains(QLatin1String("<method name=\"HasSecretKey\""));
+        m_hasSecretKeyInterface = found;
+        Q_EMIT hasSecretKeyInterfaceAvailable(found);
+        qInfo() << "daemon security question password reset interface check:"
+                << (found ? "supported" : "NOT supported");
+    });
+}
+
+bool AccountsWorker::hasSecretKeyInterface() const
+{
+    return m_hasSecretKeyInterface;
 }
 
 void AccountsWorker::deleteGroup(const QString &group)
@@ -679,7 +897,7 @@ void AccountsWorker::setPassword(User *user, const QString &oldpwd, const QStrin
     process.setProcessEnvironment(env);
     process.setProcessChannelMode(QProcess::MergedChannels);
 
-    process.start("/bin/bash", QStringList() << "-c" << QString("passwd"));
+    process.start("/usr/bin/passwd");
     if (user->passwordStatus() == NO_PASSWORD) {
         process.write(QString("%1\n%2\n").arg(passwd).arg(repeatPasswd).toLatin1());
     } else {
@@ -996,80 +1214,6 @@ void AccountsWorker::refreshADDomain()
     connect(process, static_cast<void (QProcess::*)(int, QProcess::ExitStatus)>(&QProcess::finished), process, &QProcess::deleteLater);
 }
 
-void AccountsWorker::ADDomainHandle(const QString &server, const QString &admin, const QString &password)
-{
-    const bool isJoin = m_userModel->isJoinADDomain();
-    int exitCode = 0;
-    if (isJoin) {
-        exitCode = QProcess::execute("pkexec", QStringList() << "/opt/pbis/bin/domainjoin-cli"
-                                                             << "leave"
-                                                             << "--disable"
-                                                             << "ssh");
-    } else {
-        // for safety, restart lwsmd service before join AD Domain
-        QProcess::execute("pkexec", QStringList() << "/bin/systemctl"
-                                                  << "restart"
-                                                  << "lwsmd");
-        exitCode = QProcess::execute("pkexec", QStringList() << "/opt/pbis/bin/domainjoin-cli"
-                                                             << "join"
-                                                             << "--disable"
-                                                             << "ssh" << server << admin << password);
-    }
-
-    QString message;
-
-    if (!exitCode) {
-        message = isJoin ? tr("Your host was removed from the domain server successfully")
-                         : tr("Your host joins the domain server successfully");
-
-        // Additional operation, need to initialize the user's settings
-        if (!isJoin) {
-            QProcess::execute("pkexec", QStringList() << "/opt/pbis/bin/config"
-                                                      << "UserDomainPrefix"
-                                                      << "ADS");
-            QProcess::execute("pkexec", QStringList() << "/opt/pbis/bin/config"
-                                                      << "LoginShellTemplate"
-                                                      << "/bin/bash");
-        }
-        // save config
-        QFile file("/etc/deepin/dde-session-ui.conf");
-        QFile tmpFile("/tmp/.dde-session-ui.conf");
-
-        if (file.exists() && file.open(QIODevice::Text | QIODevice::ReadOnly)) {
-            qDebug() << file.copy("/tmp/.dde-session-ui.conf");
-        }
-        if (tmpFile.open(QIODevice::Text | QIODevice::ReadWrite)) {
-            QSettings setting("/tmp/.dde-session-ui.conf", QSettings::IniFormat);
-            setting.setValue("loginPromptInput", !isJoin);
-            setting.sync();
-            QProcess::execute("pkexec", QStringList() << "cp"
-                                                      << "/tmp/.dde-session-ui.conf"
-                                                      << "/etc/deepin/dde-session-ui.conf");
-            tmpFile.remove();
-        }
-    } else {
-        message = isJoin ? tr("Your host failed to leave the domain server")
-                         : tr("Your host failed to join the domain server");
-    }
-
-    DDBusSender()
-        .service("org.freedesktop.Notifications")
-        .path("/org/freedesktop/Notifications")
-        .interface("org.freedesktop.Notifications")
-        .method("Notify")
-        .arg(QString())
-        .arg((uint)QDateTime::currentMSecsSinceEpoch())
-        .arg(exitCode ? QStringLiteral("dialog-warning") : QStringLiteral("dialog-ok"))
-        .arg(tr("AD domain settings"))
-        .arg(message)
-        .arg(QStringList())
-        .arg(QVariantMap())
-        .arg((int)0)
-        .call();
-
-    refreshADDomain();
-}
-
 void AccountsWorker::updateUserOnlineStatus(const QList<QDBusObjectPath> &paths)
 {
     m_onlineUsers.clear();
@@ -1091,6 +1235,84 @@ void AccountsWorker::updateUserOnlineStatus(const QList<QDBusObjectPath> &paths)
     m_userModel->SetOnlineUsers(m_onlineUsers);
 
     checkADUser();
+}
+
+QStringList AccountsWorker::remoteUserIds() const
+{
+    return m_remoteUserIds.values();
+}
+
+void AccountsWorker::updateRemoteUsers()
+{
+    const auto generation = ++m_remoteQueryGeneration;
+    const auto bus = QDBusConnection::systemBus();
+    auto request = QDBusMessage::createMethodCall(kLoginService, kLoginManagerPath, kLoginManagerInterface,
+                                                 QStringLiteral("ListSessions"));
+    auto *watcher = new QDBusPendingCallWatcher(bus.asyncCall(request), this);
+    connect(watcher, &QDBusPendingCallWatcher::finished, this, [this, bus, generation](QDBusPendingCallWatcher *watch) {
+        const auto reply = watch->reply();
+        watch->deleteLater();
+        if (generation != m_remoteQueryGeneration || reply.type() != QDBusMessage::ReplyMessage)
+            return;
+
+        const auto argument = reply.arguments().value(0);
+        if (!argument.canConvert<QDBusArgument>())
+            return;
+        const auto sessions = argument.value<QDBusArgument>();
+        QHash<QString, uint> sessionUids;
+        sessions.beginArray();
+        while (!sessions.atEnd()) {
+            QString sessionId, userName, seat;
+            uint uid = 0;
+            QDBusObjectPath path;
+            sessions.beginStructure();
+            sessions >> sessionId >> uid >> userName >> seat >> path;
+            sessions.endStructure();
+            sessionUids.insert(path.path(), uid);
+        }
+        sessions.endArray();
+
+        struct RemoteQuery {
+            qsizetype pending;
+            QSet<QString> userIds;
+        };
+        auto query = QSharedPointer<RemoteQuery>::create();
+        query->pending = sessionUids.size();
+        const auto publish = [this, query, generation] {
+            if (generation != m_remoteQueryGeneration || m_remoteUserIds == query->userIds)
+                return;
+            m_remoteUserIds = query->userIds;
+            Q_EMIT remoteUserIdsChanged();
+        };
+        if (sessionUids.isEmpty()) {
+            publish();
+            return;
+        }
+
+        for (auto it = sessionUids.cbegin(); it != sessionUids.cend(); ++it) {
+            auto properties = QDBusMessage::createMethodCall(kLoginService, it.key(),
+                                                            QStringLiteral("org.freedesktop.DBus.Properties"),
+                                                            QStringLiteral("GetAll"));
+            properties << kLoginSessionInterface;
+            auto *sessionWatcher = new QDBusPendingCallWatcher(bus.asyncCall(properties), this);
+            connect(sessionWatcher, &QDBusPendingCallWatcher::finished, this,
+                    [query, publish, uid = it.value()](QDBusPendingCallWatcher *watch) {
+                const QDBusPendingReply<QVariantMap> result = *watch;
+                watch->deleteLater();
+                if (result.isValid()) {
+                    const auto values = result.value();
+                    const auto type = values.value(QStringLiteral("Type")).toString();
+                    if ((type == QLatin1String("x11") || type == QLatin1String("wayland") || type == QLatin1String("mir"))
+                        && values.value(QStringLiteral("State")).toString() != QLatin1String("closing")
+                        && values.value(QStringLiteral("Remote")).toBool()) {
+                        query->userIds.insert(QStringLiteral("/org/deepin/dde/Accounts1/User%1").arg(uid));
+                    }
+                }
+                if (--query->pending == 0)
+                    publish();
+            });
+        }
+    });
 }
 
 void AccountsWorker::checkADUser()
@@ -1191,6 +1413,34 @@ CreationResult *AccountsWorker::createAccountInternal(const User *user)
         if (!groupResult)
             result->setMessage("set group for new created user failed");
         return result;
+    }
+
+    // Store the security questions collected on the creation page. A failure
+    // here must not fail the account creation itself.
+    const QList<SecretQuestionItem> securityQuestions = user->securityQuestions();
+    if (!securityQuestions.isEmpty()) {
+        const QByteArray data = serializeSecurityQuestions(securityQuestions);
+
+        int rawFd = memfd_create("sq-payload", MFD_CLOEXEC);
+        if (rawFd != -1) {
+            if (write(rawFd, data.constData(), static_cast<size_t>(data.size())) == -1
+                || lseek(rawFd, 0, SEEK_SET) == -1) {
+                close(rawFd);
+                qWarning() << "Set security questions failed, write error, errno:" << errno;
+            } else {
+                QDBusUnixFileDescriptor dbusFd(rawFd);
+                QDBusPendingReply<> sqReply = userDBus->SetSecretQuestions(dbusFd);
+                close(rawFd);
+                // This runs in the worker thread, so waiting does not block the UI.
+                sqReply.waitForFinished();
+                if (sqReply.isError()) {
+                    qWarning() << "Set security questions for new user failed:"
+                               << sqReply.error().message();
+                }
+            }
+        } else {
+            qWarning() << "Set security questions for new user failed, memfd_create error, errno:" << errno;
+        }
     }
 
     return result;

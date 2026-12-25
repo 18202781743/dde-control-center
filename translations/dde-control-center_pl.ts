@@ -313,6 +313,10 @@ Firma UnionTech Software Technology Co., Ltd. jest zaangażowana w badania i pop
 <context>
     <name>AuthenticationMain</name>
     <message>
+        <source>Automatically unlock and enter the desktop after successful face recognition</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
         <source>Biometric Authentication</source>
         <translation>Uwierzytelnienie biometryczne</translation>
     </message>
@@ -540,28 +544,6 @@ Firma UnionTech Software Technology Co., Ltd. jest zaangażowana w badania i pop
     </message>
 </context>
 <context>
-    <name>BluetoothAdapterItem</name>
-    <message>
-        <source>My Devices</source>
-        <translation>Moje urządzenia</translation>
-    </message>
-</context>
-<context>
-    <name>BluetoothApplet</name>
-    <message>
-        <source>Bluetooth settings</source>
-        <translation>Ustawienia Bluetooth</translation>
-    </message>
-    <message>
-        <source>Disable [Airplane Mode](#) first if you want to connect to a Bluetooth</source>
-        <translation>Najpierw wyłącz [Tryb Samolotowy](#), aby połączyć się z Bluetooth</translation>
-    </message>
-    <message>
-        <source>Turned off</source>
-        <translation>Wyłączony</translation>
-    </message>
-</context>
-<context>
     <name>BluetoothCtl</name>
     <message>
         <source>Edit</source>
@@ -593,56 +575,6 @@ Firma UnionTech Software Technology Co., Ltd. jest zaangażowana w badania i pop
     <message>
         <source>Not connected</source>
         <translation>Nie połączono</translation>
-    </message>
-</context>
-<context>
-    <name>BluetoothItem</name>
-    <message>
-        <source>Bluetooth</source>
-        <translation>Bluetooth</translation>
-    </message>
-    <message>
-        <source>Turn off</source>
-        <translation>Wyłącz</translation>
-    </message>
-    <message>
-        <source>Turn on</source>
-        <translation>Włącz</translation>
-    </message>
-    <message>
-        <source>Bluetooth settings</source>
-        <translation>Ustawienia Bluetooth</translation>
-    </message>
-    <message>
-        <source>%1 connected</source>
-        <translation>%1 połączono</translation>
-    </message>
-    <message>
-        <source>Connected %1</source>
-        <translation>%1 połączono</translation>
-    </message>
-    <message>
-        <source>Connecting...</source>
-        <translation>Łączenie...</translation>
-    </message>
-    <message>
-        <source>Not connected</source>
-        <translation>Nie połączono</translation>
-    </message>
-    <message>
-        <source>Turned off</source>
-        <translation>Wyłączony</translation>
-    </message>
-    <message>
-        <source>Off</source>
-        <translation>Wyłączone</translation>
-    </message>
-</context>
-<context>
-    <name>BluetoothPlugin</name>
-    <message>
-        <source>Bluetooth</source>
-        <translation>Bluetooth</translation>
     </message>
 </context>
 <context>
@@ -730,31 +662,6 @@ Firma UnionTech Software Technology Co., Ltd. jest zaangażowana w badania i pop
     <message>
         <source>Adjust the size of the logo animation on the system startup interface</source>
         <translation>Dostosuj rozmiar animacji loga podczas startu systemu</translation>
-    </message>
-</context>
-<context>
-    <name>BrightnessApplet</name>
-    <message>
-        <source>Brightness</source>
-        <translation>Jasność</translation>
-    </message>
-    <message>
-        <source>Display settings</source>
-        <translation>Ustawienia ekranu</translation>
-    </message>
-</context>
-<context>
-    <name>BrightnessItem</name>
-    <message>
-        <source>Display settings</source>
-        <translation>Ustawienia ekranu</translation>
-    </message>
-</context>
-<context>
-    <name>BrightnessPlugin</name>
-    <message>
-        <source>Brightness</source>
-        <translation>Jasność</translation>
     </message>
 </context>
 <context>
@@ -1193,6 +1100,11 @@ Firma UnionTech Software Technology Co., Ltd. jest zaangażowana w badania i pop
     <message>
         <source>Full name cannot contain colons</source>
         <translation>Imię i nazwisko nie może zawierać dwukropka</translation>
+    </message>
+
+    <message>
+        <source>Set Up Security Questions for Password Reset</source>
+        <translation>Ustaw pytania bezpieczeństwa, aby móc zresetować hasło</translation>
     </message>
 </context>
 <context>
@@ -1816,13 +1728,6 @@ Zaloguj się do %1 ID, aby uzyskać dodatkowe funkcje Przeglądarki, sklepu App 
     </message>
 </context>
 <context>
-    <name>DeviceControlWidget</name>
-    <message>
-        <source>Other Devices</source>
-        <translation>Inne urządzenia</translation>
-    </message>
-</context>
-<context>
     <name>DisclaimerControl</name>
     <message>
         <source>Disclaimer</source>
@@ -2177,100 +2082,6 @@ Zaloguj się do %1 ID, aby uzyskać dodatkowe funkcje Przeglądarki, sklepu App 
     </message>
 </context>
 <context>
-    <name>EyeComfortModeItem</name>
-    <message>
-        <source>Eye Comfort</source>
-        <translation>Komfort oczu</translation>
-    </message>
-    <message>
-        <source>Display settings</source>
-        <translation>Ustawienia ekranu</translation>
-    </message>
-    <message>
-        <source>Eye comfort</source>
-        <translation>Komfort oczu</translation>
-    </message>
-    <message>
-        <source>Theme</source>
-        <translation>Motyw</translation>
-    </message>
-    <message>
-        <source>On</source>
-        <translation>Wł</translation>
-    </message>
-    <message>
-        <source>Off</source>
-        <translation>Wył</translation>
-    </message>
-    <message>
-        <source>Light</source>
-        <translation>Jasny</translation>
-    </message>
-    <message>
-        <source>Dark</source>
-        <translation>Ciemny</translation>
-    </message>
-    <message>
-        <source>Auto</source>
-        <translation>Automatycznie</translation>
-    </message>
-    <message>
-        <source>Disable eye comfort</source>
-        <translation>Wyłącz komfort oczu</translation>
-    </message>
-    <message>
-        <source>Enable eye comfort</source>
-        <translation>Włącz komfort oczu</translation>
-    </message>
-    <message>
-        <source>Display Settings</source>
-        <translation>Ustawienia ekranu</translation>
-    </message>
-    <message>
-        <source>Eye comfort enabled</source>
-        <translation>Włączono Komfort oczu</translation>
-    </message>
-    <message>
-        <source>Eye comfort disabled</source>
-        <translation>Wyłączono Komfort oczu</translation>
-    </message>
-    <message>
-        <source>Theme: Light</source>
-        <translation>Motyw: Jasny</translation>
-    </message>
-    <message>
-        <source>Theme: Dark</source>
-        <translation>Motyw: Ciemny</translation>
-    </message>
-    <message>
-        <source>Theme: Auto</source>
-        <translation>Motyw: Automatycznie</translation>
-    </message>
-    <message>
-        <source>Visual effect</source>
-        <translation>Efekty wizualne</translation>
-    </message>
-</context>
-<context>
-    <name>EyeComfortmodeApplet</name>
-    <message>
-        <source>Light</source>
-        <translation>Jasny</translation>
-    </message>
-    <message>
-        <source>Dark</source>
-        <translation>Ciemny</translation>
-    </message>
-    <message>
-        <source>Auto</source>
-        <translation>Automatycznie</translation>
-    </message>
-    <message>
-        <source>Theme</source>
-        <translation>Motyw</translation>
-    </message>
-</context>
-<context>
     <name>FileAndFolder</name>
     <message>
         <source>Allow below apps to access these files and folders:</source>
@@ -2392,11 +2203,11 @@ Zaloguj się do %1 ID, aby uzyskać dodatkowe funkcje Przeglądarki, sklepu App 
     </message>
     <message>
         <source>Device idle power saving</source>
-        <translation type="unfinished"/>
+        <translation>Oszczędzanie energii urządzeń w trybie bezczynności</translation>
     </message>
     <message>
-        <source>Reduce the power consumption of idle USB, PCIe and SATA storage devices when using battery to extend battery life. May affect device response speed or stability.</source>
-        <translation type="unfinished"/>
+        <source>Reduce power consumption of some idle USB, PCIe, and SATA storage devices when running on battery to extend battery life. May affect device responsiveness or stability.</source>
+        <translation>Zmniejsz zużycie energii urządzeń USB, PCIe i magazynów pamięci SATA w stanie bezczynności podczas pracy na baterii. Może to wpłynąć na ich szybkość reakcji lub stabilność.</translation>
     </message>
 </context>
 <context>
@@ -2573,6 +2384,19 @@ Zaloguj się do %1 ID, aby uzyskać dodatkowe funkcje Przeglądarki, sklepu App 
         <source>Reset password</source>
         <translation>Zresetuj hasło</translation>
     </message>
+
+    <message>
+        <source>Password Reset Settings</source>
+        <translation>Ustawienia resetowania hasła</translation>
+    </message>
+    <message>
+        <source>For logging in when you forget your password</source>
+        <translation>Pomagające zalogować się, gdy zapomnisz swoje hasło</translation>
+    </message>
+    <message>
+        <source>Settings</source>
+        <translation>Ustawienia</translation>
+    </message>
 </context>
 <context>
     <name>LogoModule</name>
@@ -2611,17 +2435,11 @@ Zaloguj się do %1 ID, aby uzyskać dodatkowe funkcje Przeglądarki, sklepu App 
         <source>Input Device</source>
         <translation>Urządzenie wejściowe</translation>
     </message>
-</context>
-<context>
-    <name>MonitorItemWidget</name>
     <message>
-        <source>Connecting</source>
-        <translation>Łączenie</translation>
+        <source>Intelligent Noise Reduction</source>
+        <translation>Inteligentna redukcja szumów</translation>
     </message>
-    <message>
-        <source>Cancel</source>
-        <translation>Anuluj</translation>
-    </message>
+
 </context>
 <context>
     <name>Mouse</name>
@@ -3029,13 +2847,6 @@ Zaloguj się do %1 ID, aby uzyskać dodatkowe funkcje Przeglądarki, sklepu App 
     </message>
 </context>
 <context>
-    <name>PluginItemWidget</name>
-    <message>
-        <source>Disconnect</source>
-        <translation>Rozłącz</translation>
-    </message>
-</context>
-<context>
     <name>Power</name>
     <message>
         <source>Power saving settings, screen and suspend</source>
@@ -3323,6 +3134,70 @@ Zaloguj się do %1 ID, aby uzyskać dodatkowe funkcje Przeglądarki, sklepu App 
         <source>%1 (%2)</source>
         <comment>Language and region name, e.g. Chinese (China)</comment>
         <translation>%1 (%2)</translation>
+    </message>
+    <message>
+        <source>What is the name of the city where you were born?</source>
+        <translation>Jak nazywa się miasto, w którym się urodziłeś?</translation>
+    </message>
+    <message>
+        <source>What is the name of your alma mater?</source>
+        <translation>Jak nazywa się Twoja uczelnia?</translation>
+    </message>
+    <message>
+        <source>Who is the person you love the most?</source>
+        <translation>Którą osobę najbardziej kochasz?</translation>
+    </message>
+    <message>
+        <source>What is your favorite animal?</source>
+        <translation>Jakie jest Twoje ulubione zwierzątko?</translation>
+    </message>
+    <message>
+        <source>What is your favorite music?</source>
+        <translation>Jaka jest Twoja ulubiona piosenka?</translation>
+    </message>
+    <message>
+        <source>What is your nickname?</source>
+        <translation>Jaka jest Twoja ksywka?</translation>
+    </message>
+    <message>
+        <source>Reset Password</source>
+        <translation>Zresetuj hasło</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Anuluj</translation>
+    </message>
+    <message>
+        <source>Confirm</source>
+        <translation>Potwierdź</translation>
+    </message>
+    <message>
+        <source>Answer %1 (Required)</source>
+        <translation>Odpowiedź %1 (Wymagane)</translation>
+    </message>
+    <message>
+        <source>Content cannot be empty</source>
+        <translation>To pole nie może być puste</translation>
+    </message>
+    <message>
+        <source>Remaining attempts: %1</source>
+        <translation>Pozostało prób: %1</translation>
+    </message>
+    <message>
+        <source>Too many failed attempts. Please try again later.</source>
+        <translation>Zbyt wiele nieudanych prób. Spróbuj ponownie później.</translation>
+    </message>
+    <message>
+        <source>Too many failed attempts. Please try again in %1 minutes.</source>
+        <translation>Zbyt wiele nieudanych prób. Spróbuj ponownie za %1 minut.</translation>
+    </message>
+    <message>
+        <source>One or more answers are incorrect. You can try %1 more times.</source>
+        <translation>Jedna lub więcej odpowiedzi jest nieprawidłowych. Możesz spróbować jeszcze %1 razy.</translation>
+    </message>
+    <message>
+        <source>It cannot be empty</source>
+        <translation>To pole nie może być puste</translation>
     </message>
 </context>
 <context>
@@ -3661,21 +3536,6 @@ Zaloguj się do %1 ID, aby uzyskać dodatkowe funkcje Przeglądarki, sklepu App 
     </message>
 </context>
 <context>
-    <name>SoundApplet</name>
-    <message>
-        <source>Volume</source>
-        <translation>Głośność</translation>
-    </message>
-    <message>
-        <source>Output</source>
-        <translation>Wyjście</translation>
-    </message>
-    <message>
-        <source>Sound settings</source>
-        <translation>Ustawienia dźwięku</translation>
-    </message>
-</context>
-<context>
     <name>SoundDevicemanagesPage</name>
     <message>
         <source>Output Devices</source>
@@ -3780,33 +3640,14 @@ Zaloguj się do %1 ID, aby uzyskać dodatkowe funkcje Przeglądarki, sklepu App 
     </message>
 </context>
 <context>
-    <name>SoundPlugin</name>
+    <name>SoundWorker</name>
     <message>
-        <source>Sound</source>
-        <translation>Dźwięk</translation>
-    </message>
-</context>
-<context>
-    <name>SoundView</name>
-    <message>
-        <source>Unmute</source>
-        <translation>Wyłącz wyciszenie</translation>
+        <source>Failed to enable intelligent noise reduction. Try again later.</source>
+        <translation>Nie udało się włączyć inteligentnej redukcji szumów. Spróbuj ponownie później.</translation>
     </message>
     <message>
-        <source>Mute</source>
-        <translation>Wycisz</translation>
-    </message>
-    <message>
-        <source>Sound settings</source>
-        <translation>Ustawienia dźwięku</translation>
-    </message>
-    <message>
-        <source>No output devices</source>
-        <translation>Brak urządzeń wyjściowych</translation>
-    </message>
-    <message>
-        <source>Volume %1</source>
-        <translation>Głośność %1</translation>
+        <source>Failed to disable intelligent noise reduction. Try again later.</source>
+        <translation>Nie udało się wyłączyć inteligentnej redukcji szumów. Spróbuj ponownie później.</translation>
     </message>
 </context>
 <context>
@@ -4417,6 +4258,14 @@ Zaloguj się do %1 ID, aby uzyskać dodatkowe funkcje Przeglądarki, sklepu App 
         <translation>Tylko dla aplikacji, których pasek tytułu jest rysowany przez menedżera okien.</translation>
     </message>
     <message>
+        <source>Show application menu in the title bar</source>
+        <translation>Pokaż menu aplikacji na pasku tytułowym</translation>
+    </message>
+    <message>
+        <source>Only suitable for application window title bars drawn by the window manager. Restart the application for changes to take effect.</source>
+        <translation>Tylko dla aplikacji, których pasek tytułu jest rysowany przez menedżera okien. Uruchom ponownie aplikację, aby zastosować zmiany.</translation>
+    </message>
+    <message>
         <source>Extremely small</source>
         <translation>Bardzo mała</translation>
     </message>
@@ -4720,83 +4569,217 @@ Zaloguj się do %1 ID, aby uzyskać dodatkowe funkcje Przeglądarki, sklepu App 
     </message>
 </context>
 <context>
-    <name>dde::wirelesscasting::StatePanel</name>
+    <name>SecurityQuestionVerificationDialog</name>
     <message>
-        <source>No available casting wireless monitors found</source>
-        <translation>Nie znaleziono dostępnych monitorów bezprzewodowych</translation>
+        <source>Remaining attempts: %1</source>
+        <translation>Pozostało prób: %1</translation>
     </message>
     <message>
-        <source>Disconnect</source>
-        <translation>Rozłącz</translation>
+        <source>Too many failed attempts. Please try again in %1 minutes.</source>
+        <translation>Zbyt wiele nieudanych prób. Spróbuj ponownie za %1 minut.</translation>
     </message>
     <message>
-        <source>Successfully cast the screen to %1</source>
-        <translation>Pomyślnie kastuję ekran na %1</translation>
+        <source>Content cannot be empty</source>
+        <translation>To pole nie może być puste</translation>
     </message>
     <message>
-        <source>The wireless card doesn&apos;t support this feature, and cannot cast the screen to a wireless monitor</source>
-        <translation>Karta bezprzewodowa nie wspiera tej funkcji i nie może kastować do monitora bezprzewodowego</translation>
+        <source>Reset Password</source>
+        <translation>Zresetuj hasło</translation>
     </message>
     <message>
-        <source>You need to enable wireless network to cast the screen to a wireless monitor</source>
-        <translation>Włącz sieć bezprzewodową, aby kastować ekran do ekranu bezprzewodowego</translation>
-    </message>
-</context>
-<context>
-    <name>dde::wirelesscasting::WirelessCastingApplet</name>
-    <message>
-        <source>Wireless Casting</source>
-        <translation>Kastowanie bezprzewodowe</translation>
+        <source>Please answer the following security questions to reset your password</source>
+        <translation>Odpowiedz na przedstawione pytania, aby zresetować hasło</translation>
     </message>
     <message>
-        <source>Multiple Display options</source>
-        <translation>Opcje wielu ekranów</translation>
+        <source>question%1</source>
+        <translation>Pytanie %1</translation>
     </message>
     <message>
-        <source>Display settings</source>
-        <translation>Ustawienia ekranu</translation>
+        <source>answer%1</source>
+        <translation>Odpowiedź %1</translation>
     </message>
     <message>
-        <source>Duplicate</source>
-        <translation>Duplikuj</translation>
+        <source>Required</source>
+        <translation>Wymagane</translation>
     </message>
     <message>
-        <source>Extend</source>
-        <translation>Rozszerz</translation>
+        <source>Too many failed attempts. Please try again later.</source>
+        <translation>Zbyt wiele nieudanych prób. Spróbuj ponownie później.</translation>
     </message>
     <message>
-        <source>Only on %1</source>
-        <translation>Tylko na %1</translation>
-    </message>
-</context>
-<context>
-    <name>dde::wirelesscasting::WirelessCastingItem</name>
-    <message>
-        <source>Multiple services started</source>
-        <translation>Uruchomiono wiele usług</translation>
+        <source>One or more answers are incorrect. You can try %1 more times.</source>
+        <translation>Jedna lub więcej odpowiedzi jest nieprawidłowych. Możesz spróbować jeszcze %1 razy.</translation>
     </message>
     <message>
-        <source>Connecting</source>
-        <translation>Łączenie</translation>
+        <source>Cancel</source>
+        <translation>Anuluj</translation>
     </message>
     <message>
-        <source>Not connected</source>
-        <translation>Nie połączono</translation>
-    </message>
-    <message>
-        <source>Multiple Displays</source>
-        <translation>Wiele ekranów</translation>
-    </message>
-    <message>
-        <source>Display settings</source>
-        <translation>Ustawienia ekranu</translation>
+        <source>Confirm</source>
+        <translation>Potwierdź</translation>
     </message>
 </context>
 <context>
-    <name>dde::wirelesscasting::WirelessCastingPlugin</name>
+    <name>PasswordResetDialog</name>
     <message>
-        <source>Multiple Displays</source>
-        <translation>Wiele ekranów</translation>
+        <source>Password cannot be empty</source>
+        <translation>Hasło nie może być puste</translation>
+    </message>
+    <message>
+        <source>Passwords do not match</source>
+        <translation>Hasła nie pasują do siebie</translation>
+    </message>
+    <message>
+        <source>The hint is visible to all users. Do not include the password here.</source>
+        <translation>Wskazówka jest widoczna dla wszystkich użytkowników. Nie podawaj tutaj swojego hasła. </translation>
+    </message>
+    <message>
+        <source>Reset Password</source>
+        <translation>Zresetuj hasło</translation>
+    </message>
+    <message>
+        <source>Resetting the password will clear the data stored in the keyring.</source>
+        <translation>Zresetowanie hasła spowoduje usunięcie danych zapisanych w keyringu.</translation>
+    </message>
+    <message>
+        <source>New password</source>
+        <translation>Nowe hasło</translation>
+    </message>
+    <message>
+        <source>Repeat Password</source>
+        <translation>Powtórz hasło</translation>
+    </message>
+    <message>
+        <source>Password hint</source>
+        <translation>Wskazówka do hasła</translation>
+    </message>
+    <message>
+        <source>Failed to reset password, please try again.</source>
+        <translation>Nie udało się zresetować hasła, spróbuj ponownie.</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Anuluj</translation>
+    </message>
+</context>
+<context>
+    <name>SecurityQuestionsLayout</name>
+    <message>
+        <source>What is the name of the city where you were born?</source>
+        <translation>Jak nazywa się miasto, w którym się urodziłeś?</translation>
+    </message>
+    <message>
+        <source>What is the name of your alma mater?</source>
+        <translation>Jak nazywa się Twoja uczelnia?</translation>
+    </message>
+    <message>
+        <source>Who is the person you love the most?</source>
+        <translation>Którą osobę najbardziej kochasz?</translation>
+    </message>
+    <message>
+        <source>What is your favorite animal?</source>
+        <translation>Jakie jest Twoje ulubione zwierzątko?</translation>
+    </message>
+    <message>
+        <source>What is your favorite music?</source>
+        <translation>Jaka jest Twoja ulubiona piosenka?</translation>
+    </message>
+    <message>
+        <source>What is your nickname?</source>
+        <translation>Jaka jest Twoja ksywka?</translation>
+    </message>
+    <message>
+        <source>Please select question%1</source>
+        <translation>Wybierz pytanie %1</translation>
+    </message>
+    <message>
+        <source>Please select a security question first</source>
+        <translation>Najpierw wybierz pytanie bezpieczeństwa</translation>
+    </message>
+    <message>
+        <source>This field is required</source>
+        <translation>To pole jest wymagane</translation>
+    </message>
+    <message>
+        <source>question%1</source>
+        <translation>Pytanie %1</translation>
+    </message>
+    <message>
+        <source>answer%1</source>
+        <translation>Odpowiedź %1</translation>
+    </message>
+    <message>
+        <source>Required</source>
+        <translation>Wymagane</translation>
+    </message>
+    <message>
+        <source>Answer cannot exceed 30 characters</source>
+        <translation>Odpowiedź nie może przekraczać 30 znaków</translation>
+    </message>
+</context>
+<context>
+    <name>SecurityQuestionsDialog</name>
+    <message>
+        <source>Password Reset Settings</source>
+        <translation>Ustawienia resetowania hasła</translation>
+    </message>
+    <message>
+        <source>If you forget your password, you can reset it via the following security questions</source>
+        <translation>Jeśli zapomnisz hasła, możesz je zresetować, odpowiadając na przedstawione pytania bezpieczeństwa</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Anuluj</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Zapisz</translation>
+    </message>
+</context>
+<context>
+    <name>PasswordWidget</name>
+    <message>
+        <source>New Password</source>
+        <translation>Nowe hasło</translation>
+    </message>
+    <message>
+        <source>Repeat Password</source>
+        <translation>Powtórz hasło</translation>
+    </message>
+    <message>
+        <source>Password Hint</source>
+        <translation>Wskazówka do hasła</translation>
+    </message>
+    <message>
+        <source>Required</source>
+        <translation>Wymagane</translation>
+    </message>
+    <message>
+        <source>Optional</source>
+        <translation>Opcjonalne</translation>
+    </message>
+    <message>
+        <source>Passwords do not match</source>
+        <translation>Hasła nie pasują do siebie</translation>
+    </message>
+    <message>
+        <source>The hint is visible to all users. Do not include the password here.</source>
+        <translation>Wskazówka będzie widoczna dla wszystkich użytkowników. Nie wprowadzaj tutaj swojego hasła.</translation>
+    </message>
+</context>
+<context>
+    <name>dcc::widgets::SecurityLevelItem</name>
+    <message>
+        <source>Weak</source>
+        <translation>Słabe</translation>
+    </message>
+    <message>
+        <source>Medium</source>
+        <translation>Średnie</translation>
+    </message>
+    <message>
+        <source>Strong</source>
+        <translation>Silne</translation>
     </message>
 </context>
 </TS>

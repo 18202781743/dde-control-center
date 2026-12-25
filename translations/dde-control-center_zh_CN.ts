@@ -310,6 +310,10 @@ UnionTech Software Technology Co., Ltd. is committed to research and improve the
 <context>
     <name>AuthenticationMain</name>
     <message>
+        <source>Automatically unlock and enter the desktop after successful face recognition</source>
+        <translation>识别成功后，自动解锁进入桌面</translation>
+    </message>
+    <message>
         <source>Biometric Authentication</source>
         <translation>生物认证</translation>
     </message>
@@ -537,28 +541,6 @@ UnionTech Software Technology Co., Ltd. is committed to research and improve the
     </message>
 </context>
 <context>
-    <name>BluetoothAdapterItem</name>
-    <message>
-        <source>My Devices</source>
-        <translation>我的设备</translation>
-    </message>
-</context>
-<context>
-    <name>BluetoothApplet</name>
-    <message>
-        <source>Bluetooth settings</source>
-        <translation>蓝牙设置</translation>
-    </message>
-    <message>
-        <source>Disable [Airplane Mode](#) first if you want to connect to a Bluetooth</source>
-        <translation>若要使用蓝牙功能，请先关闭[飞行模式](#)</translation>
-    </message>
-    <message>
-        <source>Turned off</source>
-        <translation>蓝牙关闭</translation>
-    </message>
-</context>
-<context>
     <name>BluetoothCtl</name>
     <message>
         <source>Edit</source>
@@ -590,56 +572,6 @@ UnionTech Software Technology Co., Ltd. is committed to research and improve the
     <message>
         <source>Not connected</source>
         <translation>未连接</translation>
-    </message>
-</context>
-<context>
-    <name>BluetoothItem</name>
-    <message>
-        <source>Bluetooth</source>
-        <translation>蓝牙</translation>
-    </message>
-    <message>
-        <source>Turn off</source>
-        <translation>关闭</translation>
-    </message>
-    <message>
-        <source>Turn on</source>
-        <translation>开启</translation>
-    </message>
-    <message>
-        <source>Bluetooth settings</source>
-        <translation>蓝牙设置</translation>
-    </message>
-    <message>
-        <source>%1 connected</source>
-        <translation>%1 已连接</translation>
-    </message>
-    <message>
-        <source>Connected %1</source>
-        <translation>已连接%1</translation>
-    </message>
-    <message>
-        <source>Connecting...</source>
-        <translation>正在连接...</translation>
-    </message>
-    <message>
-        <source>Not connected</source>
-        <translation>未连接</translation>
-    </message>
-    <message>
-        <source>Turned off</source>
-        <translation>蓝牙关闭</translation>
-    </message>
-    <message>
-        <source>Off</source>
-        <translation>关闭</translation>
-    </message>
-</context>
-<context>
-    <name>BluetoothPlugin</name>
-    <message>
-        <source>Bluetooth</source>
-        <translation>蓝牙</translation>
     </message>
 </context>
 <context>
@@ -727,31 +659,6 @@ UnionTech Software Technology Co., Ltd. is committed to research and improve the
     <message>
         <source>Adjust the size of the logo animation on the system startup interface</source>
         <translation>调整系统启动界面的logo动画尺寸大小</translation>
-    </message>
-</context>
-<context>
-    <name>BrightnessApplet</name>
-    <message>
-        <source>Brightness</source>
-        <translation>亮度</translation>
-    </message>
-    <message>
-        <source>Display settings</source>
-        <translation>显示设置</translation>
-    </message>
-</context>
-<context>
-    <name>BrightnessItem</name>
-    <message>
-        <source>Display settings</source>
-        <translation>显示设置</translation>
-    </message>
-</context>
-<context>
-    <name>BrightnessPlugin</name>
-    <message>
-        <source>Brightness</source>
-        <translation>亮度</translation>
     </message>
 </context>
 <context>
@@ -1190,6 +1097,11 @@ UnionTech Software Technology Co., Ltd. is committed to research and improve the
     <message>
         <source>Full name cannot contain colons</source>
         <translation>全名不能包含冒号</translation>
+    </message>
+
+    <message>
+        <source>Set Up Security Questions for Password Reset</source>
+        <translation>设置安全问题用于重置密码</translation>
     </message>
 </context>
 <context>
@@ -1813,13 +1725,6 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
 </context>
 <context>
-    <name>DeviceControlWidget</name>
-    <message>
-        <source>Other Devices</source>
-        <translation>其他设备</translation>
-    </message>
-</context>
-<context>
     <name>DisclaimerControl</name>
     <message>
         <source>Disclaimer</source>
@@ -2163,7 +2068,7 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
     <message>
         <source>Fashion Mode</source>
-        <translation type="unfinished"/>
+        <translation>时尚模式</translation>
     </message>
 </context>
 <context>
@@ -2171,100 +2076,6 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     <message>
         <source>Confirm</source>
         <translation>确定</translation>
-    </message>
-</context>
-<context>
-    <name>EyeComfortModeItem</name>
-    <message>
-        <source>Eye Comfort</source>
-        <translation>护眼模式</translation>
-    </message>
-    <message>
-        <source>Display settings</source>
-        <translation>显示设置</translation>
-    </message>
-    <message>
-        <source>Eye comfort</source>
-        <translation>护眼模式</translation>
-    </message>
-    <message>
-        <source>Theme</source>
-        <translation>主题</translation>
-    </message>
-    <message>
-        <source>On</source>
-        <translation>开启</translation>
-    </message>
-    <message>
-        <source>Off</source>
-        <translation>关闭</translation>
-    </message>
-    <message>
-        <source>Light</source>
-        <translation>浅色</translation>
-    </message>
-    <message>
-        <source>Dark</source>
-        <translation>深色</translation>
-    </message>
-    <message>
-        <source>Auto</source>
-        <translation>自动</translation>
-    </message>
-    <message>
-        <source>Disable eye comfort</source>
-        <translation>关闭护眼模式</translation>
-    </message>
-    <message>
-        <source>Enable eye comfort</source>
-        <translation>开启护眼模式</translation>
-    </message>
-    <message>
-        <source>Display Settings</source>
-        <translation>显示设置</translation>
-    </message>
-    <message>
-        <source>Eye comfort enabled</source>
-        <translation>护眼模式开启</translation>
-    </message>
-    <message>
-        <source>Eye comfort disabled</source>
-        <translation>护眼模式关闭</translation>
-    </message>
-    <message>
-        <source>Theme: Light</source>
-        <translation>主题：浅色</translation>
-    </message>
-    <message>
-        <source>Theme: Dark</source>
-        <translation>主题：深色</translation>
-    </message>
-    <message>
-        <source>Theme: Auto</source>
-        <translation>主题：自动</translation>
-    </message>
-    <message>
-        <source>Visual effect</source>
-        <translation>视觉效果</translation>
-    </message>
-</context>
-<context>
-    <name>EyeComfortmodeApplet</name>
-    <message>
-        <source>Light</source>
-        <translation>浅色</translation>
-    </message>
-    <message>
-        <source>Dark</source>
-        <translation>深色</translation>
-    </message>
-    <message>
-        <source>Auto</source>
-        <translation>自动</translation>
-    </message>
-    <message>
-        <source>Theme</source>
-        <translation>主题</translation>
     </message>
 </context>
 <context>
@@ -2392,7 +2203,7 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
         <translation>设备空闲省电</translation>
     </message>
     <message>
-        <source>Reduce the power consumption of idle USB, PCIe and SATA storage devices when using battery to extend battery life. May affect device response speed or stability.</source>
+        <source>Reduce power consumption of some idle USB, PCIe, and SATA storage devices when running on battery to extend battery life. May affect device responsiveness or stability.</source>
         <translation>使用电池时降低部分闲置的 USB、PCIe 及 SATA 存储设备的功耗，以延长续航时间。可能影响设备响应速度或稳定性。</translation>
     </message>
 </context>
@@ -2570,6 +2381,19 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
         <source>Reset password</source>
         <translation>重设密码</translation>
     </message>
+
+    <message>
+        <source>Password Reset Settings</source>
+        <translation>重置密码设置</translation>
+    </message>
+    <message>
+        <source>For logging in when you forget your password</source>
+        <translation>用于在忘记密码时登录</translation>
+    </message>
+    <message>
+        <source>Settings</source>
+        <translation>去设置</translation>
+    </message>
 </context>
 <context>
     <name>LogoModule</name>
@@ -2608,17 +2432,11 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
         <source>Input Device</source>
         <translation>输入设备</translation>
     </message>
-</context>
-<context>
-    <name>MonitorItemWidget</name>
     <message>
-        <source>Connecting</source>
-        <translation>正在连接</translation>
+        <source>Intelligent Noise Reduction</source>
+        <translation>智能降噪</translation>
     </message>
-    <message>
-        <source>Cancel</source>
-        <translation>取消连接</translation>
-    </message>
+
 </context>
 <context>
     <name>Mouse</name>
@@ -3026,13 +2844,6 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
 </context>
 <context>
-    <name>PluginItemWidget</name>
-    <message>
-        <source>Disconnect</source>
-        <translation>断 开</translation>
-    </message>
-</context>
-<context>
     <name>Power</name>
     <message>
         <source>Power saving settings, screen and suspend</source>
@@ -3320,6 +3131,70 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
         <source>%1 (%2)</source>
         <comment>Language and region name, e.g. Chinese (China)</comment>
         <translation>%1 (%2)</translation>
+    </message>
+    <message>
+        <source>What is the name of the city where you were born?</source>
+        <translation>你出生的城市的名称是什么？</translation>
+    </message>
+    <message>
+        <source>What is the name of your alma mater?</source>
+        <translation>你的母校名称是什么？</translation>
+    </message>
+    <message>
+        <source>Who is the person you love the most?</source>
+        <translation>你最爱的人是谁？</translation>
+    </message>
+    <message>
+        <source>What is your favorite animal?</source>
+        <translation>你最喜欢的动物是什么？</translation>
+    </message>
+    <message>
+        <source>What is your favorite music?</source>
+        <translation>你最喜欢的音乐是什么？</translation>
+    </message>
+    <message>
+        <source>What is your nickname?</source>
+        <translation>你的昵称叫什么？</translation>
+    </message>
+    <message>
+        <source>Reset Password</source>
+        <translation>重置密码</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>取消</translation>
+    </message>
+    <message>
+        <source>Confirm</source>
+        <translation>确定</translation>
+    </message>
+    <message>
+        <source>Answer %1 (Required)</source>
+        <translation>答案%1（必填）</translation>
+    </message>
+    <message>
+        <source>Content cannot be empty</source>
+        <translation>内容不能为空</translation>
+    </message>
+    <message>
+        <source>Remaining attempts: %1</source>
+        <translation>剩余尝试次数：%1</translation>
+    </message>
+    <message>
+        <source>Too many failed attempts. Please try again later.</source>
+        <translation>尝试次数过多，请稍后再试。</translation>
+    </message>
+    <message>
+        <source>Too many failed attempts. Please try again in %1 minutes.</source>
+        <translation>尝试次数过多，请在 %1 分钟后重试。</translation>
+    </message>
+    <message>
+        <source>One or more answers are incorrect. You can try %1 more times.</source>
+        <translation>一个或多个答案不正确，还可以尝试%1次！</translation>
+    </message>
+    <message>
+        <source>It cannot be empty</source>
+        <translation>内容不能为空</translation>
     </message>
 </context>
 <context>
@@ -3658,21 +3533,6 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
 </context>
 <context>
-    <name>SoundApplet</name>
-    <message>
-        <source>Volume</source>
-        <translation>音量</translation>
-    </message>
-    <message>
-        <source>Output</source>
-        <translation>输出</translation>
-    </message>
-    <message>
-        <source>Sound settings</source>
-        <translation>声音设置</translation>
-    </message>
-</context>
-<context>
     <name>SoundDevicemanagesPage</name>
     <message>
         <source>Output Devices</source>
@@ -3777,33 +3637,14 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
 </context>
 <context>
-    <name>SoundPlugin</name>
+    <name>SoundWorker</name>
     <message>
-        <source>Sound</source>
-        <translation>声音</translation>
-    </message>
-</context>
-<context>
-    <name>SoundView</name>
-    <message>
-        <source>Unmute</source>
-        <translation>取消静音</translation>
+        <source>Failed to enable intelligent noise reduction. Try again later.</source>
+        <translation>智能降噪开启失败，请稍后重试</translation>
     </message>
     <message>
-        <source>Mute</source>
-        <translation>静音</translation>
-    </message>
-    <message>
-        <source>Sound settings</source>
-        <translation>声音设置</translation>
-    </message>
-    <message>
-        <source>No output devices</source>
-        <translation>无声音输出设备</translation>
-    </message>
-    <message>
-        <source>Volume %1</source>
-        <translation>当前音量 %1</translation>
+        <source>Failed to disable intelligent noise reduction. Try again later.</source>
+        <translation>智能降噪关闭失败，请稍后重试</translation>
     </message>
 </context>
 <context>
@@ -4414,6 +4255,14 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
         <translation>仅适用于窗口管理器绘制的应用标题栏</translation>
     </message>
     <message>
+        <source>Show application menu in the title bar</source>
+        <translation>标题栏显示应用菜单</translation>
+    </message>
+    <message>
+        <source>Only suitable for application window title bars drawn by the window manager. Restart the application for changes to take effect.</source>
+        <translation>仅适用于窗口管理器绘制的应用标题栏，重启应用生效</translation>
+    </message>
+    <message>
         <source>Extremely small</source>
         <translation>极小</translation>
     </message>
@@ -4717,83 +4566,217 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
 </context>
 <context>
-    <name>dde::wirelesscasting::StatePanel</name>
+    <name>SecurityQuestionVerificationDialog</name>
     <message>
-        <source>No available casting wireless monitors found</source>
-        <translation>没有找到可用的无线显示器</translation>
+        <source>Remaining attempts: %1</source>
+        <translation>剩余尝试次数：%1</translation>
     </message>
     <message>
-        <source>Disconnect</source>
-        <translation>断开连接</translation>
+        <source>Too many failed attempts. Please try again in %1 minutes.</source>
+        <translation>尝试次数过多，请在 %1 分钟后重试。</translation>
     </message>
     <message>
-        <source>Successfully cast the screen to %1</source>
-        <translation>已成功投屏至%1</translation>
+        <source>Content cannot be empty</source>
+        <translation>内容不能为空</translation>
     </message>
     <message>
-        <source>The wireless card doesn&apos;t support this feature, and cannot cast the screen to a wireless monitor</source>
-        <translation>无线网卡不支持此功能，无法将屏幕投送至无线显示器</translation>
+        <source>Reset Password</source>
+        <translation>重置密码</translation>
     </message>
     <message>
-        <source>You need to enable wireless network to cast the screen to a wireless monitor</source>
-        <translation>需要启用无线网卡，才能将屏幕投送至无线显示器</translation>
-    </message>
-</context>
-<context>
-    <name>dde::wirelesscasting::WirelessCastingApplet</name>
-    <message>
-        <source>Wireless Casting</source>
-        <translation>无线投屏</translation>
+        <source>Please answer the following security questions to reset your password</source>
+        <translation>请回答以下安全问题，重置您的密码</translation>
     </message>
     <message>
-        <source>Multiple Display options</source>
-        <translation>多屏显示选项</translation>
+        <source>question%1</source>
+        <translation>问题%1</translation>
     </message>
     <message>
-        <source>Display settings</source>
-        <translation>显示设置</translation>
+        <source>answer%1</source>
+        <translation>答案%1</translation>
     </message>
     <message>
-        <source>Duplicate</source>
-        <translation>复制</translation>
+        <source>Required</source>
+        <translation>必填</translation>
     </message>
     <message>
-        <source>Extend</source>
-        <translation>扩展</translation>
+        <source>Too many failed attempts. Please try again later.</source>
+        <translation>尝试次数过多，请稍后再试。</translation>
     </message>
     <message>
-        <source>Only on %1</source>
-        <translation>仅%1屏</translation>
-    </message>
-</context>
-<context>
-    <name>dde::wirelesscasting::WirelessCastingItem</name>
-    <message>
-        <source>Multiple services started</source>
-        <translation>多个服务开启</translation>
+        <source>One or more answers are incorrect. You can try %1 more times.</source>
+        <translation>一个或多个答案不正确，还可以尝试%1次！</translation>
     </message>
     <message>
-        <source>Connecting</source>
-        <translation>正在连接</translation>
+        <source>Cancel</source>
+        <translation>取消</translation>
     </message>
     <message>
-        <source>Not connected</source>
-        <translation>未连接</translation>
-    </message>
-    <message>
-        <source>Multiple Displays</source>
-        <translation>多屏显示</translation>
-    </message>
-    <message>
-        <source>Display settings</source>
-        <translation>显示设置</translation>
+        <source>Confirm</source>
+        <translation>确定</translation>
     </message>
 </context>
 <context>
-    <name>dde::wirelesscasting::WirelessCastingPlugin</name>
+    <name>PasswordResetDialog</name>
     <message>
-        <source>Multiple Displays</source>
-        <translation>多屏显示</translation>
+        <source>Password cannot be empty</source>
+        <translation>密码不能为空</translation>
+    </message>
+    <message>
+        <source>Passwords do not match</source>
+        <translation>密码不一致</translation>
+    </message>
+    <message>
+        <source>The hint is visible to all users. Do not include the password here.</source>
+        <translation>密码提示对所有人可见，切勿包含具体密码信息</translation>
+    </message>
+    <message>
+        <source>Reset Password</source>
+        <translation>重置密码</translation>
+    </message>
+    <message>
+        <source>Resetting the password will clear the data stored in the keyring.</source>
+        <translation>重设密码将会清除密钥环内已存储的数据</translation>
+    </message>
+    <message>
+        <source>New password</source>
+        <translation>新密码</translation>
+    </message>
+    <message>
+        <source>Repeat Password</source>
+        <translation>重复密码</translation>
+    </message>
+    <message>
+        <source>Password hint</source>
+        <translation>密码提示</translation>
+    </message>
+    <message>
+        <source>Failed to reset password, please try again.</source>
+        <translation>重置密码失败，请重试</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>取消</translation>
+    </message>
+</context>
+<context>
+    <name>SecurityQuestionsLayout</name>
+    <message>
+        <source>What is the name of the city where you were born?</source>
+        <translation>你出生的城市的名称是什么？</translation>
+    </message>
+    <message>
+        <source>What is the name of your alma mater?</source>
+        <translation>你的母校名称是什么？</translation>
+    </message>
+    <message>
+        <source>Who is the person you love the most?</source>
+        <translation>你最爱的人是谁？</translation>
+    </message>
+    <message>
+        <source>What is your favorite animal?</source>
+        <translation>你最喜欢的动物是什么？</translation>
+    </message>
+    <message>
+        <source>What is your favorite music?</source>
+        <translation>你最喜欢的音乐是什么？</translation>
+    </message>
+    <message>
+        <source>What is your nickname?</source>
+        <translation>你的昵称叫什么？</translation>
+    </message>
+    <message>
+        <source>Please select question%1</source>
+        <translation>请选择安全问题%1</translation>
+    </message>
+    <message>
+        <source>Please select a security question first</source>
+        <translation>请先选择安全问题</translation>
+    </message>
+    <message>
+        <source>This field is required</source>
+        <translation>此字段必填</translation>
+    </message>
+    <message>
+        <source>question%1</source>
+        <translation>问题%1</translation>
+    </message>
+    <message>
+        <source>answer%1</source>
+        <translation>答案%1</translation>
+    </message>
+    <message>
+        <source>Required</source>
+        <translation>必填</translation>
+    </message>
+    <message>
+        <source>Answer cannot exceed 30 characters</source>
+        <translation>答案不能超过30个字符</translation>
+    </message>
+</context>
+<context>
+    <name>SecurityQuestionsDialog</name>
+    <message>
+        <source>Password Reset Settings</source>
+        <translation>重置密码设置</translation>
+    </message>
+    <message>
+        <source>If you forget your password, you can reset it via the following security questions</source>
+        <translation>如果忘记密码，可通过验证以下安全问题重置密码</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>取消</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>保存</translation>
+    </message>
+</context>
+<context>
+    <name>PasswordWidget</name>
+    <message>
+        <source>New Password</source>
+        <translation>新密码</translation>
+    </message>
+    <message>
+        <source>Repeat Password</source>
+        <translation>重复密码</translation>
+    </message>
+    <message>
+        <source>Password Hint</source>
+        <translation>密码提示</translation>
+    </message>
+    <message>
+        <source>Required</source>
+        <translation>必填</translation>
+    </message>
+    <message>
+        <source>Optional</source>
+        <translation>选填</translation>
+    </message>
+    <message>
+        <source>Passwords do not match</source>
+        <translation>密码不一致</translation>
+    </message>
+    <message>
+        <source>The hint is visible to all users. Do not include the password here.</source>
+        <translation>密码提示对所有人可见，切勿包含具体密码信息</translation>
+    </message>
+</context>
+<context>
+    <name>dcc::widgets::SecurityLevelItem</name>
+    <message>
+        <source>Weak</source>
+        <translation>强度低</translation>
+    </message>
+    <message>
+        <source>Medium</source>
+        <translation>强度中</translation>
+    </message>
+    <message>
+        <source>Strong</source>
+        <translation>强度高</translation>
     </message>
 </context>
 </TS>

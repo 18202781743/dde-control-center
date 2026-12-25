@@ -12,6 +12,11 @@
 
 namespace dccV25 {
 
+static double roundedRate(double rate)
+{
+    return qRound(rate * 100.0) / 100.0;
+}
+
 DccScreenItem *DccScreenItemPrivate::New(Monitor *monitor, DccScreen *screen)
 {
     DccScreenItem *item = new DccScreenItem(screen);
@@ -190,7 +195,7 @@ void DccScreenPrivate::setMode(QSize resolution, double rate)
         quint32 id = 0;
         for (auto mode : monitor->modeList()) {
             if (mode.width() == resolution.width() && mode.height() == resolution.height()) {
-                if (mode.rate() == rate) {
+                if (roundedRate(mode.rate()) == roundedRate(rate)) {
                     id = mode.id();
                     break;
                 } else if (id == 0) {
@@ -266,7 +271,7 @@ void DccScreenPrivate::updateRateList()
     Resolution currentMode = monitor()->currentMode();
     for (auto mode : monitor()->modeList()) {
         if (mode.width() == currentMode.width() && mode.height() == currentMode.height()) {
-            double rate = qRound(mode.rate() * 100) / 100.0;
+            double rate = roundedRate(mode.rate());
             if (!rateList.contains(rate)) {
                 rateList.append(rate);
             }
@@ -358,9 +363,14 @@ int DccScreen::width() const
     if (!WQt::Utils::isTreeland()) {
         return monitor->scale() > 0 ? (monitor->w() / monitor->scale()) : monitor->w();
     }
+    // Match wlroots wlr_output_effective_resolution: truncate (width / scale)
+    // instead of rounding, so layout math agrees with wlr-randr.
     const bool rotated = monitor->rotate() == Monitor::Rotation90 || monitor->rotate() == Monitor::Rotation270;
     const int width = rotated ? monitor->h() : monitor->w();
-    return monitor->scale() > 0 ? qRound(width / monitor->scale()) : width;
+    if (monitor->scale() <= 0) {
+        return width;
+    }
+    return static_cast<int>(static_cast<float>(width) / static_cast<float>(monitor->scale()));
 }
 
 int DccScreen::height() const
@@ -369,9 +379,13 @@ int DccScreen::height() const
     if (!WQt::Utils::isTreeland()) {
         return monitor->scale() > 0 ? (monitor->h() / monitor->scale()) : monitor->h();
     }
+    // Same wlroots truncation rule as width().
     const bool rotated = monitor->rotate() == Monitor::Rotation90 || monitor->rotate() == Monitor::Rotation270;
     const int height = rotated ? monitor->w() : monitor->h();
-    return monitor->scale() > 0 ? qRound(height / monitor->scale()) : height;
+    if (monitor->scale() <= 0) {
+        return height;
+    }
+    return static_cast<int>(static_cast<float>(height) / static_cast<float>(monitor->scale()));
 }
 
 QSize DccScreen::bestResolution() const
@@ -393,12 +407,12 @@ void DccScreen::setCurrentResolution(const QSize &resolution)
 
 double DccScreen::bestRate() const
 {
-    return d_ptrDccScreen->monitor()->bestMode().rate();
+    return roundedRate(d_ptrDccScreen->monitor()->bestMode().rate());
 }
 
 double DccScreen::currentRate() const
 {
-    return d_ptrDccScreen->monitor()->currentMode().rate();
+    return roundedRate(d_ptrDccScreen->monitor()->currentMode().rate());
 }
 
 void DccScreen::setCurrentRate(const double &rate)

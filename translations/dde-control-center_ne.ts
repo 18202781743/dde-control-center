@@ -298,6 +298,10 @@ UnionTech Software Technology Co., Ltd. is committed to research and improve the
 <context>
     <name>AuthenticationMain</name>
     <message>
+        <source>Automatically unlock and enter the desktop after successful face recognition</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
         <source>Biometric Authentication</source>
         <translation type="unfinished"/>
     </message>
@@ -525,28 +529,6 @@ UnionTech Software Technology Co., Ltd. is committed to research and improve the
     </message>
 </context>
 <context>
-    <name>BluetoothAdapterItem</name>
-    <message>
-        <source>My Devices</source>
-        <translation>माई डेविस्न</translation>
-    </message>
-</context>
-<context>
-    <name>BluetoothApplet</name>
-    <message>
-        <source>Bluetooth settings</source>
-        <translation>ब्लूटूथ सेटिङहरू</translation>
-    </message>
-    <message>
-        <source>Disable [Airplane Mode](#) first if you want to connect to a Bluetooth</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <source>Turned off</source>
-        <translation>कुनैही बाहिर छ</translation>
-    </message>
-</context>
-<context>
     <name>BluetoothCtl</name>
     <message>
         <source>Edit</source>
@@ -578,56 +560,6 @@ UnionTech Software Technology Co., Ltd. is committed to research and improve the
     <message>
         <source>Not connected</source>
         <translation>संपर्क गरिनेको छैन</translation>
-    </message>
-</context>
-<context>
-    <name>BluetoothItem</name>
-    <message>
-        <source>Bluetooth</source>
-        <translation>ब्लुटूथ</translation>
-    </message>
-    <message>
-        <source>Turn off</source>
-        <translation>कुनैही बाहिर गर्न</translation>
-    </message>
-    <message>
-        <source>Turn on</source>
-        <translation>कुनैही भएको गर्न</translation>
-    </message>
-    <message>
-        <source>Bluetooth settings</source>
-        <translation>ब्लूटूथ सेटिङहरू</translation>
-    </message>
-    <message>
-        <source>%1 connected</source>
-        <translation>%1 संयुक्त छ</translation>
-    </message>
-    <message>
-        <source>Connected %1</source>
-        <translation>%1 संयुक्त छ</translation>
-    </message>
-    <message>
-        <source>Connecting...</source>
-        <translation>संयुक्त गर्दैको...</translation>
-    </message>
-    <message>
-        <source>Not connected</source>
-        <translation>संयुक्त छैन</translation>
-    </message>
-    <message>
-        <source>Turned off</source>
-        <translation>कुनैही बाहिर छ</translation>
-    </message>
-    <message>
-        <source>Off</source>
-        <translation>बाहिर</translation>
-    </message>
-</context>
-<context>
-    <name>BluetoothPlugin</name>
-    <message>
-        <source>Bluetooth</source>
-        <translation>ब्लुटूथ</translation>
     </message>
 </context>
 <context>
@@ -715,31 +647,6 @@ UnionTech Software Technology Co., Ltd. is committed to research and improve the
     <message>
         <source>Adjust the size of the logo animation on the system startup interface</source>
         <translation>सिस्टम शुरू गर्ने टाइपमा लोगो आनिमेशनको आकार सम्पादन गर्नुहोस्</translation>
-    </message>
-</context>
-<context>
-    <name>BrightnessApplet</name>
-    <message>
-        <source>Brightness</source>
-        <translation>लाम्बीता</translation>
-    </message>
-    <message>
-        <source>Display settings</source>
-        <translation>प्रदर्शन सेटिङहरू</translation>
-    </message>
-</context>
-<context>
-    <name>BrightnessItem</name>
-    <message>
-        <source>Display settings</source>
-        <translation>प्रदर्शन सेटिङहरू</translation>
-    </message>
-</context>
-<context>
-    <name>BrightnessPlugin</name>
-    <message>
-        <source>Brightness</source>
-        <translation>लाम्बीता</translation>
     </message>
 </context>
 <context>
@@ -1178,6 +1085,11 @@ UnionTech Software Technology Co., Ltd. is committed to research and improve the
     </message>
     <message>
         <source>Full name cannot contain colons</source>
+        <translation type="unfinished"/>
+    </message>
+
+    <message>
+        <source>Set Up Security Questions for Password Reset</source>
         <translation type="unfinished"/>
     </message>
 </context>
@@ -1805,13 +1717,6 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
 </context>
 <context>
-    <name>DeviceControlWidget</name>
-    <message>
-        <source>Other Devices</source>
-        <translation>अन्य यस्ताहरू</translation>
-    </message>
-</context>
-<context>
     <name>DisclaimerControl</name>
     <message>
         <source>Disclaimer</source>
@@ -2166,100 +2071,6 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
 </context>
 <context>
-    <name>EyeComfortModeItem</name>
-    <message>
-        <source>Eye Comfort</source>
-        <translation>कुराकानी सुरक्षा</translation>
-    </message>
-    <message>
-        <source>Display settings</source>
-        <translation>प्रदर्शन सेटिङहरू</translation>
-    </message>
-    <message>
-        <source>Eye comfort</source>
-        <translation>कुराकानी सुरक्षा</translation>
-    </message>
-    <message>
-        <source>Theme</source>
-        <translation>थीम</translation>
-    </message>
-    <message>
-        <source>On</source>
-        <translation>कोडलाई खोल्नुहोस्</translation>
-    </message>
-    <message>
-        <source>Off</source>
-        <translation>कोडलाई बन्द गर्नुहोस्</translation>
-    </message>
-    <message>
-        <source>Light</source>
-        <translation>सफाई</translation>
-    </message>
-    <message>
-        <source>Dark</source>
-        <translation>सूनी</translation>
-    </message>
-    <message>
-        <source>Auto</source>
-        <translation>अटोमेटिक</translation>
-    </message>
-    <message>
-        <source>Disable eye comfort</source>
-        <translation>कुराकानी सुरक्षाको बन्द</translation>
-    </message>
-    <message>
-        <source>Enable eye comfort</source>
-        <translation>कुराकानी सुरक्षाको खोल</translation>
-    </message>
-    <message>
-        <source>Display Settings</source>
-        <translation>प्रदर्शन सेटिङहरू</translation>
-    </message>
-    <message>
-        <source>Eye comfort enabled</source>
-        <translation>कुराकानी सुरक्षा खोलिएको</translation>
-    </message>
-    <message>
-        <source>Eye comfort disabled</source>
-        <translation>कुराकानी सुरक्षा बन्द गरिएको</translation>
-    </message>
-    <message>
-        <source>Theme: Light</source>
-        <translation>थीम: सफाई</translation>
-    </message>
-    <message>
-        <source>Theme: Dark</source>
-        <translation>थीम: सूनी</translation>
-    </message>
-    <message>
-        <source>Theme: Auto</source>
-        <translation>थीम: अटोमेटिक</translation>
-    </message>
-    <message>
-        <source>Visual effect</source>
-        <translation>भावको प्रभाव</translation>
-    </message>
-</context>
-<context>
-    <name>EyeComfortmodeApplet</name>
-    <message>
-        <source>Light</source>
-        <translation>सफाई</translation>
-    </message>
-    <message>
-        <source>Dark</source>
-        <translation>सूनी</translation>
-    </message>
-    <message>
-        <source>Auto</source>
-        <translation>अटोमेटिक</translation>
-    </message>
-    <message>
-        <source>Theme</source>
-        <translation>थीम</translation>
-    </message>
-</context>
-<context>
     <name>FileAndFolder</name>
     <message>
         <source>Allow below apps to access these files and folders:</source>
@@ -2384,7 +2195,7 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
         <translation type="unfinished"/>
     </message>
     <message>
-        <source>Reduce the power consumption of idle USB, PCIe and SATA storage devices when using battery to extend battery life. May affect device response speed or stability.</source>
+        <source>Reduce power consumption of some idle USB, PCIe, and SATA storage devices when running on battery to extend battery life. May affect device responsiveness or stability.</source>
         <translation type="unfinished"/>
     </message>
 </context>
@@ -2562,6 +2373,19 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
         <source>Reset password</source>
         <translation type="unfinished"/>
     </message>
+
+    <message>
+        <source>Password Reset Settings</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>For logging in when you forget your password</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Settings</source>
+        <translation type="unfinished"/>
+    </message>
 </context>
 <context>
     <name>LogoModule</name>
@@ -2600,17 +2424,11 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
         <source>Input Device</source>
         <translation type="unfinished"/>
     </message>
-</context>
-<context>
-    <name>MonitorItemWidget</name>
     <message>
-        <source>Connecting</source>
+        <source>Intelligent Noise Reduction</source>
         <translation type="unfinished"/>
     </message>
-    <message>
-        <source>Cancel</source>
-        <translation type="unfinished"/>
-    </message>
+
 </context>
 <context>
     <name>Mouse</name>
@@ -3018,13 +2836,6 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
 </context>
 <context>
-    <name>PluginItemWidget</name>
-    <message>
-        <source>Disconnect</source>
-        <translation type="unfinished"/>
-    </message>
-</context>
-<context>
     <name>Power</name>
     <message>
         <source>Power saving settings, screen and suspend</source>
@@ -3311,6 +3122,70 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     <message>
         <source>%1 (%2)</source>
         <comment>Language and region name, e.g. Chinese (China)</comment>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>What is the name of the city where you were born?</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>What is the name of your alma mater?</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Who is the person you love the most?</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>What is your favorite animal?</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>What is your favorite music?</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>What is your nickname?</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Reset Password</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>रद्द गर्नुहोस्</translation>
+    </message>
+    <message>
+        <source>Confirm</source>
+        <translation>पक्का गर्नु</translation>
+    </message>
+    <message>
+        <source>Answer %1 (Required)</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Content cannot be empty</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Remaining attempts: %1</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Too many failed attempts. Please try again later.</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Too many failed attempts. Please try again in %1 minutes.</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>One or more answers are incorrect. You can try %1 more times.</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>It cannot be empty</source>
         <translation type="unfinished"/>
     </message>
 </context>
@@ -3650,21 +3525,6 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
 </context>
 <context>
-    <name>SoundApplet</name>
-    <message>
-        <source>Volume</source>
-        <translation>वॉक्योम</translation>
-    </message>
-    <message>
-        <source>Output</source>
-        <translation>आउटपुट</translation>
-    </message>
-    <message>
-        <source>Sound settings</source>
-        <translation>सोन्ड सेटिङस</translation>
-    </message>
-</context>
-<context>
     <name>SoundDevicemanagesPage</name>
     <message>
         <source>Output Devices</source>
@@ -3769,33 +3629,14 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
 </context>
 <context>
-    <name>SoundPlugin</name>
+    <name>SoundWorker</name>
     <message>
-        <source>Sound</source>
-        <translation>ध्वनि/आवाज</translation>
-    </message>
-</context>
-<context>
-    <name>SoundView</name>
-    <message>
-        <source>Unmute</source>
-        <translation>म्युट बाँको</translation>
+        <source>Failed to enable intelligent noise reduction. Try again later.</source>
+        <translation type="unfinished"/>
     </message>
     <message>
-        <source>Mute</source>
-        <translation>म्युट</translation>
-    </message>
-    <message>
-        <source>Sound settings</source>
-        <translation>सोन्ड सेटिङस</translation>
-    </message>
-    <message>
-        <source>No output devices</source>
-        <translation>आउटपुट डाइवाइस छैन</translation>
-    </message>
-    <message>
-        <source>Volume %1</source>
-        <translation>वॉक्योम %1</translation>
+        <source>Failed to disable intelligent noise reduction. Try again later.</source>
+        <translation type="unfinished"/>
     </message>
 </context>
 <context>
@@ -4406,6 +4247,14 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
         <translation>केवल विंडो मैनेजर द्वारा खेल्ने वालो विंडोको शीर्ष लाइनका लागि उपयुक्त छ।</translation>
     </message>
     <message>
+        <source>Show application menu in the title bar</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Only suitable for application window title bars drawn by the window manager. Restart the application for changes to take effect.</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
         <source>Extremely small</source>
         <translation>कामपन्न बहिरून कम</translation>
     </message>
@@ -4709,82 +4558,216 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
 </context>
 <context>
-    <name>dde::wirelesscasting::StatePanel</name>
+    <name>SecurityQuestionVerificationDialog</name>
     <message>
-        <source>No available casting wireless monitors found</source>
+        <source>Remaining attempts: %1</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <source>Disconnect</source>
+        <source>Too many failed attempts. Please try again in %1 minutes.</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <source>Successfully cast the screen to %1</source>
+        <source>Content cannot be empty</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <source>The wireless card doesn&apos;t support this feature, and cannot cast the screen to a wireless monitor</source>
+        <source>Reset Password</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <source>You need to enable wireless network to cast the screen to a wireless monitor</source>
-        <translation type="unfinished"/>
-    </message>
-</context>
-<context>
-    <name>dde::wirelesscasting::WirelessCastingApplet</name>
-    <message>
-        <source>Wireless Casting</source>
+        <source>Please answer the following security questions to reset your password</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <source>Multiple Display options</source>
+        <source>question%1</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <source>Display settings</source>
+        <source>answer%1</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <source>Duplicate</source>
+        <source>Required</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <source>Extend</source>
+        <source>Too many failed attempts. Please try again later.</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <source>Only on %1</source>
-        <translation type="unfinished"/>
-    </message>
-</context>
-<context>
-    <name>dde::wirelesscasting::WirelessCastingItem</name>
-    <message>
-        <source>Multiple services started</source>
+        <source>One or more answers are incorrect. You can try %1 more times.</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <source>Connecting</source>
+        <source>Cancel</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <source>Not connected</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <source>Multiple Displays</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <source>Display settings</source>
+        <source>Confirm</source>
         <translation type="unfinished"/>
     </message>
 </context>
 <context>
-    <name>dde::wirelesscasting::WirelessCastingPlugin</name>
+    <name>PasswordResetDialog</name>
     <message>
-        <source>Multiple Displays</source>
+        <source>Password cannot be empty</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Passwords do not match</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>The hint is visible to all users. Do not include the password here.</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Reset Password</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Resetting the password will clear the data stored in the keyring.</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>New password</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Repeat Password</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Password hint</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Failed to reset password, please try again.</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation type="unfinished"/>
+    </message>
+</context>
+<context>
+    <name>SecurityQuestionsLayout</name>
+    <message>
+        <source>What is the name of the city where you were born?</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>What is the name of your alma mater?</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Who is the person you love the most?</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>What is your favorite animal?</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>What is your favorite music?</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>What is your nickname?</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Please select question%1</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Please select a security question first</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>This field is required</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>question%1</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>answer%1</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Required</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Answer cannot exceed 30 characters</source>
+        <translation type="unfinished"/>
+    </message>
+</context>
+<context>
+    <name>SecurityQuestionsDialog</name>
+    <message>
+        <source>Password Reset Settings</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>If you forget your password, you can reset it via the following security questions</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation type="unfinished"/>
+    </message>
+</context>
+<context>
+    <name>PasswordWidget</name>
+    <message>
+        <source>New Password</source>
+        <translation>नया गोप्य शब्द </translation>
+    </message>
+    <message>
+        <source>Repeat Password</source>
+        <translation>गोप्य शब्द  दोहोर्याउँनुहोस्</translation>
+    </message>
+    <message>
+        <source>Password Hint</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Required</source>
+        <translation>आवश्यक छ</translation>
+    </message>
+    <message>
+        <source>Optional</source>
+        <translation>वैकल्पिक</translation>
+    </message>
+    <message>
+        <source>Passwords do not match</source>
+        <translation>गोप्य शब्द मिलेन</translation>
+    </message>
+    <message>
+        <source>The hint is visible to all users. Do not include the password here.</source>
+        <translation type="unfinished"/>
+    </message>
+</context>
+<context>
+    <name>dcc::widgets::SecurityLevelItem</name>
+    <message>
+        <source>Weak</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Medium</source>
+        <translation>मेडियम</translation>
+    </message>
+    <message>
+        <source>Strong</source>
         <translation type="unfinished"/>
     </message>
 </context>

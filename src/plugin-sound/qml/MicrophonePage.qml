@@ -145,6 +145,25 @@ DccObject {
             weight: 20
             pageType: DccObject.Editor
             page: RowLayout {
+                id: microphoneFeedbackView
+
+                property bool componentReady: false
+                readonly property bool feedbackWanted: componentReady
+                                                       && visible
+                                                       && Window.window !== null
+                                                       && Window.window.visible
+                                                       && Window.window.visibility !== Window.Minimized
+
+                function syncFeedbackDemand() {
+                    dccData.worker().setMicrophoneFeedbackEnabled(microphoneFeedbackView, feedbackWanted)
+                }
+
+                Component.onCompleted: {
+                    componentReady = true
+                    syncFeedbackDemand()
+                }
+                onFeedbackWantedChanged: syncFeedbackDemand()
+
                 Layout.alignment: Qt.AlignRight
 
                 D.DciIcon {
@@ -186,9 +205,9 @@ DccObject {
 
         DccObject {
             accessibleId: "SoundReduceNoise"
-            name: "reduceNoise"
+            name: "aiReduceNoise"
             parentName: "sound/inPut/inputGroup"
-            displayName: qsTr("Automatic Noise Suppression")
+            displayName: qsTr("Intelligent Noise Reduction")
             weight: 30
             pageType: DccObject.Editor
             visible: !dccData.model().showInputBluetoothMode
@@ -196,10 +215,10 @@ DccObject {
                 Accessible.id: "MicrophonePage_Switch"
                 Layout.alignment: Qt.AlignRight | Qt.AlignTop
 
-                checked: dccData.model().reduceNoise
+                checked: dccData.model().aiReduceNoise
                 onCheckedChanged: {
-                    if (dccData.model().reduceNoise !== checked) {
-                        dccData.worker().setReduceNoise(checked)
+                    if (dccData.model().aiReduceNoise !== checked) {
+                        dccData.worker().setAiReduceNoise(checked)
                     }
                 }
             }

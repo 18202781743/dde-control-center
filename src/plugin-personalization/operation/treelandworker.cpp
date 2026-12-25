@@ -2,8 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-#include <QtWaylandClient/private/qwaylandsurface_p.h>
-#include <QtWaylandClient/private/qwaylandwindow_p.h>
 #include <QGuiApplication>
 #include <QFile>
 #include <QJsonDocument>
@@ -18,9 +16,6 @@
 
 #include "utils.hpp"
 #include <qpa/qplatformnativeinterface.h>
-#include <private/qguiapplication_p.h>
-#include <private/qwaylandintegration_p.h>
-#include <private/qwaylandwindow_p.h>
 #include "treelandworker.h"
 #include "operation/personalizationworker.h"
 #include "operation/model/thememodel.h"
@@ -160,6 +155,14 @@ void TreeLandWorker::setDefault(const QJsonObject &value)
     PersonalizationWorker::setDefault(value);
 }
 
+TreelandAppearanceManager *TreeLandWorker::activeAppearanceManager() const
+{
+    if (m_appearanceManager && m_appearanceManager->isActive() && m_appearanceManager->isInitialized()) {
+        return m_appearanceManager.get();
+    }
+    return nullptr;
+}
+
 void TreeLandWorker::setAppearanceTheme(const QString &id, bool keepAuto)
 {
     qCDebug(DdcPersonnalizationTreelandWorker) << "setAppearanceTheme:" << id;
@@ -169,10 +172,14 @@ void TreeLandWorker::setAppearanceTheme(const QString &id, bool keepAuto)
     }
     if (id == ".light" && m_appearanceTheme != QtWayland::treeland_appearance_manager_v1::color_scheme_light) {
         m_appearanceTheme = QtWayland::treeland_appearance_manager_v1::color_scheme_light;
-        m_appearanceManager->set_color_scheme(QtWayland::treeland_appearance_manager_v1::color_scheme_light);
+        if (auto *manager = activeAppearanceManager()) {
+            manager->set_color_scheme(m_appearanceTheme);
+        }
     } else if (id == ".dark" && m_appearanceTheme != QtWayland::treeland_appearance_manager_v1::color_scheme_dark) {
         m_appearanceTheme = QtWayland::treeland_appearance_manager_v1::color_scheme_dark;
-        m_appearanceManager->set_color_scheme(QtWayland::treeland_appearance_manager_v1::color_scheme_dark);
+        if (auto *manager = activeAppearanceManager()) {
+            manager->set_color_scheme(m_appearanceTheme);
+        }
     } else if (id.isEmpty()) {
         // auto: let compositor decide, no set_color_scheme
         if (!keepAuto) {
@@ -196,7 +203,9 @@ void TreeLandWorker::setFontName(const QString& fontName)
         return;
     }
     m_fontName = fontName;
-    m_appearanceManager->set_font(fontName);
+    if (auto *manager = activeAppearanceManager()) {
+        manager->set_font(fontName);
+    }
 }
 
 void TreeLandWorker::setMonoFontName(const QString& monoFontName)
@@ -206,7 +215,9 @@ void TreeLandWorker::setMonoFontName(const QString& monoFontName)
         return;
     }
     m_monoFontName = monoFontName;
-    m_appearanceManager->set_monospace_font(monoFontName);
+    if (auto *manager = activeAppearanceManager()) {
+        manager->set_monospace_font(monoFontName);
+    }
 }
 
 void TreeLandWorker::setIconTheme(const QString &id)
@@ -217,7 +228,9 @@ void TreeLandWorker::setIconTheme(const QString &id)
     }
     m_iconTheme = id;
     PersonalizationWorker::setIconTheme(id);
-    m_appearanceManager->set_icon_theme(id);
+    if (auto *manager = activeAppearanceManager()) {
+        manager->set_icon_theme(id);
+    }
 }
 
 void TreeLandWorker::setCursorTheme(const QString &id)
@@ -228,7 +241,9 @@ void TreeLandWorker::setCursorTheme(const QString &id)
     }
     m_cursorTheme = id;
     PersonalizationWorker::setCursorTheme(id);
-    m_appearanceManager->set_cursor_theme(id);
+    if (auto *manager = activeAppearanceManager()) {
+        manager->set_cursor_theme(id);
+    }
 }
 
 void TreeLandWorker::setActiveColor(const QString &hexColor)
@@ -239,8 +254,10 @@ void TreeLandWorker::setActiveColor(const QString &hexColor)
     }
     m_activeColor = hexColor;
     PersonalizationWorker::setActiveColor(hexColor);
-    QColor color(hexColor);
-    m_appearanceManager->set_accent_color(color.red(), color.green(), color.blue());
+    if (auto *manager = activeAppearanceManager()) {
+        const QColor color(hexColor);
+        manager->set_accent_color(color.red(), color.green(), color.blue());
+    }
 }
 
 void TreeLandWorker::setFontSize(const int pixelSize) 
@@ -251,7 +268,9 @@ void TreeLandWorker::setFontSize(const int pixelSize)
     }
     m_fontSize = pixelSize;
     PersonalizationWorker::setFontSize(pixelSize);
-    m_appearanceManager->set_font_size(static_cast<uint32_t>(qRound(pxToPt(pixelSize) * 10)));
+    if (auto *manager = activeAppearanceManager()) {
+        manager->set_font_size(static_cast<uint32_t>(qRound(pxToPt(pixelSize) * 10)));
+    }
 }
 
 void TreeLandWorker::setTitleBarHeight(int value)
@@ -262,7 +281,9 @@ void TreeLandWorker::setTitleBarHeight(int value)
     }
     m_titleBarHeight = value;
     PersonalizationWorker::setTitleBarHeight(value);
-    m_appearanceManager->set_titlebar_height(value);
+    if (auto *manager = activeAppearanceManager()) {
+        manager->set_titlebar_height(value);
+    }
 }
 
 void TreeLandWorker::setWindowRadius(int value)
@@ -273,7 +294,9 @@ void TreeLandWorker::setWindowRadius(int value)
     }
     m_windowRadius = value;
     PersonalizationWorker::setWindowRadius(value);
-    m_appearanceManager->set_corner_radius(value);
+    if (auto *manager = activeAppearanceManager()) {
+        manager->set_corner_radius(value);
+    }
 }
 
 void TreeLandWorker::setOpacity(int value)
@@ -284,7 +307,9 @@ void TreeLandWorker::setOpacity(int value)
     }
     m_opacity = value;
     PersonalizationWorker::setOpacity(value);
-    m_appearanceManager->set_window_opacity(wl_fixed_from_double(value / 100.0));
+    if (auto *manager = activeAppearanceManager()) {
+        manager->set_window_opacity(wl_fixed_from_double(value / 100.0));
+    }
 }
 
 void TreeLandWorker::setGlobalTheme(const QString &themeId)
@@ -612,113 +637,25 @@ void TreeLandWorker::active()
 TreelandAppearanceManager::TreelandAppearanceManager(QObject *parent)
     : QWaylandClientExtensionTemplate<TreelandAppearanceManager>(1)
 {
-    QtWaylandClient::QWaylandIntegration *waylandIntegration = static_cast<QtWaylandClient::QWaylandIntegration *>(QGuiApplicationPrivate::platformIntegration());
-    if (!waylandIntegration) {
-        qWarning() << "waylandIntegration is nullptr!!!";
-        return;
-    }
-    m_waylandDisplay = waylandIntegration->display();
-    if (!m_waylandDisplay) {
-        qWarning() << "waylandDisplay is nullptr!!!";
-        return;
-    }
-
-    addListener();
     setParent(parent);
 }
 
 TreelandAppearanceManager::~TreelandAppearanceManager()
 {
-    removeListener();
     if (isInitialized())
         QtWayland::treeland_appearance_manager_v1::destroy();
-}
-
-void TreelandAppearanceManager::addListener()
-{
-    if (!m_waylandDisplay) {
-        qWarning() << "waylandDisplay is nullptr!, skip addListener";
-        return;
-    }
-    m_waylandDisplay->addRegistryListener(&handleListenerGlobal, this);
-}
-
-void TreelandAppearanceManager::removeListener()
-{
-    if (!m_waylandDisplay) {
-        qWarning() << "waylandDisplay is nullptr!, skip removeListener";
-        return;
-    }
-    m_waylandDisplay->removeListener(&handleListenerGlobal, this);
-}
-
-void TreelandAppearanceManager::handleListenerGlobal(void *data, wl_registry *registry, uint32_t id, const QString &interface, uint32_t version)
-{
-    if (interface == treeland_appearance_manager_v1_interface.name) {
-        TreelandAppearanceManager *integration = static_cast<TreelandAppearanceManager *>(data);
-        if (!integration) {
-            qWarning() << "integration is nullptr!!!";
-            return;
-        }
-
-        integration->init(registry, id, version);
-    }
 }
 
 TreelandAppearance::TreelandAppearance(PersonalizationModel *model)
     : QWaylandClientExtensionTemplate<TreelandAppearance>(1)
     , m_model(model)
 {
-    QtWaylandClient::QWaylandIntegration *waylandIntegration = static_cast<QtWaylandClient::QWaylandIntegration *>(QGuiApplicationPrivate::platformIntegration());
-    if (!waylandIntegration) {
-        qWarning() << "waylandIntegration is nullptr!!!";
-        return;
-    }
-    m_waylandDisplay = waylandIntegration->display();
-    if (!m_waylandDisplay) {
-        qWarning() << "waylandDisplay is nullptr!!!";
-        return;
-    }
-
-    addListener();
 }
 
 TreelandAppearance::~TreelandAppearance()
 {
-    removeListener();
     if (isInitialized())
         QtWayland::treeland_appearance_v1::destroy();
-}
-
-void TreelandAppearance::addListener()
-{
-    if (!m_waylandDisplay) {
-        qWarning() << "waylandDisplay is nullptr!, skip addListener";
-        return;
-    }
-    m_waylandDisplay->addRegistryListener(&handleListenerGlobal, this);
-}
-
-void TreelandAppearance::removeListener()
-{
-    if (!m_waylandDisplay) {
-        qWarning() << "waylandDisplay is nullptr!, skip removeListener";
-        return;
-    }
-    m_waylandDisplay->removeListener(&handleListenerGlobal, this);
-}
-
-void TreelandAppearance::handleListenerGlobal(void *data, wl_registry *registry, uint32_t id, const QString &interface, uint32_t version)
-{
-    if (interface == treeland_appearance_v1_interface.name) {
-        TreelandAppearance *integration = static_cast<TreelandAppearance *>(data);
-        if (!integration) {
-            qWarning() << "integration is nullptr!!!";
-            return;
-        }
-
-        integration->init(registry, id, version);
-    }
 }
 
 void TreelandAppearance::treeland_appearance_v1_cursor_theme(const QString &)
@@ -772,57 +709,13 @@ void TreelandAppearance::treeland_appearance_v1_corner_radius(uint32_t radius)
 WallpaperManager::WallpaperManager(QObject *parent)
     : QWaylandClientExtensionTemplate<WallpaperManager>(1)
 {
-    QtWaylandClient::QWaylandIntegration *waylandIntegration = static_cast<QtWaylandClient::QWaylandIntegration *>(QGuiApplicationPrivate::platformIntegration());
-    if (!waylandIntegration) {
-        qWarning() << "waylandIntegration is nullptr!!!";
-        return;
-    }
-    m_waylandDisplay = waylandIntegration->display();
-    if (!m_waylandDisplay) {
-        qWarning() << "waylandDisplay is nullptr!!!";
-        return;
-    }
-
-    addListener();
     setParent(parent);
 }
 
 WallpaperManager::~WallpaperManager()
 {
-    removeListener();
     if (isInitialized())
         QtWayland::treeland_wallpaper_manager_v1::destroy();
-}
-
-void WallpaperManager::addListener()
-{
-    if (!m_waylandDisplay) {
-        qWarning() << "waylandDisplay is nullptr!, skip addListener";
-        return;
-    }
-    m_waylandDisplay->addRegistryListener(&handleListenerGlobal, this);
-}
-
-void WallpaperManager::removeListener()
-{
-    if (!m_waylandDisplay) {
-        qWarning() << "waylandDisplay is nullptr!, skip removeListener";
-        return;
-    }
-    m_waylandDisplay->removeListener(&handleListenerGlobal, this);
-}
-
-void WallpaperManager::handleListenerGlobal(void *data, wl_registry *registry, uint32_t id, const QString &interface, uint32_t version)
-{
-    if (interface == treeland_wallpaper_manager_v1_interface.name) {
-        WallpaperManager *manager = static_cast<WallpaperManager *>(data);
-        if (!manager) {
-            qWarning() << "WallpaperManager is nullptr!!!";
-            return;
-        }
-
-        manager->init(registry, id, version);
-    }
 }
 
 WallpaperContext::WallpaperContext(struct ::treeland_wallpaper_v1 *context)

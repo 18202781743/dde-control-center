@@ -22,6 +22,9 @@
 #include <QRegularExpression>
 #include <QThread>
 
+#include <QGuiApplication>
+#include <QScreen>
+
 namespace dccV25 {
 static const QString DEFAULT_TIME_FORMAT = "hh:mm";
 
@@ -55,13 +58,13 @@ DisplayModulePrivate::DisplayModulePrivate(DisplayModule *parent)
         m_pendingScalePosition.clear();
         m_worker->setMonitorPosition(monitorPosition);
     });
-    init();
 }
 
 void DisplayModulePrivate::init()
 {
     m_worker->active();
     q_ptr->connect(m_model, &DisplayModel::monitorListChanged, [this]() {
+        pruneRemovedMonitors();
         if (WQt::Utils::isTreeland()) {
             m_scalePositionTimer->stop();
             m_pendingScalePosition.clear();
@@ -76,13 +79,24 @@ void DisplayModulePrivate::init()
             m_scalePositionTimer->stop();
             m_pendingScalePosition.clear();
         }
+        if (m_model->switching() && m_model->displayMode() == EXTEND_MODE) {
+            m_postTransitionRelayoutRequested = true;
+        }
         updateVirtualScreens();
         updateDisplayMode();
+    });
+    q_ptr->connect(m_model, &DisplayModel::switchingChanged, q_ptr, [this](bool switching) {
+        if (!switching) {
+            flushPendingPublishes();
+            schedulePostTransitionRelayout();
+        }
+        Q_EMIT q_ptr->switchingChanged();
     });
     q_ptr->connect(m_model, &DisplayModel::virtualOutputChanged, q_ptr, [this]() {
         updateVirtualScreens();
     });
     q_ptr->connect(m_model, &DisplayModel::redshiftVaildChanged, q_ptr, &DisplayModule::colorTemperatureSupportedChanged);
+    q_ptr->connect(m_model, &DisplayModel::uiScaleChanged, q_ptr, &DisplayModule::globalScaleChanged);
     q_ptr->connect(m_model, &DisplayModel::minimumBrightnessScaleChanged, q_ptr, &DisplayModule::minimumBrightnessChanged);
     q_ptr->connect(m_model, &DisplayModel::colorTemperatureEnabledChanged, q_ptr, &DisplayModule::colorTemperatureEnabledChanged);
     q_ptr->connect(m_model, &DisplayModel::colorTemperatureChanged, q_ptr, &DisplayModule::colorTemperatureChanged);
@@ -98,8 +112,236 @@ void DisplayModulePrivate::init()
     updateConcatScreenMode();
 }
 
+void DisplayModulePrivate::flushPendingPublishes()
+{
+    if (m_pendingScreens) {
+        m_pendingScreens = false;
+        updateMonitorList();
+    }
+    if (m_pendingVirtualScreens) {
+        m_pendingVirtualScreens = false;
+        updateVirtualScreens();
+    }
+    if (m_pendingPrimary) {
+        m_pendingPrimary = false;
+        updatePrimary();
+    }
+    if (m_pendingDisplayMode) {
+        m_pendingDisplayMode = false;
+        updateDisplayMode();
+    }
+    if (m_pendingMaxScale) {
+        m_pendingMaxScale = false;
+        updateMaxGlobalScale();
+    }
+    if (m_pendingScreensFormRect) {
+        m_pendingScreensFormRect = false;
+        updateScreensFormRect();
+    }
+}
+
+// Remove DccScreen wrappers that still reference a Monitor already removed
+// from the model; transitions may defer updateMonitorList(), so prune here.
+void DisplayModulePrivate::pruneRemovedMonitors()
+{
+    bool pruned = pruneScreens(m_screens);
+    pruned = pruneScreens(m_virtualScreens) || pruned;
+    if (!pruned) {
+        return;
+    }
+    if (m_primary && !m_virtualScreens.contains(m_primary)) {
+        m_primary = nullptr;
+    }
+    m_screensPruned = true;
+    m_pendingScreens = true;
+    m_pendingVirtualScreens = true;
+    m_pendingPrimary = true;
+    m_pendingDisplayMode = true;
+    m_pendingMaxScale = true;
+    m_pendingScreensFormRect = true;
+}
+
+bool DisplayModulePrivate::pruneScreens(QList<DccScreen *> &screens)
+{
+    const auto currentMonitors = m_model->monitorList();
+    bool pruned = false;
+    for (auto it = screens.cbegin(); it != screens.cend();) {
+        const auto monitors = DccScreenPrivate::Private(*it)->monitors();
+        bool alive = !monitors.isEmpty();
+        for (auto *monitor : monitors) {
+            if (!currentMonitors.contains(monitor)) {
+                alive = false;
+                break;
+            }
+        }
+        if (alive) {
+            ++it;
+        } else {
+            pruned = true;
+            (*it)->deleteLater();
+            it = screens.erase(it);
+        }
+    }
+    return pruned;
+}
+
+QMap<QString, QPoint> DisplayModulePrivate::buildNamePositions(const QList<ScreenData *> &screensData)
+{
+    QMap<QString, QPoint> result;
+    const auto positions = buildMonitorPosition(screensData);
+    for (auto it = positions.cbegin(); it != positions.cend(); ++it) {
+        if (it.key()) {
+            result.insert(it.key()->name(), QPoint(it.value().first, it.value().second));
+        }
+    }
+    return result;
+}
+
+void DisplayModulePrivate::recordPendingLayout(const QList<ScreenData *> &screensData, const QString &reason)
+{
+    if (screensData.isEmpty()) {
+        return;
+    }
+    m_pendingLayout.valid = true;
+    m_pendingLayout.displayMode = m_model->displayMode();
+    m_pendingLayout.positions = buildNamePositions(screensData);
+    m_pendingLayout.reason = reason;
+}
+
+// Lay out EXTEND-mode screens left-to-right in their current x order, keeping
+// each screen adjacent to the previous one (same rule as applyChanged()).
+QMap<QString, QPoint> DisplayModulePrivate::computeExtendLayout()
+{
+    QList<ScreenData *> tmpListItems;
+    for (auto obj : m_virtualScreens) {
+        if (obj) {
+            tmpListItems.append(new ScreenData(obj));
+        }
+    }
+    QMap<QString, QPoint> result;
+    if (tmpListItems.size() < 2) {
+        qDeleteAll(tmpListItems);
+        return result;
+    }
+    std::sort(tmpListItems.begin(), tmpListItems.end(), [](const ScreenData *item1, const ScreenData *item2) {
+        return item1->rect().x() < item2->rect().x();
+    });
+    int currentX = 0;
+    for (auto item : tmpListItems) {
+        qreal dx = currentX - item->rect().x();
+        item->moveBy(dx, 0);
+        currentX += static_cast<int>(item->rect().width());
+    }
+    const auto positions = buildMonitorPosition(tmpListItems);
+    for (auto it = positions.cbegin(); it != positions.cend(); ++it) {
+        if (it.key()) {
+            result.insert(it.key()->name(), QPoint(it.value().first, it.value().second));
+        }
+    }
+    qDeleteAll(tmpListItems);
+    return result;
+}
+
+// Replaying a recorded layout or relaying out EXTEND must happen after the
+// transition ends; queue it so it never runs inside onWlOutputManagerDone().
+void DisplayModulePrivate::schedulePostTransitionRelayout()
+{
+    if (m_model->switching()) {
+        return;
+    }
+    if (m_pendingLayout.valid) {
+        QTimer::singleShot(0, q_ptr, [this]() {
+            if (m_model->switching()) {
+                return;
+            }
+            if (m_pendingLayout.valid && m_pendingLayout.displayMode != m_model->displayMode()) {
+                m_pendingLayout.valid = false;
+                return;
+            }
+            replayPendingLayout();
+        });
+        return;
+    }
+    if (m_postTransitionRelayoutRequested && m_model->displayMode() == EXTEND_MODE) {
+        m_postTransitionRelayoutRequested = false;
+        const QMap<QString, QPoint> positions = computeExtendLayout();
+        if (positions.isEmpty()) {
+            return;
+        }
+        m_pendingLayout.valid = true;
+        m_pendingLayout.displayMode = m_model->displayMode();
+        m_pendingLayout.positions = positions;
+        m_pendingLayout.reason = QStringLiteral("extend-relayout");
+        QTimer::singleShot(0, q_ptr, [this]() {
+            if (m_model->switching()) {
+                return;
+            }
+            replayPendingLayout();
+        });
+    }
+}
+
+// Replay the latest layout recorded during a transition. Positions are matched
+// by monitor name and only applied when the display mode and positions differ.
+void DisplayModulePrivate::replayPendingLayout()
+{
+    if (!m_pendingLayout.valid) {
+        return;
+    }
+    const auto positions = m_pendingLayout.positions;
+    const auto recordedMode = m_pendingLayout.displayMode;
+    m_pendingLayout.valid = false;
+    if (m_model->switching()) {
+        m_pendingLayout.valid = true;
+        return;
+    }
+    if (recordedMode != m_model->displayMode()) {
+        return;
+    }
+    QHash<Monitor *, QPair<int, int>> monitorPosition;
+    const auto monitors = m_model->monitorList();
+    for (auto *monitor : monitors) {
+        const QString name = monitor->name();
+        if (!positions.contains(name) || !monitor->enable()) {
+            continue;
+        }
+        const QPoint pos = positions.value(name);
+        monitorPosition.insert(monitor, QPair<int, int>(pos.x(), pos.y()));
+    }
+    if (monitorPosition.isEmpty()) {
+        return;
+    }
+    bool same = true;
+    for (auto it = monitorPosition.cbegin(); it != monitorPosition.cend(); ++it) {
+        if (it.key()->x() != it.value().first || it.key()->y() != it.value().second) {
+            same = false;
+            break;
+        }
+    }
+    if (same) {
+        return;
+    }
+    m_worker->setMonitorPosition(monitorPosition);
+}
+
+bool DisplayModule::switching() const
+{
+    Q_D(const DisplayModule);
+    return d->m_model->switching();
+}
+
+void DisplayModule::flushPendingPublishes()
+{
+    Q_D(DisplayModule);
+    d->flushPendingPublishes();
+}
+
 void DisplayModulePrivate::updateVirtualScreens()
 {
+    if (m_model->switching()) {
+        m_pendingVirtualScreens = true;
+        return;
+    }
     bool changed = false;
     const auto virtualOutputs = m_model->virtualOutput();
     QMap<QString, QList<Monitor *>> addScreenMap;
@@ -210,7 +452,12 @@ void DisplayModulePrivate::updateVirtualScreens()
 
 void DisplayModulePrivate::updateMonitorList()
 {
-    bool changed = false;
+    if (m_model->switching()) {
+        m_pendingScreens = true;
+        return;
+    }
+    bool changed = m_screensPruned;
+    m_screensPruned = false;
     QList<Monitor *> addMonitorList = m_model->monitorList();
     for (auto it = m_screens.cbegin(); it != m_screens.cend();) {
         Monitor *monitor = DccScreenPrivate::Private(*it)->monitor();
@@ -258,6 +505,10 @@ void DisplayModulePrivate::updateMonitorList()
 
 void DisplayModulePrivate::updatePrimary()
 {
+    if (m_model->switching()) {
+        m_pendingPrimary = true;
+        return;
+    }
     DccScreen *primary = nullptr;
     for (auto screen : m_virtualScreens) {
         if (m_model->primary() == screen->name()) {
@@ -273,6 +524,10 @@ void DisplayModulePrivate::updatePrimary()
 
 void DisplayModulePrivate::updateDisplayMode()
 {
+    if (m_model->switching()) {
+        m_pendingDisplayMode = true;
+        return;
+    }
     QString displayMode = m_displayMode;
     switch (m_model->displayMode()) {
     case MERGE_MODE:
@@ -307,6 +562,10 @@ void DisplayModulePrivate::updateDisplayMode()
 
 void DisplayModulePrivate::updateMaxGlobalScale()
 {
+    if (m_model->switching()) {
+        m_pendingMaxScale = true;
+        return;
+    }
     qreal maxScale = 3.0;
     for (auto monitor : m_model->monitorList()) {
         if (!monitor->enable()) {
@@ -332,6 +591,10 @@ void DisplayModulePrivate::updateMaxGlobalScale()
 
 void DisplayModulePrivate::updateScreensFormRect()
 {
+    if (m_model->switching()) {
+        m_pendingScreensFormRect = true;
+        return;
+    }
     QList<DccScreen *> screens = enabledScreens();
     bool isRect = false;
     if (screens.size() >= 2) {
@@ -386,6 +649,10 @@ QString DisplayModulePrivate::displayMode() const
 
 void DisplayModulePrivate::setScreenPosition(const QList<ScreenData *> &screensData)
 {
+    if (m_model->switching()) {
+        recordPendingLayout(screensData, QStringLiteral("setScreenPosition"));
+        return;
+    }
     m_worker->setMonitorPosition(buildMonitorPosition(screensData));
 }
 
@@ -440,6 +707,11 @@ void DisplayModulePrivate::updateScale(DccScreen *item)
     delete concatScreen;
 
     auto monitorPosition = buildMonitorPosition(tmpListItems);
+    if (m_model->switching()) {
+        recordPendingLayout(tmpListItems, QStringLiteral("updateScale"));
+        qDeleteAll(tmpListItems);
+        return;
+    }
     m_worker->updateMonitorPosition(monitorPosition);
     qDeleteAll(tmpListItems);
     if (WQt::Utils::isTreeland()) {
@@ -492,6 +764,9 @@ QString DisplayModule::displayMode() const
 
 void DisplayModule::setDisplayMode(const QString &mode)
 {
+    if (switching()) {
+        return;
+    }
     int modeType = SINGLE_MODE;
     QString name;
     if (mode == "MERGE") {
@@ -728,6 +1003,9 @@ void DisplayModule::resetBackup()
 
 void DisplayModule::adsorptionScreen(QList<QObject *> listItems, QObject *pw, qreal scale)
 {
+    if (switching()) {
+        return;
+    }
     QQuickItem *tmpPw = dynamic_cast<QQuickItem *>(pw);
     if (!tmpPw) {
         return;
@@ -755,6 +1033,9 @@ void DisplayModule::adsorptionScreen(QList<QObject *> listItems, QObject *pw, qr
 
 void DisplayModule::executemultiScreenAlgo(QList<QObject *> listItems, QObject *pw, qreal scale)
 {
+    if (switching()) {
+        return;
+    }
     QQuickItem *tmpPw = dynamic_cast<QQuickItem *>(pw);
     if (!tmpPw) {
         return;
@@ -792,6 +1073,11 @@ void DisplayModule::applySettings(QList<QObject *> listItems, qreal scale)
         }
     }
     Q_D(DisplayModule);
+    if (switching()) {
+        d->recordPendingLayout(tmpListItems, QStringLiteral("applySettings"));
+        qDeleteAll(tmpListItems);
+        return;
+    }
     d->setScreenPosition(tmpListItems);
     qDeleteAll(tmpListItems);
 }
@@ -831,11 +1117,226 @@ void DisplayModule::applyChanged()
         item->moveBy(dx, 0);
         currentX += static_cast<int>(item->rect().width());
     }
+    if (d->m_model->switching()) {
+        d->recordPendingLayout(tmpListItems, QStringLiteral("applyChanged"));
+        qDeleteAll(tmpListItems);
+        return;
+    }
     d->setScreenPosition(tmpListItems);
     qDeleteAll(tmpListItems);
 }
 
-DCC_FACTORY_CLASS(DisplayModule)
+void DisplayModule::initialized()
+{
+}
+
+void DisplayModule::active()
+{
+    if (m_dataActive) {
+        return;
+    }
+    m_dataActive = true;
+    Q_D(DisplayModule);
+    d->init();
+    connect(d->m_model, &DisplayModel::monitorListChanged, this, [this, d]() {
+        refreshMonitorConnections();
+        Q_EMIT propertiesChanged({ { QStringLiteral("monitors"), monitorNames() } });
+        if (!d->m_model->monitorList().isEmpty()) {
+            Q_EMIT dataReady();
+        }
+    });
+    refreshMonitorConnections();
+    if (!d->m_model->monitorList().isEmpty()) {
+        Q_EMIT dataReady();
+    }
+}
+
+void DisplayModule::deactive()
+{
+    m_dataActive = false;
+}
+
+void DisplayModule::refreshMonitorConnections()
+{
+    Q_D(DisplayModule);
+    const auto monitors = d->m_model->monitorList();
+    for (Monitor *monitor : monitors) {
+        if (m_observedMonitors.contains(monitor)) {
+            continue;
+        }
+        m_observedMonitors.insert(monitor);
+        connect(monitor, &Monitor::brightnessChanged, this, [this, monitor](double value) {
+            if (!m_dataActive) {
+                return;
+            }
+            Q_EMIT propertiesChanged({ { QStringLiteral("brightness@") + monitor->name(), value } });
+        });
+        connect(monitor, &QObject::destroyed, this, [this, monitor]() {
+            m_observedMonitors.remove(monitor);
+        });
+    }
+}
+
+QStringList DisplayModule::monitorNames() const
+{
+    QStringList names;
+    for (const QScreen *screen : QGuiApplication::screens()) {
+        if (!screen->name().isEmpty() && !names.contains(screen->name())) {
+            names.append(screen->name());
+        }
+    }
+    if (names.isEmpty()) {
+        Q_D(const DisplayModule);
+        for (Monitor *monitor : d->m_model->monitorList()) {
+            names.append(monitor->name());
+        }
+    }
+    return names;
+}
+
+Monitor *DisplayModule::findMonitor(const QString &name) const
+{
+    Q_D(const DisplayModule);
+    for (Monitor *monitor : d->m_model->monitorList()) {
+        if (monitor->name() == name) {
+            return monitor;
+        }
+    }
+    return nullptr;
+}
+
+Monitor *DisplayModule::primaryMonitor() const
+{
+    Q_D(const DisplayModule);
+    if (const QScreen *screen = QGuiApplication::primaryScreen()) {
+        if (Monitor *monitor = findMonitor(screen->name())) {
+            return monitor;
+        }
+    }
+    if (Monitor *monitor = d->m_model->primaryMonitor()) {
+        return monitor;
+    }
+    for (Monitor *monitor : d->m_model->monitorList()) {
+        if (monitor->canBrightness()) {
+            return monitor;
+        }
+    }
+    return nullptr;
+}
+
+dccV25::DataReply DisplayModule::get(const QVariantMap &param, const QString &caller)
+{
+    Q_UNUSED(caller)
+
+    if (param.contains(QStringLiteral("keys"))) {
+        return { dccV25::DataStatus::Ok,
+                 { { QStringLiteral("keys"), QStringList { QStringLiteral("brightness@<monitor>"),
+                                                           QStringLiteral("monitors") } } },
+                 {} };
+    }
+    if (param.isEmpty()) {
+        return { dccV25::DataStatus::InvalidArgs, {}, QStringLiteral("empty request") };
+    }
+    if (!m_dataActive) {
+        return { dccV25::DataStatus::NotReady, {}, QStringLiteral("backend not started") };
+    }
+
+    QVariantMap result;
+    for (auto it = param.cbegin(); it != param.cend(); ++it) {
+        const QString &key = it.key();
+        if (key == QStringLiteral("monitors")) {
+            result.insert(key, monitorNames());
+            continue;
+        }
+
+        Monitor *monitor = nullptr;
+        if (key == QStringLiteral("brightness")) {
+            monitor = primaryMonitor();
+        } else if (key.startsWith(QStringLiteral("brightness@"))) {
+            const QString name = key.mid(QStringLiteral("brightness@").size());
+            if (name.isEmpty()) {
+                return { dccV25::DataStatus::InvalidArgs, {}, QStringLiteral("empty monitor name") };
+            }
+            monitor = findMonitor(name);
+            if (!monitor) {
+                return { dccV25::DataStatus::InvalidArgs, {},
+                         QStringLiteral("unknown monitor: ") + name };
+            }
+        } else {
+            return { dccV25::DataStatus::InvalidArgs, {}, QStringLiteral("unknown key: ") + key };
+        }
+
+        if (!monitor) {
+            return { dccV25::DataStatus::NotReady, {}, QStringLiteral("monitor data not ready") };
+        }
+        result.insert(key, monitor->canBrightness() ? QVariant(monitor->brightness())
+                                                    : QVariant(QString()));
+    }
+    return { dccV25::DataStatus::Ok, result, {} };
+}
+
+dccV25::DataReply DisplayModule::set(const QVariantMap &param, const QString &caller)
+{
+    Q_UNUSED(caller)
+
+    if (param.isEmpty()) {
+        return { dccV25::DataStatus::InvalidArgs, {}, QStringLiteral("empty request") };
+    }
+    if (!m_dataActive) {
+        return { dccV25::DataStatus::NotReady, {}, QStringLiteral("backend not started") };
+    }
+
+    QVariantMap result;
+    for (auto it = param.cbegin(); it != param.cend(); ++it) {
+        const QString &key = it.key();
+        if (key == QStringLiteral("keys") || key == QStringLiteral("monitors")) {
+            return { dccV25::DataStatus::InvalidArgs, {}, QStringLiteral("read-only key: ") + key };
+        }
+
+        Monitor *monitor = nullptr;
+        if (key == QStringLiteral("brightness")) {
+            monitor = primaryMonitor();
+        } else if (key.startsWith(QStringLiteral("brightness@"))) {
+            const QString name = key.mid(QStringLiteral("brightness@").size());
+            if (name.isEmpty()) {
+                return { dccV25::DataStatus::InvalidArgs, {}, QStringLiteral("empty monitor name") };
+            }
+            monitor = findMonitor(name);
+            if (!monitor) {
+                return { dccV25::DataStatus::InvalidArgs, {},
+                         QStringLiteral("unknown monitor: ") + name };
+            }
+        } else {
+            return { dccV25::DataStatus::InvalidArgs, {}, QStringLiteral("unknown key: ") + key };
+        }
+
+        const QVariant value = it.value();
+        if (value.typeId() != QMetaType::Double && value.typeId() != QMetaType::Float
+                && value.typeId() != QMetaType::Int) {
+            return { dccV25::DataStatus::InvalidArgs, {},
+                     QStringLiteral("brightness must be a number: ") + key };
+        }
+        const double brightness = value.toDouble();
+        if (!qIsFinite(brightness) || brightness < 0.0 || brightness > 1.0) {
+            return { dccV25::DataStatus::InvalidArgs, {},
+                     QStringLiteral("brightness out of range: ") + key };
+        }
+        if (!monitor) {
+            return { dccV25::DataStatus::NotReady, {}, QStringLiteral("monitor data not ready") };
+        }
+        if (!monitor->canBrightness()) {
+            result.insert(key, QStringLiteral("monitor does not support brightness"));
+            continue;
+        }
+
+        Q_D(DisplayModule);
+        d->m_worker->setMonitorBrightness(monitor, brightness);
+        result.insert(key, QString());
+    }
+    return { dccV25::DataStatus::Ok, result, {} };
+}
+
+DCC_FULL_FACTORY_CLASS(DisplayModule)
 
 } // namespace dccV25
 

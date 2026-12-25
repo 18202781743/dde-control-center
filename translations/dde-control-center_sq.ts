@@ -313,6 +313,10 @@ UnionTech Software Technology Co., Ltd. është e përkushtuar të studiojë dhe
 <context>
     <name>AuthenticationMain</name>
     <message>
+        <source>Automatically unlock and enter the desktop after successful face recognition</source>
+        <translation>Shkyçe automatikisht dhe hyr në mjedisin desktop, pas njohjeje të suksesshme fytyre</translation>
+    </message>
+    <message>
         <source>Biometric Authentication</source>
         <translation>Mirëfilltësim Biometrik</translation>
     </message>
@@ -540,28 +544,6 @@ UnionTech Software Technology Co., Ltd. është e përkushtuar të studiojë dhe
     </message>
 </context>
 <context>
-    <name>BluetoothAdapterItem</name>
-    <message>
-        <source>My Devices</source>
-        <translation>Pajisjet e Mia</translation>
-    </message>
-</context>
-<context>
-    <name>BluetoothApplet</name>
-    <message>
-        <source>Bluetooth settings</source>
-        <translation>Rregullime Bluetooth-i</translation>
-    </message>
-    <message>
-        <source>Disable [Airplane Mode](#) first if you want to connect to a Bluetooth</source>
-        <translation>Nëse doni të lidheni me një Bluetooth, së pari çaktivizoni [Mënyrën Aeroplan](#)</translation>
-    </message>
-    <message>
-        <source>Turned off</source>
-        <translation>Çaktivizuar</translation>
-    </message>
-</context>
-<context>
     <name>BluetoothCtl</name>
     <message>
         <source>Edit</source>
@@ -593,56 +575,6 @@ UnionTech Software Technology Co., Ltd. është e përkushtuar të studiojë dhe
     <message>
         <source>Not connected</source>
         <translation>Jo i lidhur</translation>
-    </message>
-</context>
-<context>
-    <name>BluetoothItem</name>
-    <message>
-        <source>Bluetooth</source>
-        <translation>Bluetooth</translation>
-    </message>
-    <message>
-        <source>Turn off</source>
-        <translation>Çaktivizoje</translation>
-    </message>
-    <message>
-        <source>Turn on</source>
-        <translation>Aktivizoje</translation>
-    </message>
-    <message>
-        <source>Bluetooth settings</source>
-        <translation>Rregullime Bluetooth-i</translation>
-    </message>
-    <message>
-        <source>%1 connected</source>
-        <translation>%1 e lidhur</translation>
-    </message>
-    <message>
-        <source>Connected %1</source>
-        <translation>E lidhur me %1</translation>
-    </message>
-    <message>
-        <source>Connecting...</source>
-        <translation>Po lidhet…</translation>
-    </message>
-    <message>
-        <source>Not connected</source>
-        <translation>Jo e lidhur</translation>
-    </message>
-    <message>
-        <source>Turned off</source>
-        <translation>Çaktivizuar</translation>
-    </message>
-    <message>
-        <source>Off</source>
-        <translation>Off</translation>
-    </message>
-</context>
-<context>
-    <name>BluetoothPlugin</name>
-    <message>
-        <source>Bluetooth</source>
-        <translation>Bluetooth</translation>
     </message>
 </context>
 <context>
@@ -730,31 +662,6 @@ UnionTech Software Technology Co., Ltd. është e përkushtuar të studiojë dhe
     <message>
         <source>Adjust the size of the logo animation on the system startup interface</source>
         <translation>Përimtoni madhësinë e animacionit të stemës te ndërfaqja e nisjes së sistemit</translation>
-    </message>
-</context>
-<context>
-    <name>BrightnessApplet</name>
-    <message>
-        <source>Brightness</source>
-        <translation>Ndriçim</translation>
-    </message>
-    <message>
-        <source>Display settings</source>
-        <translation>Rregullime ekrani</translation>
-    </message>
-</context>
-<context>
-    <name>BrightnessItem</name>
-    <message>
-        <source>Display settings</source>
-        <translation>Rregullime ekrani</translation>
-    </message>
-</context>
-<context>
-    <name>BrightnessPlugin</name>
-    <message>
-        <source>Brightness</source>
-        <translation>Ndriçim</translation>
     </message>
 </context>
 <context>
@@ -1193,6 +1100,11 @@ UnionTech Software Technology Co., Ltd. është e përkushtuar të studiojë dhe
     <message>
         <source>Full name cannot contain colons</source>
         <translation>Emri i plotë s’mund të përmbajë pikëpresje</translation>
+    </message>
+
+    <message>
+        <source>Set Up Security Questions for Password Reset</source>
+        <translation>Ujdisni Pyetje Sigurie për Ricaktim Fjalëkalimi</translation>
     </message>
 </context>
 <context>
@@ -1816,13 +1728,6 @@ Bëni hyrjen te %1 ID, që të merrni veçori dhe shërbime të personalizuara S
     </message>
 </context>
 <context>
-    <name>DeviceControlWidget</name>
-    <message>
-        <source>Other Devices</source>
-        <translation>Pajisje të Tjera</translation>
-    </message>
-</context>
-<context>
     <name>DisclaimerControl</name>
     <message>
         <source>Disclaimer</source>
@@ -2166,7 +2071,7 @@ Bëni hyrjen te %1 ID, që të merrni veçori dhe shërbime të personalizuara S
     </message>
     <message>
         <source>Fashion Mode</source>
-        <translation type="unfinished"/>
+        <translation>Mënyra Modë</translation>
     </message>
 </context>
 <context>
@@ -2174,100 +2079,6 @@ Bëni hyrjen te %1 ID, që të merrni veçori dhe shërbime të personalizuara S
     <message>
         <source>Confirm</source>
         <translation>Ripohojeni</translation>
-    </message>
-</context>
-<context>
-    <name>EyeComfortModeItem</name>
-    <message>
-        <source>Eye Comfort</source>
-        <translation>Rehati Sysh</translation>
-    </message>
-    <message>
-        <source>Display settings</source>
-        <translation>Rregullime ekrani</translation>
-    </message>
-    <message>
-        <source>Eye comfort</source>
-        <translation>Rehati sysh</translation>
-    </message>
-    <message>
-        <source>Theme</source>
-        <translation>Temë</translation>
-    </message>
-    <message>
-        <source>On</source>
-        <translation>On</translation>
-    </message>
-    <message>
-        <source>Off</source>
-        <translation>Off</translation>
-    </message>
-    <message>
-        <source>Light</source>
-        <translation>E çelët</translation>
-    </message>
-    <message>
-        <source>Dark</source>
-        <translation>E errët</translation>
-    </message>
-    <message>
-        <source>Auto</source>
-        <translation>Auto</translation>
-    </message>
-    <message>
-        <source>Disable eye comfort</source>
-        <translation>Çaktivizoni rehati sysh</translation>
-    </message>
-    <message>
-        <source>Enable eye comfort</source>
-        <translation>Aktivizoni rehati sysh</translation>
-    </message>
-    <message>
-        <source>Display Settings</source>
-        <translation>Rregullime Ekrani</translation>
-    </message>
-    <message>
-        <source>Eye comfort enabled</source>
-        <translation>Rehati sysh e aktivizuar</translation>
-    </message>
-    <message>
-        <source>Eye comfort disabled</source>
-        <translation>Rehati sysh e çaktivizuar</translation>
-    </message>
-    <message>
-        <source>Theme: Light</source>
-        <translation>Temë: E çelët</translation>
-    </message>
-    <message>
-        <source>Theme: Dark</source>
-        <translation>Temë: E errët</translation>
-    </message>
-    <message>
-        <source>Theme: Auto</source>
-        <translation>Temë: Auto</translation>
-    </message>
-    <message>
-        <source>Visual effect</source>
-        <translation>Efekt pamor</translation>
-    </message>
-</context>
-<context>
-    <name>EyeComfortmodeApplet</name>
-    <message>
-        <source>Light</source>
-        <translation>E çelët</translation>
-    </message>
-    <message>
-        <source>Dark</source>
-        <translation>E errët</translation>
-    </message>
-    <message>
-        <source>Auto</source>
-        <translation>Auto</translation>
-    </message>
-    <message>
-        <source>Theme</source>
-        <translation>Temë</translation>
     </message>
 </context>
 <context>
@@ -2392,11 +2203,11 @@ Bëni hyrjen te %1 ID, që të merrni veçori dhe shërbime të personalizuara S
     </message>
     <message>
         <source>Device idle power saving</source>
-        <translation type="unfinished"/>
+        <translation>Kursim energjie në pajisje të plogështa</translation>
     </message>
     <message>
-        <source>Reduce the power consumption of idle USB, PCIe and SATA storage devices when using battery to extend battery life. May affect device response speed or stability.</source>
-        <translation type="unfinished"/>
+        <source>Reduce power consumption of some idle USB, PCIe, and SATA storage devices when running on battery to extend battery life. May affect device responsiveness or stability.</source>
+        <translation>Ulni konsum energjie në disa pajisje të plogështa USB, PCIe dhe SATA depozitime, kur përdoret bateri, që të zgjatet jeta e baterisë. Mund të prekë shkallë reagimi pajisjeje, ose qëndrueshmëri të saj.</translation>
     </message>
 </context>
 <context>
@@ -2573,6 +2384,19 @@ Bëni hyrjen te %1 ID, që të merrni veçori dhe shërbime të personalizuara S
         <source>Reset password</source>
         <translation>Ricaktoni fjalëkalimin</translation>
     </message>
+
+    <message>
+        <source>Password Reset Settings</source>
+        <translation>Rregullime Ricaktimi Fjalëkalimi</translation>
+    </message>
+    <message>
+        <source>For logging in when you forget your password</source>
+        <translation>Për hyrje kur harroni fjalëkalimin tuaj</translation>
+    </message>
+    <message>
+        <source>Settings</source>
+        <translation>Rregullime</translation>
+    </message>
 </context>
 <context>
     <name>LogoModule</name>
@@ -2611,17 +2435,11 @@ Bëni hyrjen te %1 ID, që të merrni veçori dhe shërbime të personalizuara S
         <source>Input Device</source>
         <translation>Pajisje Në Hyrje</translation>
     </message>
-</context>
-<context>
-    <name>MonitorItemWidget</name>
     <message>
-        <source>Connecting</source>
-        <translation>Po bëhet lidhja</translation>
+        <source>Intelligent Noise Reduction</source>
+        <translation>Reduktim i Mençur Zhurmash</translation>
     </message>
-    <message>
-        <source>Cancel</source>
-        <translation>Anuloje</translation>
-    </message>
+
 </context>
 <context>
     <name>Mouse</name>
@@ -3029,13 +2847,6 @@ Bëni hyrjen te %1 ID, që të merrni veçori dhe shërbime të personalizuara S
     </message>
 </context>
 <context>
-    <name>PluginItemWidget</name>
-    <message>
-        <source>Disconnect</source>
-        <translation>Shkëputu</translation>
-    </message>
-</context>
-<context>
     <name>Power</name>
     <message>
         <source>Power saving settings, screen and suspend</source>
@@ -3323,6 +3134,70 @@ Bëni hyrjen te %1 ID, që të merrni veçori dhe shërbime të personalizuara S
         <source>%1 (%2)</source>
         <comment>Language and region name, e.g. Chinese (China)</comment>
         <translation>%1 (%2)</translation>
+    </message>
+    <message>
+        <source>What is the name of the city where you were born?</source>
+        <translation>Cili është emri i qytetit ku u lindët?</translation>
+    </message>
+    <message>
+        <source>What is the name of your alma mater?</source>
+        <translation>Cili është emri i shkollës tuaj?</translation>
+    </message>
+    <message>
+        <source>Who is the person you love the most?</source>
+        <translation>Cili është personi që doni më shumë?</translation>
+    </message>
+    <message>
+        <source>What is your favorite animal?</source>
+        <translation>Cila është kafsha juaj e parapëlqyer?</translation>
+    </message>
+    <message>
+        <source>What is your favorite music?</source>
+        <translation>Cila është muzika juaj e parapëlqyer?</translation>
+    </message>
+    <message>
+        <source>What is your nickname?</source>
+        <translation>Cila është nofka juaj?</translation>
+    </message>
+    <message>
+        <source>Reset Password</source>
+        <translation>Ricaktoni Fjalëkalimin</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Anuloje</translation>
+    </message>
+    <message>
+        <source>Confirm</source>
+        <translation>Ripohojeni</translation>
+    </message>
+    <message>
+        <source>Answer %1 (Required)</source>
+        <translation>Përgjigja %1 (E domosdoshme)</translation>
+    </message>
+    <message>
+        <source>Content cannot be empty</source>
+        <translation>Lënda s’mund të jetë e zbrazët</translation>
+    </message>
+    <message>
+        <source>Remaining attempts: %1</source>
+        <translation>Përpjekje të mbetura: %1</translation>
+    </message>
+    <message>
+        <source>Too many failed attempts. Please try again later.</source>
+        <translation>Shumë përpjekje të dështuara. Ju lutemi, riprovoni më vonë.</translation>
+    </message>
+    <message>
+        <source>Too many failed attempts. Please try again in %1 minutes.</source>
+        <translation>Shumë përpjekje të dështuara. Ju lutemi, riprovoni pas %1 minutash.</translation>
+    </message>
+    <message>
+        <source>One or more answers are incorrect. You can try %1 more times.</source>
+        <translation>Një ose më tepër përgjigje janë të pasakta. Mund të provoni edhe %1 herë.</translation>
+    </message>
+    <message>
+        <source>It cannot be empty</source>
+        <translation>S’mund të jetë i zbrazët</translation>
     </message>
 </context>
 <context>
@@ -3661,21 +3536,6 @@ Bëni hyrjen te %1 ID, që të merrni veçori dhe shërbime të personalizuara S
     </message>
 </context>
 <context>
-    <name>SoundApplet</name>
-    <message>
-        <source>Volume</source>
-        <translation>Volum</translation>
-    </message>
-    <message>
-        <source>Output</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <source>Sound settings</source>
-        <translation>Rregullime zëri</translation>
-    </message>
-</context>
-<context>
     <name>SoundDevicemanagesPage</name>
     <message>
         <source>Output Devices</source>
@@ -3780,33 +3640,14 @@ Bëni hyrjen te %1 ID, që të merrni veçori dhe shërbime të personalizuara S
     </message>
 </context>
 <context>
-    <name>SoundPlugin</name>
+    <name>SoundWorker</name>
     <message>
-        <source>Sound</source>
-        <translation>Zë</translation>
-    </message>
-</context>
-<context>
-    <name>SoundView</name>
-    <message>
-        <source>Unmute</source>
-        <translation>Ktheji zërin</translation>
+        <source>Failed to enable intelligent noise reduction. Try again later.</source>
+        <translation>S’u arrit të aktivizohet reduktim i mençur zhurmash. Riprovoni më vonë.</translation>
     </message>
     <message>
-        <source>Mute</source>
-        <translation>Hiqi zërin</translation>
-    </message>
-    <message>
-        <source>Sound settings</source>
-        <translation>Rregullime zëri</translation>
-    </message>
-    <message>
-        <source>No output devices</source>
-        <translation>S’ka pajisje output-i</translation>
-    </message>
-    <message>
-        <source>Volume %1</source>
-        <translation>Volum %1</translation>
+        <source>Failed to disable intelligent noise reduction. Try again later.</source>
+        <translation>S’u arrit të çaktivizohet reduktim i mençur zhurmash. Riprovoni më vonë.</translation>
     </message>
 </context>
 <context>
@@ -4417,6 +4258,14 @@ Bëni hyrjen te %1 ID, që të merrni veçori dhe shërbime të personalizuara S
         <translation>E përshtatshme vetëm për shtylla titujsh dritaresh aplikacionesh të vizatuara nga përgjegjësi i dritareve.</translation>
     </message>
     <message>
+        <source>Show application menu in the title bar</source>
+        <translation>Shfaq menu aplikacionesh te shtylla e titujve</translation>
+    </message>
+    <message>
+        <source>Only suitable for application window title bars drawn by the window manager. Restart the application for changes to take effect.</source>
+        <translation>E përshtatshme vetëm për shtylla titulli dritaresh aplikacioni të vizatuara nga përgjegjësi i dritareve. Që të hyjnë në fuqi ndryshimet, rinisni aplikacionin.</translation>
+    </message>
+    <message>
         <source>Extremely small</source>
         <translation>Tejet e vockël</translation>
     </message>
@@ -4720,83 +4569,217 @@ Bëni hyrjen te %1 ID, që të merrni veçori dhe shërbime të personalizuara S
     </message>
 </context>
 <context>
-    <name>dde::wirelesscasting::StatePanel</name>
+    <name>SecurityQuestionVerificationDialog</name>
     <message>
-        <source>No available casting wireless monitors found</source>
-        <translation>S’u gjetën ekrane për transmetim pa fill</translation>
+        <source>Remaining attempts: %1</source>
+        <translation>Përpjekje të mbetura: %1</translation>
     </message>
     <message>
-        <source>Disconnect</source>
-        <translation>Shkëputu</translation>
+        <source>Too many failed attempts. Please try again in %1 minutes.</source>
+        <translation>Shumë përpjekje të dështuara. Ju lutemi, riprovoni pas %1 minutash.</translation>
     </message>
     <message>
-        <source>Successfully cast the screen to %1</source>
-        <translation>U transmetua me sukses skena te %1</translation>
+        <source>Content cannot be empty</source>
+        <translation>Lënda s’mund të jetë e zbrazët</translation>
     </message>
     <message>
-        <source>The wireless card doesn&apos;t support this feature, and cannot cast the screen to a wireless monitor</source>
-        <translation>Karta për pa fill s’e mbulon këtë veçori dhe s’mund të transmetojë skenën te një ekran pa fill</translation>
+        <source>Reset Password</source>
+        <translation>Ricaktoni Fjalëkalimin</translation>
     </message>
     <message>
-        <source>You need to enable wireless network to cast the screen to a wireless monitor</source>
-        <translation>Që të transmetohet skena te një ekran pa fill, lypset të aktivizoni rrjet pa fill</translation>
-    </message>
-</context>
-<context>
-    <name>dde::wirelesscasting::WirelessCastingApplet</name>
-    <message>
-        <source>Wireless Casting</source>
-        <translation>Transmetim Pa Fill</translation>
+        <source>Please answer the following security questions to reset your password</source>
+        <translation>Që të ricaktoni fjalëkalimin tuaj, ju lutemi, përgjigjuni pyetjeve vijuese të sigurisë</translation>
     </message>
     <message>
-        <source>Multiple Display options</source>
-        <translation>Mundësi Ekranesh të Shumtë</translation>
+        <source>question%1</source>
+        <translation>pyetje%1</translation>
     </message>
     <message>
-        <source>Display settings</source>
-        <translation>Rregullime ekrani</translation>
+        <source>answer%1</source>
+        <translation>përgjigje%1</translation>
     </message>
     <message>
-        <source>Duplicate</source>
-        <translation>Përsëdyte</translation>
+        <source>Required</source>
+        <translation>E domosdoshme</translation>
     </message>
     <message>
-        <source>Extend</source>
-        <translation>Zgjeroje</translation>
+        <source>Too many failed attempts. Please try again later.</source>
+        <translation>Shumë përpjekje të dështuara. Ju lutemi, riprovoni më vonë.</translation>
     </message>
     <message>
-        <source>Only on %1</source>
-        <translation>Vetëm në %1</translation>
-    </message>
-</context>
-<context>
-    <name>dde::wirelesscasting::WirelessCastingItem</name>
-    <message>
-        <source>Multiple services started</source>
-        <translation>U nisën shërbime të shumta</translation>
+        <source>One or more answers are incorrect. You can try %1 more times.</source>
+        <translation>Një ose më tepër përgjigje janë të pasakta. Mund të provoni edhe %1 herë.</translation>
     </message>
     <message>
-        <source>Connecting</source>
-        <translation>Po lidhet</translation>
+        <source>Cancel</source>
+        <translation>Anuloje</translation>
     </message>
     <message>
-        <source>Not connected</source>
-        <translation>I palidhur</translation>
-    </message>
-    <message>
-        <source>Multiple Displays</source>
-        <translation>Ekrane të Shumtë</translation>
-    </message>
-    <message>
-        <source>Display settings</source>
-        <translation>Rregullime ekrani</translation>
+        <source>Confirm</source>
+        <translation>Ripohojeni</translation>
     </message>
 </context>
 <context>
-    <name>dde::wirelesscasting::WirelessCastingPlugin</name>
+    <name>PasswordResetDialog</name>
     <message>
-        <source>Multiple Displays</source>
-        <translation>Ekrane të Shumtë</translation>
+        <source>Password cannot be empty</source>
+        <translation>Fjalëkalimi s’mund të jetë i zbrazët</translation>
+    </message>
+    <message>
+        <source>Passwords do not match</source>
+        <translation>Fjalëkalimet s’përputhen</translation>
+    </message>
+    <message>
+        <source>The hint is visible to all users. Do not include the password here.</source>
+        <translation>Ndihmëza do të jetë e dukshme për krejt përdoruesit. Mos përfshini fjalëkalimin këtu.</translation>
+    </message>
+    <message>
+        <source>Reset Password</source>
+        <translation>Ricaktoni Fjalëkalimin</translation>
+    </message>
+    <message>
+        <source>Resetting the password will clear the data stored in the keyring.</source>
+        <translation>Ricaktimi i fjalëkalimit do të spastrojë të dhënat e depozituara te vargu i kyçeve.</translation>
+    </message>
+    <message>
+        <source>New password</source>
+        <translation>Fjalëkalim i ri</translation>
+    </message>
+    <message>
+        <source>Repeat Password</source>
+        <translation>Rijepeni Fjalëkalimin</translation>
+    </message>
+    <message>
+        <source>Password hint</source>
+        <translation>Ndihmëz fjalëkalimi</translation>
+    </message>
+    <message>
+        <source>Failed to reset password, please try again.</source>
+        <translation>S’u arrit të ricaktohet fjalëkalimi, ju lutemi, riprovoni.</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Anuloje</translation>
+    </message>
+</context>
+<context>
+    <name>SecurityQuestionsLayout</name>
+    <message>
+        <source>What is the name of the city where you were born?</source>
+        <translation>Cili është emri i qytetit ku u lindët?</translation>
+    </message>
+    <message>
+        <source>What is the name of your alma mater?</source>
+        <translation>Cili është emri i shkollës tuaj?</translation>
+    </message>
+    <message>
+        <source>Who is the person you love the most?</source>
+        <translation>Cili është personi që doni më shumë?</translation>
+    </message>
+    <message>
+        <source>What is your favorite animal?</source>
+        <translation>Cila është kafsha juaj e parapëlqyer?</translation>
+    </message>
+    <message>
+        <source>What is your favorite music?</source>
+        <translation>Cila është muzika juaj e parapëlqyer?</translation>
+    </message>
+    <message>
+        <source>What is your nickname?</source>
+        <translation>Cila është nofka juaj?</translation>
+    </message>
+    <message>
+        <source>Please select question%1</source>
+        <translation>Ju lutemi, përzgjidhni pyetje%1</translation>
+    </message>
+    <message>
+        <source>Please select a security question first</source>
+        <translation>Ju lutemi, së pari përzgjidhni një pyetje sigurie</translation>
+    </message>
+    <message>
+        <source>This field is required</source>
+        <translation>Kjo fushë është e domosdoshme</translation>
+    </message>
+    <message>
+        <source>question%1</source>
+        <translation>pyetje%1</translation>
+    </message>
+    <message>
+        <source>answer%1</source>
+        <translation>përgjigje%1</translation>
+    </message>
+    <message>
+        <source>Required</source>
+        <translation>E domosdoshme</translation>
+    </message>
+    <message>
+        <source>Answer cannot exceed 30 characters</source>
+        <translation>Përgjigja s’mund të tejkalojë 30 shenja</translation>
+    </message>
+</context>
+<context>
+    <name>SecurityQuestionsDialog</name>
+    <message>
+        <source>Password Reset Settings</source>
+        <translation>Rregullime Ricaktimi Fjalëkalimi</translation>
+    </message>
+    <message>
+        <source>If you forget your password, you can reset it via the following security questions</source>
+        <translation>Nëse harroni fjalëkalimin tuaj, mund ta ricaktoni përmes pyetjeve vijuese të sigurisë</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Anuloje</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Ruaje</translation>
+    </message>
+</context>
+<context>
+    <name>PasswordWidget</name>
+    <message>
+        <source>New Password</source>
+        <translation>Fjalëkalimi i Ri</translation>
+    </message>
+    <message>
+        <source>Repeat Password</source>
+        <translation>Rijepeni Fjalëkalimin</translation>
+    </message>
+    <message>
+        <source>Password Hint</source>
+        <translation>Ndihmëz Fjalëkalimi</translation>
+    </message>
+    <message>
+        <source>Required</source>
+        <translation>E domosdoshme</translation>
+    </message>
+    <message>
+        <source>Optional</source>
+        <translation>Opsionale</translation>
+    </message>
+    <message>
+        <source>Passwords do not match</source>
+        <translation>Fjalëkalimet s’përputhen</translation>
+    </message>
+    <message>
+        <source>The hint is visible to all users. Do not include the password here.</source>
+        <translation>Ndihmëza do të jetë e dukshme për krejt përdoruesit. Mos përfshini fjalëkalimin këtu.</translation>
+    </message>
+</context>
+<context>
+    <name>dcc::widgets::SecurityLevelItem</name>
+    <message>
+        <source>Weak</source>
+        <translation>I dobët</translation>
+    </message>
+    <message>
+        <source>Medium</source>
+        <translation>Çka</translation>
+    </message>
+    <message>
+        <source>Strong</source>
+        <translation>I fortë</translation>
     </message>
 </context>
 </TS>

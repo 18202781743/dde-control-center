@@ -17,8 +17,7 @@ file(GLOB_RECURSE WAYLAND_CLIENT_SRCS
     "wayland/client/*.h"
 )
 
-add_library(display-wayland-client
-    OBJECT
+add_library(display-wayland-client SHARED
     ${WAYLAND_CLIENT_SRCS}
 )
 
@@ -35,6 +34,13 @@ qt_generate_wayland_protocol_client_sources(display-wayland-client
 # fix arm64 build failed relocation R_AARCH64_ADR_PREL_PG_HI21 against symbol
 target_compile_options(display-wayland-client PRIVATE "-fpic")
 
+# Shared so all plugins in the process reuse one wl_registry binding for
+# zwlr_output_manager_v1 (Treeland mishandles multiple manager resources from
+# the same client and can send mode objects belonging to another binding).
+install(TARGETS display-wayland-client
+    LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
+)
+
 # Workaround for wayland-scanner 1.26: it does not emit an extern declaration
 # for interfaces referenced across protocol files. treeland-output-uuid-head's
 # get_uuid new_id references treeland_output_uuid_v1_interface, which is defined
@@ -50,15 +56,12 @@ set_source_files_properties(
 target_include_directories(display-wayland-client
     PUBLIC
         "${CMAKE_CURRENT_SOURCE_DIR}/wayland/client"
-    PRIVATE
-        ${Qt6Gui_PRIVATE_INCLUDE_DIRS}
 )
 
 target_link_libraries(display-wayland-client
     PUBLIC
     ${QT_NS}::Core
     ${QT_NS}::Gui
-    ${QT_NS}::GuiPrivate
     ${QT_NS}::WaylandClient
     PkgConfig::WaylandClient
 )
@@ -83,12 +86,13 @@ set(Display_Libraries
     ${QT_NS}::Quick
     ${QT_NS}::Concurrent
     ${DTK_NS}::Core
+    ${QT_NS}::WaylandClient
     dcc-wallpaper-utils
 )
 
 target_link_libraries(${Display_Name} PRIVATE
     ${Display_Libraries}
-    $<TARGET_OBJECTS:display-wayland-client>
+    display-wayland-client
     PkgConfig::WaylandClient
 )
 

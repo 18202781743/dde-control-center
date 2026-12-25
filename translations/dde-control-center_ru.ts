@@ -313,6 +313,10 @@ UnionTech Software Technology Co., Ltd. is committed to research and improve the
 <context>
     <name>AuthenticationMain</name>
     <message>
+        <source>Automatically unlock and enter the desktop after successful face recognition</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
         <source>Biometric Authentication</source>
         <translation>Биометрическая аутентификация</translation>
     </message>
@@ -540,28 +544,6 @@ UnionTech Software Technology Co., Ltd. is committed to research and improve the
     </message>
 </context>
 <context>
-    <name>BluetoothAdapterItem</name>
-    <message>
-        <source>My Devices</source>
-        <translation>Мои устройства</translation>
-    </message>
-</context>
-<context>
-    <name>BluetoothApplet</name>
-    <message>
-        <source>Bluetooth settings</source>
-        <translation>Настройки Bluetooth</translation>
-    </message>
-    <message>
-        <source>Disable [Airplane Mode](#) first if you want to connect to a Bluetooth</source>
-        <translation>Если вы хотите подключиться к Bluetooth, сначала отключите [Режим полёта](#)</translation>
-    </message>
-    <message>
-        <source>Turned off</source>
-        <translation>Выключено</translation>
-    </message>
-</context>
-<context>
     <name>BluetoothCtl</name>
     <message>
         <source>Edit</source>
@@ -593,56 +575,6 @@ UnionTech Software Technology Co., Ltd. is committed to research and improve the
     <message>
         <source>Not connected</source>
         <translation>Не подключено</translation>
-    </message>
-</context>
-<context>
-    <name>BluetoothItem</name>
-    <message>
-        <source>Bluetooth</source>
-        <translation>Bluetooth</translation>
-    </message>
-    <message>
-        <source>Turn off</source>
-        <translation>Выключить</translation>
-    </message>
-    <message>
-        <source>Turn on</source>
-        <translation>Включить</translation>
-    </message>
-    <message>
-        <source>Bluetooth settings</source>
-        <translation>Настройки Bluetooth</translation>
-    </message>
-    <message>
-        <source>%1 connected</source>
-        <translation>%1 подключен</translation>
-    </message>
-    <message>
-        <source>Connected %1</source>
-        <translation>Подключен %1</translation>
-    </message>
-    <message>
-        <source>Connecting...</source>
-        <translation>Подключение...</translation>
-    </message>
-    <message>
-        <source>Not connected</source>
-        <translation>Не подключено</translation>
-    </message>
-    <message>
-        <source>Turned off</source>
-        <translation>Выключен</translation>
-    </message>
-    <message>
-        <source>Off</source>
-        <translation>Выкл.</translation>
-    </message>
-</context>
-<context>
-    <name>BluetoothPlugin</name>
-    <message>
-        <source>Bluetooth</source>
-        <translation>Bluetooth</translation>
     </message>
 </context>
 <context>
@@ -730,31 +662,6 @@ UnionTech Software Technology Co., Ltd. is committed to research and improve the
     <message>
         <source>Adjust the size of the logo animation on the system startup interface</source>
         <translation>Измените размер анимации логотипа на интерфейсе запуска системы.</translation>
-    </message>
-</context>
-<context>
-    <name>BrightnessApplet</name>
-    <message>
-        <source>Brightness</source>
-        <translation>Яркость</translation>
-    </message>
-    <message>
-        <source>Display settings</source>
-        <translation>Настройки экрана</translation>
-    </message>
-</context>
-<context>
-    <name>BrightnessItem</name>
-    <message>
-        <source>Display settings</source>
-        <translation>Настройки экрана</translation>
-    </message>
-</context>
-<context>
-    <name>BrightnessPlugin</name>
-    <message>
-        <source>Brightness</source>
-        <translation>Яркость</translation>
     </message>
 </context>
 <context>
@@ -1193,6 +1100,11 @@ UnionTech Software Technology Co., Ltd. is committed to research and improve the
     <message>
         <source>Full name cannot contain colons</source>
         <translation>Полное имя не может содержать двоеточия</translation>
+    </message>
+
+    <message>
+        <source>Set Up Security Questions for Password Reset</source>
+        <translation type="unfinished"/>
     </message>
 </context>
 <context>
@@ -1816,13 +1728,6 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
 </context>
 <context>
-    <name>DeviceControlWidget</name>
-    <message>
-        <source>Other Devices</source>
-        <translation>Другие устройства</translation>
-    </message>
-</context>
-<context>
     <name>DisclaimerControl</name>
     <message>
         <source>Disclaimer</source>
@@ -2177,100 +2082,6 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
 </context>
 <context>
-    <name>EyeComfortModeItem</name>
-    <message>
-        <source>Eye Comfort</source>
-        <translation>Защита глаз</translation>
-    </message>
-    <message>
-        <source>Display settings</source>
-        <translation>Настройки экрана</translation>
-    </message>
-    <message>
-        <source>Eye comfort</source>
-        <translation>Защита глаз</translation>
-    </message>
-    <message>
-        <source>Theme</source>
-        <translation>Тема</translation>
-    </message>
-    <message>
-        <source>On</source>
-        <translation>Вкл.</translation>
-    </message>
-    <message>
-        <source>Off</source>
-        <translation>Выкл.</translation>
-    </message>
-    <message>
-        <source>Light</source>
-        <translation>Светлая</translation>
-    </message>
-    <message>
-        <source>Dark</source>
-        <translation>Темная</translation>
-    </message>
-    <message>
-        <source>Auto</source>
-        <translation>Авто</translation>
-    </message>
-    <message>
-        <source>Disable eye comfort</source>
-        <translation>Выключить защиту глаз</translation>
-    </message>
-    <message>
-        <source>Enable eye comfort</source>
-        <translation>Включить защиту глаз</translation>
-    </message>
-    <message>
-        <source>Display Settings</source>
-        <translation>Настройки экрана</translation>
-    </message>
-    <message>
-        <source>Eye comfort enabled</source>
-        <translation>Защита глаз включена </translation>
-    </message>
-    <message>
-        <source>Eye comfort disabled</source>
-        <translation>Защита глаз выключена</translation>
-    </message>
-    <message>
-        <source>Theme: Light</source>
-        <translation>Тема: Светлая</translation>
-    </message>
-    <message>
-        <source>Theme: Dark</source>
-        <translation>Тема: Темная</translation>
-    </message>
-    <message>
-        <source>Theme: Auto</source>
-        <translation>Тема: Авто</translation>
-    </message>
-    <message>
-        <source>Visual effect</source>
-        <translation>Визуальный эффект</translation>
-    </message>
-</context>
-<context>
-    <name>EyeComfortmodeApplet</name>
-    <message>
-        <source>Light</source>
-        <translation>Светлый</translation>
-    </message>
-    <message>
-        <source>Dark</source>
-        <translation>Темный</translation>
-    </message>
-    <message>
-        <source>Auto</source>
-        <translation>Автоматически</translation>
-    </message>
-    <message>
-        <source>Theme</source>
-        <translation>Тема</translation>
-    </message>
-</context>
-<context>
     <name>FileAndFolder</name>
     <message>
         <source>Allow below apps to access these files and folders:</source>
@@ -2395,7 +2206,7 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
         <translation type="unfinished"/>
     </message>
     <message>
-        <source>Reduce the power consumption of idle USB, PCIe and SATA storage devices when using battery to extend battery life. May affect device response speed or stability.</source>
+        <source>Reduce power consumption of some idle USB, PCIe, and SATA storage devices when running on battery to extend battery life. May affect device responsiveness or stability.</source>
         <translation type="unfinished"/>
     </message>
 </context>
@@ -2573,6 +2384,19 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
         <source>Reset password</source>
         <translation>Сбросить пароль</translation>
     </message>
+
+    <message>
+        <source>Password Reset Settings</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>For logging in when you forget your password</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Settings</source>
+        <translation type="unfinished"/>
+    </message>
 </context>
 <context>
     <name>LogoModule</name>
@@ -2611,17 +2435,11 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
         <source>Input Device</source>
         <translation>Устройство ввода</translation>
     </message>
-</context>
-<context>
-    <name>MonitorItemWidget</name>
     <message>
-        <source>Connecting</source>
-        <translation>Подключение</translation>
+        <source>Intelligent Noise Reduction</source>
+        <translation type="unfinished"/>
     </message>
-    <message>
-        <source>Cancel</source>
-        <translation>Отмена</translation>
-    </message>
+
 </context>
 <context>
     <name>Mouse</name>
@@ -3029,13 +2847,6 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
 </context>
 <context>
-    <name>PluginItemWidget</name>
-    <message>
-        <source>Disconnect</source>
-        <translation type="unfinished"/>
-    </message>
-</context>
-<context>
     <name>Power</name>
     <message>
         <source>Power saving settings, screen and suspend</source>
@@ -3323,6 +3134,70 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
         <source>%1 (%2)</source>
         <comment>Language and region name, e.g. Chinese (China)</comment>
         <translation>%1 (%2)</translation>
+    </message>
+    <message>
+        <source>What is the name of the city where you were born?</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>What is the name of your alma mater?</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Who is the person you love the most?</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>What is your favorite animal?</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>What is your favorite music?</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>What is your nickname?</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Reset Password</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Отмена</translation>
+    </message>
+    <message>
+        <source>Confirm</source>
+        <translation>Подтвердить</translation>
+    </message>
+    <message>
+        <source>Answer %1 (Required)</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Content cannot be empty</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Remaining attempts: %1</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Too many failed attempts. Please try again later.</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Too many failed attempts. Please try again in %1 minutes.</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>One or more answers are incorrect. You can try %1 more times.</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>It cannot be empty</source>
+        <translation>Не может быть пустым</translation>
     </message>
 </context>
 <context>
@@ -3661,21 +3536,6 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
 </context>
 <context>
-    <name>SoundApplet</name>
-    <message>
-        <source>Volume</source>
-        <translation>Громкость</translation>
-    </message>
-    <message>
-        <source>Output</source>
-        <translation>Вывод</translation>
-    </message>
-    <message>
-        <source>Sound settings</source>
-        <translation>Настройки звука</translation>
-    </message>
-</context>
-<context>
     <name>SoundDevicemanagesPage</name>
     <message>
         <source>Output Devices</source>
@@ -3780,33 +3640,14 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
 </context>
 <context>
-    <name>SoundPlugin</name>
+    <name>SoundWorker</name>
     <message>
-        <source>Sound</source>
-        <translation>Звук</translation>
-    </message>
-</context>
-<context>
-    <name>SoundView</name>
-    <message>
-        <source>Unmute</source>
-        <translation>Включить звук</translation>
+        <source>Failed to enable intelligent noise reduction. Try again later.</source>
+        <translation type="unfinished"/>
     </message>
     <message>
-        <source>Mute</source>
-        <translation>Выключить звук</translation>
-    </message>
-    <message>
-        <source>Sound settings</source>
-        <translation>Настройки звука</translation>
-    </message>
-    <message>
-        <source>No output devices</source>
-        <translation>Нет устройств вывода</translation>
-    </message>
-    <message>
-        <source>Volume %1</source>
-        <translation>Громкость %1</translation>
+        <source>Failed to disable intelligent noise reduction. Try again later.</source>
+        <translation type="unfinished"/>
     </message>
 </context>
 <context>
@@ -4417,6 +4258,14 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
         <translation>Только для заголовков окон приложений, рисуемых менеджером окон.</translation>
     </message>
     <message>
+        <source>Show application menu in the title bar</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Only suitable for application window title bars drawn by the window manager. Restart the application for changes to take effect.</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
         <source>Extremely small</source>
         <translation>Очень маленький</translation>
     </message>
@@ -4720,83 +4569,217 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
 </context>
 <context>
-    <name>dde::wirelesscasting::StatePanel</name>
+    <name>SecurityQuestionVerificationDialog</name>
     <message>
-        <source>No available casting wireless monitors found</source>
-        <translation> Не найдено доступных устройств для трансляции</translation>
+        <source>Remaining attempts: %1</source>
+        <translation type="unfinished"/>
     </message>
     <message>
-        <source>Disconnect</source>
-        <translation>Отключить</translation>
+        <source>Too many failed attempts. Please try again in %1 minutes.</source>
+        <translation type="unfinished"/>
     </message>
     <message>
-        <source>Successfully cast the screen to %1</source>
-        <translation>Успешно поделился экраном с %1</translation>
+        <source>Content cannot be empty</source>
+        <translation type="unfinished"/>
     </message>
     <message>
-        <source>The wireless card doesn&apos;t support this feature, and cannot cast the screen to a wireless monitor</source>
-        <translation>Сетевая карта не поддерживает эту функцию и не может поделиться экраном с другим устройством</translation>
+        <source>Reset Password</source>
+        <translation type="unfinished"/>
     </message>
     <message>
-        <source>You need to enable wireless network to cast the screen to a wireless monitor</source>
-        <translation>Вам необходимо включить беспроводную сеть, чтобы поделиться экраном с устройством</translation>
-    </message>
-</context>
-<context>
-    <name>dde::wirelesscasting::WirelessCastingApplet</name>
-    <message>
-        <source>Wireless Casting</source>
-        <translation>Беспроводная трансляция</translation>
+        <source>Please answer the following security questions to reset your password</source>
+        <translation type="unfinished"/>
     </message>
     <message>
-        <source>Multiple Display options</source>
-        <translation>Настройки нескольких экранов</translation>
+        <source>question%1</source>
+        <translation type="unfinished"/>
     </message>
     <message>
-        <source>Display settings</source>
-        <translation>Настройки экрана</translation>
+        <source>answer%1</source>
+        <translation type="unfinished"/>
     </message>
     <message>
-        <source>Duplicate</source>
-        <translation>Дублировать</translation>
+        <source>Required</source>
+        <translation type="unfinished"/>
     </message>
     <message>
-        <source>Extend</source>
-        <translation>Расширить</translation>
+        <source>Too many failed attempts. Please try again later.</source>
+        <translation type="unfinished"/>
     </message>
     <message>
-        <source>Only on %1</source>
-        <translation>Только на %1</translation>
-    </message>
-</context>
-<context>
-    <name>dde::wirelesscasting::WirelessCastingItem</name>
-    <message>
-        <source>Multiple services started</source>
-        <translation>Запущено несколько сервисов</translation>
+        <source>One or more answers are incorrect. You can try %1 more times.</source>
+        <translation type="unfinished"/>
     </message>
     <message>
-        <source>Connecting</source>
-        <translation>Подключение</translation>
+        <source>Cancel</source>
+        <translation type="unfinished"/>
     </message>
     <message>
-        <source>Not connected</source>
-        <translation>Не подключено</translation>
-    </message>
-    <message>
-        <source>Multiple Displays</source>
-        <translation>Несколько экранов</translation>
-    </message>
-    <message>
-        <source>Display settings</source>
-        <translation>Настройки экрана</translation>
+        <source>Confirm</source>
+        <translation type="unfinished"/>
     </message>
 </context>
 <context>
-    <name>dde::wirelesscasting::WirelessCastingPlugin</name>
+    <name>PasswordResetDialog</name>
     <message>
-        <source>Multiple Displays</source>
-        <translation>Несколько экранов</translation>
+        <source>Password cannot be empty</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Passwords do not match</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>The hint is visible to all users. Do not include the password here.</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Reset Password</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Resetting the password will clear the data stored in the keyring.</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>New password</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Repeat Password</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Password hint</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Failed to reset password, please try again.</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation type="unfinished"/>
+    </message>
+</context>
+<context>
+    <name>SecurityQuestionsLayout</name>
+    <message>
+        <source>What is the name of the city where you were born?</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>What is the name of your alma mater?</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Who is the person you love the most?</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>What is your favorite animal?</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>What is your favorite music?</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>What is your nickname?</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Please select question%1</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Please select a security question first</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>This field is required</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>question%1</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>answer%1</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Required</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Answer cannot exceed 30 characters</source>
+        <translation type="unfinished"/>
+    </message>
+</context>
+<context>
+    <name>SecurityQuestionsDialog</name>
+    <message>
+        <source>Password Reset Settings</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>If you forget your password, you can reset it via the following security questions</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation type="unfinished"/>
+    </message>
+</context>
+<context>
+    <name>PasswordWidget</name>
+    <message>
+        <source>New Password</source>
+        <translation>Новый пароль</translation>
+    </message>
+    <message>
+        <source>Repeat Password</source>
+        <translation>Повторите пароль</translation>
+    </message>
+    <message>
+        <source>Password Hint</source>
+        <translation>Подсказка пароля</translation>
+    </message>
+    <message>
+        <source>Required</source>
+        <translation>Необходимо</translation>
+    </message>
+    <message>
+        <source>Optional</source>
+        <translation>Необязательно</translation>
+    </message>
+    <message>
+        <source>Passwords do not match</source>
+        <translation>Пароли не совпадают</translation>
+    </message>
+    <message>
+        <source>The hint is visible to all users. Do not include the password here.</source>
+        <translation>Подсказка видна всем пользователям. Не указывайте здесь пароль.</translation>
+    </message>
+</context>
+<context>
+    <name>dcc::widgets::SecurityLevelItem</name>
+    <message>
+        <source>Weak</source>
+        <translation>Слабый</translation>
+    </message>
+    <message>
+        <source>Medium</source>
+        <translation>Среднее</translation>
+    </message>
+    <message>
+        <source>Strong</source>
+        <translation>Сильный</translation>
     </message>
 </context>
 </TS>

@@ -298,6 +298,10 @@ UnionTech Software Technology Co., Ltd. is committed to research and improve the
 <context>
     <name>AuthenticationMain</name>
     <message>
+        <source>Automatically unlock and enter the desktop after successful face recognition</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
         <source>Biometric Authentication</source>
         <translation type="unfinished"/>
     </message>
@@ -525,28 +529,6 @@ UnionTech Software Technology Co., Ltd. is committed to research and improve the
     </message>
 </context>
 <context>
-    <name>BluetoothAdapterItem</name>
-    <message>
-        <source>My Devices</source>
-        <translation>Eszközeim</translation>
-    </message>
-</context>
-<context>
-    <name>BluetoothApplet</name>
-    <message>
-        <source>Bluetooth settings</source>
-        <translation>Bluetooth beállítások</translation>
-    </message>
-    <message>
-        <source>Disable [Airplane Mode](#) first if you want to connect to a Bluetooth</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <source>Turned off</source>
-        <translation>Kikapcsolva</translation>
-    </message>
-</context>
-<context>
     <name>BluetoothCtl</name>
     <message>
         <source>Edit</source>
@@ -578,56 +560,6 @@ UnionTech Software Technology Co., Ltd. is committed to research and improve the
     <message>
         <source>Not connected</source>
         <translation>Nincs csatlakozva</translation>
-    </message>
-</context>
-<context>
-    <name>BluetoothItem</name>
-    <message>
-        <source>Bluetooth</source>
-        <translation>Bluetooth</translation>
-    </message>
-    <message>
-        <source>Turn off</source>
-        <translation>Kikapcsolás</translation>
-    </message>
-    <message>
-        <source>Turn on</source>
-        <translation>Bekapcsolás</translation>
-    </message>
-    <message>
-        <source>Bluetooth settings</source>
-        <translation>Bluetooth beállítások</translation>
-    </message>
-    <message>
-        <source>%1 connected</source>
-        <translation>%1 kapcsolódva</translation>
-    </message>
-    <message>
-        <source>Connected %1</source>
-        <translation>%1 csatlakoztatva</translation>
-    </message>
-    <message>
-        <source>Connecting...</source>
-        <translation>Kapcsolódás...</translation>
-    </message>
-    <message>
-        <source>Not connected</source>
-        <translation>Nincs kapcsolódva</translation>
-    </message>
-    <message>
-        <source>Turned off</source>
-        <translation>Kikapcsolva</translation>
-    </message>
-    <message>
-        <source>Off</source>
-        <translation>Ki</translation>
-    </message>
-</context>
-<context>
-    <name>BluetoothPlugin</name>
-    <message>
-        <source>Bluetooth</source>
-        <translation>Bluetooth</translation>
     </message>
 </context>
 <context>
@@ -715,31 +647,6 @@ UnionTech Software Technology Co., Ltd. is committed to research and improve the
     <message>
         <source>Adjust the size of the logo animation on the system startup interface</source>
         <translation>Rendszertörlési felületen módosítsa a logó animáció méretét</translation>
-    </message>
-</context>
-<context>
-    <name>BrightnessApplet</name>
-    <message>
-        <source>Brightness</source>
-        <translation>Fényerősség</translation>
-    </message>
-    <message>
-        <source>Display settings</source>
-        <translation>Képernyő beállítások</translation>
-    </message>
-</context>
-<context>
-    <name>BrightnessItem</name>
-    <message>
-        <source>Display settings</source>
-        <translation>Képernyő beállítások</translation>
-    </message>
-</context>
-<context>
-    <name>BrightnessPlugin</name>
-    <message>
-        <source>Brightness</source>
-        <translation>Fényerősség</translation>
     </message>
 </context>
 <context>
@@ -1177,6 +1084,11 @@ UnionTech Software Technology Co., Ltd. is committed to research and improve the
     </message>
     <message>
         <source>Full name cannot contain colons</source>
+        <translation type="unfinished"/>
+    </message>
+
+    <message>
+        <source>Set Up Security Questions for Password Reset</source>
         <translation type="unfinished"/>
     </message>
 </context>
@@ -1800,13 +1712,6 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
 </context>
 <context>
-    <name>DeviceControlWidget</name>
-    <message>
-        <source>Other Devices</source>
-        <translation>Egyéb eszközök</translation>
-    </message>
-</context>
-<context>
     <name>DisclaimerControl</name>
     <message>
         <source>Disclaimer</source>
@@ -2161,100 +2066,6 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
 </context>
 <context>
-    <name>EyeComfortModeItem</name>
-    <message>
-        <source>Eye Comfort</source>
-        <translation>Szemkímélés</translation>
-    </message>
-    <message>
-        <source>Display settings</source>
-        <translation>Képernyő beállítások</translation>
-    </message>
-    <message>
-        <source>Eye comfort</source>
-        <translation>Szemkímélés</translation>
-    </message>
-    <message>
-        <source>Theme</source>
-        <translation>Téma</translation>
-    </message>
-    <message>
-        <source>On</source>
-        <translation>Be</translation>
-    </message>
-    <message>
-        <source>Off</source>
-        <translation>Ki</translation>
-    </message>
-    <message>
-        <source>Light</source>
-        <translation>Világos</translation>
-    </message>
-    <message>
-        <source>Dark</source>
-        <translation>Sötét</translation>
-    </message>
-    <message>
-        <source>Auto</source>
-        <translation>Automatikus</translation>
-    </message>
-    <message>
-        <source>Disable eye comfort</source>
-        <translation>A szemkímélés letiltása</translation>
-    </message>
-    <message>
-        <source>Enable eye comfort</source>
-        <translation>A szemkímélés engedélyezése</translation>
-    </message>
-    <message>
-        <source>Display Settings</source>
-        <translation>Képernyő beállítások</translation>
-    </message>
-    <message>
-        <source>Eye comfort enabled</source>
-        <translation>Szemkímélés engedélyezve</translation>
-    </message>
-    <message>
-        <source>Eye comfort disabled</source>
-        <translation>Szemkímélés letíltva</translation>
-    </message>
-    <message>
-        <source>Theme: Light</source>
-        <translation>Téma: Világos</translation>
-    </message>
-    <message>
-        <source>Theme: Dark</source>
-        <translation>Téma: Sötét</translation>
-    </message>
-    <message>
-        <source>Theme: Auto</source>
-        <translation>Téma: Automatikus</translation>
-    </message>
-    <message>
-        <source>Visual effect</source>
-        <translation>Vizuális effektusok</translation>
-    </message>
-</context>
-<context>
-    <name>EyeComfortmodeApplet</name>
-    <message>
-        <source>Light</source>
-        <translation>Világos</translation>
-    </message>
-    <message>
-        <source>Dark</source>
-        <translation>Sötét</translation>
-    </message>
-    <message>
-        <source>Auto</source>
-        <translation>Automatikus</translation>
-    </message>
-    <message>
-        <source>Theme</source>
-        <translation>Téma</translation>
-    </message>
-</context>
-<context>
     <name>FileAndFolder</name>
     <message>
         <source>Allow below apps to access these files and folders:</source>
@@ -2379,7 +2190,7 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
         <translation type="unfinished"/>
     </message>
     <message>
-        <source>Reduce the power consumption of idle USB, PCIe and SATA storage devices when using battery to extend battery life. May affect device response speed or stability.</source>
+        <source>Reduce power consumption of some idle USB, PCIe, and SATA storage devices when running on battery to extend battery life. May affect device responsiveness or stability.</source>
         <translation type="unfinished"/>
     </message>
 </context>
@@ -2557,6 +2368,19 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
         <source>Reset password</source>
         <translation type="unfinished"/>
     </message>
+
+    <message>
+        <source>Password Reset Settings</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>For logging in when you forget your password</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Settings</source>
+        <translation type="unfinished"/>
+    </message>
 </context>
 <context>
     <name>LogoModule</name>
@@ -2595,17 +2419,11 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
         <source>Input Device</source>
         <translation>Bemeneti eszköz</translation>
     </message>
-</context>
-<context>
-    <name>MonitorItemWidget</name>
     <message>
-        <source>Connecting</source>
-        <translation>Kapcsolódás</translation>
+        <source>Intelligent Noise Reduction</source>
+        <translation type="unfinished"/>
     </message>
-    <message>
-        <source>Cancel</source>
-        <translation>Mégsem</translation>
-    </message>
+
 </context>
 <context>
     <name>Mouse</name>
@@ -3013,13 +2831,6 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
 </context>
 <context>
-    <name>PluginItemWidget</name>
-    <message>
-        <source>Disconnect</source>
-        <translation type="unfinished"/>
-    </message>
-</context>
-<context>
     <name>Power</name>
     <message>
         <source>Power saving settings, screen and suspend</source>
@@ -3324,6 +3135,70 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
         <source>%1 (%2)</source>
         <comment>Language and region name, e.g. Chinese (China)</comment>
         <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>What is the name of the city where you were born?</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>What is the name of your alma mater?</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Who is the person you love the most?</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>What is your favorite animal?</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>What is your favorite music?</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>What is your nickname?</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Reset Password</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Mégsem</translation>
+    </message>
+    <message>
+        <source>Confirm</source>
+        <translation>Megerősítés</translation>
+    </message>
+    <message>
+        <source>Answer %1 (Required)</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Content cannot be empty</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Remaining attempts: %1</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Too many failed attempts. Please try again later.</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Too many failed attempts. Please try again in %1 minutes.</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>One or more answers are incorrect. You can try %1 more times.</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>It cannot be empty</source>
+        <translation>Ez nem lehet üres</translation>
     </message>
 </context>
 <context>
@@ -3669,21 +3544,6 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
 </context>
 <context>
-    <name>SoundApplet</name>
-    <message>
-        <source>Volume</source>
-        <translation>Hangerő</translation>
-    </message>
-    <message>
-        <source>Output</source>
-        <translation>Kimenet</translation>
-    </message>
-    <message>
-        <source>Sound settings</source>
-        <translation>Hang beállítások</translation>
-    </message>
-</context>
-<context>
     <name>SoundDevicemanagesPage</name>
     <message>
         <source>Output Devices</source>
@@ -3788,33 +3648,14 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
 </context>
 <context>
-    <name>SoundPlugin</name>
+    <name>SoundWorker</name>
     <message>
-        <source>Sound</source>
-        <translation>Hangok</translation>
-    </message>
-</context>
-<context>
-    <name>SoundView</name>
-    <message>
-        <source>Unmute</source>
-        <translation>Némítás visszavonása</translation>
+        <source>Failed to enable intelligent noise reduction. Try again later.</source>
+        <translation type="unfinished"/>
     </message>
     <message>
-        <source>Mute</source>
-        <translation>Némítás</translation>
-    </message>
-    <message>
-        <source>Sound settings</source>
-        <translation>Hang beállítások</translation>
-    </message>
-    <message>
-        <source>No output devices</source>
-        <translation>Nincsenek kimeneti eszközök</translation>
-    </message>
-    <message>
-        <source>Volume %1</source>
-        <translation>Hangerő: %1</translation>
+        <source>Failed to disable intelligent noise reduction. Try again later.</source>
+        <translation type="unfinished"/>
     </message>
 </context>
 <context>
@@ -4425,6 +4266,14 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
         <translation>Csak azokhoz az alkalmazás ablakcímzónak megfelel, amelyeket a ablakkezelő rajzol.</translation>
     </message>
     <message>
+        <source>Show application menu in the title bar</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Only suitable for application window title bars drawn by the window manager. Restart the application for changes to take effect.</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
         <source>Extremely small</source>
         <translation>Rendkívül kicsi</translation>
     </message>
@@ -4728,83 +4577,217 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
 </context>
 <context>
-    <name>dde::wirelesscasting::StatePanel</name>
+    <name>SecurityQuestionVerificationDialog</name>
     <message>
-        <source>No available casting wireless monitors found</source>
-        <translation>Nem található elérhető vezeték nélküli monitor </translation>
+        <source>Remaining attempts: %1</source>
+        <translation type="unfinished"/>
     </message>
     <message>
-        <source>Disconnect</source>
-        <translation>Szétkapcsolás</translation>
+        <source>Too many failed attempts. Please try again in %1 minutes.</source>
+        <translation type="unfinished"/>
     </message>
     <message>
-        <source>Successfully cast the screen to %1</source>
-        <translation>A képernyő sikeresen vetítve a %1-re</translation>
+        <source>Content cannot be empty</source>
+        <translation type="unfinished"/>
     </message>
     <message>
-        <source>The wireless card doesn&apos;t support this feature, and cannot cast the screen to a wireless monitor</source>
-        <translation>A vezeték nélküli kártya nem támogatja ezt a funkciót, és nem tudja átküldeni a képernyőt vezeték nélküli monitorra</translation>
+        <source>Reset Password</source>
+        <translation type="unfinished"/>
     </message>
     <message>
-        <source>You need to enable wireless network to cast the screen to a wireless monitor</source>
-        <translation>Engedélyeznie kell a vezeték nélküli hálózatot a képernyő vezeték nélküli monitorra való vetítéshez</translation>
-    </message>
-</context>
-<context>
-    <name>dde::wirelesscasting::WirelessCastingApplet</name>
-    <message>
-        <source>Wireless Casting</source>
-        <translation>Vezeték nélküli átküldés</translation>
+        <source>Please answer the following security questions to reset your password</source>
+        <translation type="unfinished"/>
     </message>
     <message>
-        <source>Multiple Display options</source>
-        <translation>Többképernyős mód beállításai</translation>
+        <source>question%1</source>
+        <translation type="unfinished"/>
     </message>
     <message>
-        <source>Display settings</source>
-        <translation>Képernyő beállítások</translation>
+        <source>answer%1</source>
+        <translation type="unfinished"/>
     </message>
     <message>
-        <source>Duplicate</source>
-        <translation>Megkettőzés</translation>
+        <source>Required</source>
+        <translation type="unfinished"/>
     </message>
     <message>
-        <source>Extend</source>
-        <translation>Kiterjesztés</translation>
+        <source>Too many failed attempts. Please try again later.</source>
+        <translation type="unfinished"/>
     </message>
     <message>
-        <source>Only on %1</source>
-        <translation>Megjelenítés csak a %1-n</translation>
-    </message>
-</context>
-<context>
-    <name>dde::wirelesscasting::WirelessCastingItem</name>
-    <message>
-        <source>Multiple services started</source>
-        <translation>Több szolgáltatás is elindult</translation>
+        <source>One or more answers are incorrect. You can try %1 more times.</source>
+        <translation type="unfinished"/>
     </message>
     <message>
-        <source>Connecting</source>
-        <translation>Kapcsolódás</translation>
+        <source>Cancel</source>
+        <translation type="unfinished"/>
     </message>
     <message>
-        <source>Not connected</source>
-        <translation>Nincs kapcsolódva</translation>
-    </message>
-    <message>
-        <source>Multiple Displays</source>
-        <translation>Többképernyős mód</translation>
-    </message>
-    <message>
-        <source>Display settings</source>
-        <translation>Képernyő beállítások</translation>
+        <source>Confirm</source>
+        <translation type="unfinished"/>
     </message>
 </context>
 <context>
-    <name>dde::wirelesscasting::WirelessCastingPlugin</name>
+    <name>PasswordResetDialog</name>
     <message>
-        <source>Multiple Displays</source>
-        <translation>Többképernyős mód</translation>
+        <source>Password cannot be empty</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Passwords do not match</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>The hint is visible to all users. Do not include the password here.</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Reset Password</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Resetting the password will clear the data stored in the keyring.</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>New password</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Repeat Password</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Password hint</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Failed to reset password, please try again.</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation type="unfinished"/>
+    </message>
+</context>
+<context>
+    <name>SecurityQuestionsLayout</name>
+    <message>
+        <source>What is the name of the city where you were born?</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>What is the name of your alma mater?</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Who is the person you love the most?</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>What is your favorite animal?</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>What is your favorite music?</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>What is your nickname?</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Please select question%1</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Please select a security question first</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>This field is required</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>question%1</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>answer%1</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Required</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Answer cannot exceed 30 characters</source>
+        <translation type="unfinished"/>
+    </message>
+</context>
+<context>
+    <name>SecurityQuestionsDialog</name>
+    <message>
+        <source>Password Reset Settings</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>If you forget your password, you can reset it via the following security questions</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation type="unfinished"/>
+    </message>
+</context>
+<context>
+    <name>PasswordWidget</name>
+    <message>
+        <source>New Password</source>
+        <translation>Új jelszó</translation>
+    </message>
+    <message>
+        <source>Repeat Password</source>
+        <translation>Jelszó ismétlése</translation>
+    </message>
+    <message>
+        <source>Password Hint</source>
+        <translation>Jelszó emlékeztető</translation>
+    </message>
+    <message>
+        <source>Required</source>
+        <translation>Kötelező</translation>
+    </message>
+    <message>
+        <source>Optional</source>
+        <translation>Opcionális</translation>
+    </message>
+    <message>
+        <source>Passwords do not match</source>
+        <translation>A jelszavak nem egyeznek</translation>
+    </message>
+    <message>
+        <source>The hint is visible to all users. Do not include the password here.</source>
+        <translation>Az emlékeztető minden felhasználó számára látható. Ne adja meg itt a jelszavát</translation>
+    </message>
+</context>
+<context>
+    <name>dcc::widgets::SecurityLevelItem</name>
+    <message>
+        <source>Weak</source>
+        <translation>Gyenge</translation>
+    </message>
+    <message>
+        <source>Medium</source>
+        <translation>Közepes</translation>
+    </message>
+    <message>
+        <source>Strong</source>
+        <translation>Erős</translation>
     </message>
 </context>
 </TS>

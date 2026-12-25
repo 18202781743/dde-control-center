@@ -12,12 +12,14 @@
 #include <QDBusContext>
 #include <QDBusMessage>
 #include <QObject>
+#include <QSize>
 
 QT_BEGIN_NAMESPACE
 class QWindow;
 class QQmlApplicationEngine;
 class QAbstractItemModel;
 class QScreen;
+class QTimer;
 QT_END_NAMESPACE
 
 namespace dccV25 {
@@ -110,6 +112,7 @@ Q_SIGNALS:
 
 private:
     void initConfig();
+    void persistWindowSize();
     void updateSearchBarState();
     void loadModuleConfigValues(const QSet<QString> &modulePaths);
     bool contains(const QSet<QString> &urls, const DccObject *obj);
@@ -168,6 +171,8 @@ private:
 
     DccPluginManager *m_plugins;
     QPointer<QWindow> m_window;
+    QTimer *m_saveSizeTimer;
+    QSize m_pendingWindowSize;
     Dtk::Core::DConfig *m_dconfig;
     QSet<QString> m_hideModule;
     QSet<QString> m_disableModule;
@@ -182,9 +187,9 @@ private:
     DccImageProvider *m_imageProvider;
     int m_sidebarWidth;
     SearchBarState m_searchBarState = SearchBarVisible;
-    // DBus调用时，对应项还没加载完成，此处保存跳转参数
-    QTimer *m_showTimer;
-    QTimer *m_showFallbackTimer;
+    // DBus 调用时对应项还没加载完成，此处保存跳转参数，加载完成后补跳。
+    QTimer *m_showTimer;       // 已保存跳转参数时的显示触发
+    QTimer *m_showFallbackTimer; // 插件卡死不显示界面的兜底
     QString m_showUrl;
     QDBusMessage m_showMessage;
     bool m_showPagePending;

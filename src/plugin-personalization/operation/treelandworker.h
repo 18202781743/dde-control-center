@@ -8,17 +8,13 @@
 #include <QWaylandClientExtension>
 #include <dtkgui_global.h>
 
-#include <private/qwaylanddisplay_p.h>
-
 #include "operation/personalizationexport.hpp"
 #include "operation/personalizationmodel.h"
 #include "personalizationworker.h"
 
 #ifdef Enable_Treeland
-#include "wayland-treeland-appearance-manager-unstable-v1-client-protocol.h"
 #include "qwayland-treeland-appearance-manager-unstable-v1.h"
 #include "qwayland-treeland-appearance-unstable-v1.h"
-#include "wayland-treeland-wallpaper-manager-unstable-v1-client-protocol.h"
 #include "qwayland-treeland-wallpaper-manager-unstable-v1.h"
 #include "keyfile.h"
 #endif
@@ -103,6 +99,7 @@ signals:
     void CursorThemeChanged(const QString &id);
 
 private:
+    TreelandAppearanceManager *activeAppearanceManager() const;
     WallpaperContext *getOrCreateWallpaperContext(const QString &monitorName);
     bool setWallpaper(const QString &monitorName, const QString &url, uint32_t role, uint32_t type);
     void handleGlobalTheme(const QString &themeId);
@@ -120,16 +117,17 @@ private:
 
     QMap<QString, WallpaperMetaData *> m_wallpapers;
     QMap<QString, WallpaperMetaData *> m_lockWallpapers;
-    QtWayland::treeland_appearance_manager_v1::color_scheme m_appearanceTheme;
+    QtWayland::treeland_appearance_manager_v1::color_scheme m_appearanceTheme =
+        QtWayland::treeland_appearance_manager_v1::color_scheme_light;
     QString m_fontName;
     QString m_monoFontName;
     QString m_iconTheme;
     QString m_cursorTheme;
     QString m_activeColor;
-    int m_fontSize;
-    int m_titleBarHeight;
-    int m_windowRadius;
-    int m_opacity;
+    int m_fontSize = -1;
+    int m_titleBarHeight = -1;
+    int m_windowRadius = -1;
+    int m_opacity = -1;
     QString m_globalTheme;
     bool m_compactDisplay;
     bool m_desktopWallpaperCustomized = false;
@@ -145,15 +143,6 @@ class TreelandAppearanceManager: public QWaylandClientExtensionTemplate<Treeland
 public:
     explicit TreelandAppearanceManager(QObject *parent = nullptr);
     ~TreelandAppearanceManager() override;
-
-private:
-    void addListener();
-    void removeListener();
-
-    static void handleListenerGlobal(void *data, wl_registry *registry, uint32_t id, const QString &interface, uint32_t version);
-
-private:
-    QtWaylandClient::QWaylandDisplay *m_waylandDisplay = nullptr;
 };
 
 class TreelandAppearance : public QWaylandClientExtensionTemplate<TreelandAppearance>,
@@ -181,13 +170,6 @@ signals:
     void colorSchemeChanged(uint32_t scheme);
 
 private:
-    void addListener();
-    void removeListener();
-
-    static void handleListenerGlobal(void *data, wl_registry *registry, uint32_t id, const QString &interface, uint32_t version);
-
-private:
-    QtWaylandClient::QWaylandDisplay *m_waylandDisplay = nullptr;
     PersonalizationModel *m_model;
 };
 
@@ -198,15 +180,6 @@ class WallpaperManager : public QWaylandClientExtensionTemplate<WallpaperManager
 public:
     explicit WallpaperManager(QObject *parent = nullptr);
     ~WallpaperManager() override;
-
-private:
-    void addListener();
-    void removeListener();
-
-    static void handleListenerGlobal(void *data, wl_registry *registry, uint32_t id, const QString &interface, uint32_t version);
-
-private:
-    QtWaylandClient::QWaylandDisplay *m_waylandDisplay = nullptr;
 };
 
 class WallpaperContext : public QWaylandClientExtensionTemplate<WallpaperContext>,

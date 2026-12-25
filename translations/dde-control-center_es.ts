@@ -315,6 +315,10 @@ UnionTech Software Technology Co., Ltd. se compromete a investigar y mejorar la 
 <context>
     <name>AuthenticationMain</name>
     <message>
+        <source>Automatically unlock and enter the desktop after successful face recognition</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
         <source>Biometric Authentication</source>
         <translation>Autenticación biométrica</translation>
     </message>
@@ -542,28 +546,6 @@ UnionTech Software Technology Co., Ltd. se compromete a investigar y mejorar la 
     </message>
 </context>
 <context>
-    <name>BluetoothAdapterItem</name>
-    <message>
-        <source>My Devices</source>
-        <translation>Mis dispositivos</translation>
-    </message>
-</context>
-<context>
-    <name>BluetoothApplet</name>
-    <message>
-        <source>Bluetooth settings</source>
-        <translation>Ajustes de Bluetooth</translation>
-    </message>
-    <message>
-        <source>Disable [Airplane Mode](#) first if you want to connect to a Bluetooth</source>
-        <translation>Si desea conectarse por Bluetooth, primero desactive el [modo avión](#)</translation>
-    </message>
-    <message>
-        <source>Turned off</source>
-        <translation>Desactivado</translation>
-    </message>
-</context>
-<context>
     <name>BluetoothCtl</name>
     <message>
         <source>Edit</source>
@@ -595,56 +577,6 @@ UnionTech Software Technology Co., Ltd. se compromete a investigar y mejorar la 
     <message>
         <source>Not connected</source>
         <translation>No conectado</translation>
-    </message>
-</context>
-<context>
-    <name>BluetoothItem</name>
-    <message>
-        <source>Bluetooth</source>
-        <translation>Bluetooth</translation>
-    </message>
-    <message>
-        <source>Turn off</source>
-        <translation>Desactivar</translation>
-    </message>
-    <message>
-        <source>Turn on</source>
-        <translation>Activar</translation>
-    </message>
-    <message>
-        <source>Bluetooth settings</source>
-        <translation>Ajustes de Bluetooth</translation>
-    </message>
-    <message>
-        <source>%1 connected</source>
-        <translation>%1 conectado</translation>
-    </message>
-    <message>
-        <source>Connected %1</source>
-        <translation>Conectado %1</translation>
-    </message>
-    <message>
-        <source>Connecting...</source>
-        <translation>Conectando...</translation>
-    </message>
-    <message>
-        <source>Not connected</source>
-        <translation>No conectado</translation>
-    </message>
-    <message>
-        <source>Turned off</source>
-        <translation>Desactivado</translation>
-    </message>
-    <message>
-        <source>Off</source>
-        <translation>Apagado</translation>
-    </message>
-</context>
-<context>
-    <name>BluetoothPlugin</name>
-    <message>
-        <source>Bluetooth</source>
-        <translation>Bluetooth</translation>
     </message>
 </context>
 <context>
@@ -732,31 +664,6 @@ UnionTech Software Technology Co., Ltd. se compromete a investigar y mejorar la 
     <message>
         <source>Adjust the size of the logo animation on the system startup interface</source>
         <translation>Ajustar el tamaño de la animación del logotipo en el inicio del sistema</translation>
-    </message>
-</context>
-<context>
-    <name>BrightnessApplet</name>
-    <message>
-        <source>Brightness</source>
-        <translation>Brillo</translation>
-    </message>
-    <message>
-        <source>Display settings</source>
-        <translation>Ajustes de pantalla</translation>
-    </message>
-</context>
-<context>
-    <name>BrightnessItem</name>
-    <message>
-        <source>Display settings</source>
-        <translation>Ajustes de pantalla</translation>
-    </message>
-</context>
-<context>
-    <name>BrightnessPlugin</name>
-    <message>
-        <source>Brightness</source>
-        <translation>Brillo</translation>
     </message>
 </context>
 <context>
@@ -914,7 +821,7 @@ UnionTech Software Technology Co., Ltd. se compromete a investigar y mejorar la 
     </message>
     <message>
         <source>Camera is not enabled</source>
-        <translation type="unfinished"/>
+        <translation>La cámara no está activada</translation>
     </message>
 </context>
 <context>
@@ -1045,23 +952,23 @@ UnionTech Software Technology Co., Ltd. se compromete a investigar y mejorar la 
     <name>CommonInfo</name>
     <message>
         <source>Boot Menu</source>
-        <translation type="unfinished"/>
+        <translation>Menú de arranque</translation>
     </message>
     <message>
         <source>Manage your boot menu</source>
-        <translation type="unfinished"/>
+        <translation>Gestionar el menú de arranque</translation>
     </message>
     <message>
         <source>Developer Options</source>
-        <translation type="unfinished"/>
+        <translation>Opciones de desarrollador</translation>
     </message>
     <message>
         <source>Developer root permission management</source>
-        <translation type="unfinished"/>
+        <translation>Gestión de permisos de root para desarrolladores</translation>
     </message>
     <message>
         <source>Developer debugging options</source>
-        <translation type="unfinished"/>
+        <translation>Opciones de depuración para desarrolladores</translation>
     </message>
 </context>
 <context>
@@ -1196,6 +1103,11 @@ UnionTech Software Technology Co., Ltd. se compromete a investigar y mejorar la 
         <source>Full name cannot contain colons</source>
         <translation>El nombre completo no puede contener dos puntos</translation>
     </message>
+
+    <message>
+        <source>Set Up Security Questions for Password Reset</source>
+        <translation>Configurar preguntas de seguridad para restablecer la contraseña</translation>
+    </message>
 </context>
 <context>
     <name>CustomAvatarCropper</name>
@@ -1300,11 +1212,11 @@ UnionTech Software Technology Co., Ltd. se compromete a investigar y mejorar la 
     </message>
     <message>
         <source>Language and region</source>
-        <translation type="unfinished"/>
+        <translation>Idioma y región</translation>
     </message>
     <message>
         <source>System language, regional formats</source>
-        <translation type="unfinished"/>
+        <translation>Idioma del sistema, formatos regionales</translation>
     </message>
 </context>
 <context>
@@ -1818,13 +1730,6 @@ Inicie sesión en Deepin ID para obtener funciones y servicios personalizados de
     </message>
 </context>
 <context>
-    <name>DeviceControlWidget</name>
-    <message>
-        <source>Other Devices</source>
-        <translation>Otros dispositivos</translation>
-    </message>
-</context>
-<context>
     <name>DisclaimerControl</name>
     <message>
         <source>Disclaimer</source>
@@ -2164,112 +2069,18 @@ Inicie sesión en Deepin ID para obtener funciones y servicios personalizados de
     </message>
     <message>
         <source>App icons are always grouped on the taskbar in Fashion Mode.</source>
-        <translation type="unfinished"/>
+        <translation>En el modo moderno, los iconos de las aplicaciones siempre se agrupan en la barra de tareas.</translation>
     </message>
     <message>
         <source>Fashion Mode</source>
-        <translation type="unfinished"/>
+        <translation>Modo elegante</translation>
     </message>
 </context>
 <context>
     <name>DomainPasswordErrorDialog</name>
     <message>
         <source>Confirm</source>
-        <translation type="unfinished"/>
-    </message>
-</context>
-<context>
-    <name>EyeComfortModeItem</name>
-    <message>
-        <source>Eye Comfort</source>
-        <translation>Descanso visual</translation>
-    </message>
-    <message>
-        <source>Display settings</source>
-        <translation>Ajustes de pantalla</translation>
-    </message>
-    <message>
-        <source>Eye comfort</source>
-        <translation>Descanso visual</translation>
-    </message>
-    <message>
-        <source>Theme</source>
-        <translation>Tema</translation>
-    </message>
-    <message>
-        <source>On</source>
-        <translation>Encendido</translation>
-    </message>
-    <message>
-        <source>Off</source>
-        <translation>Apagado</translation>
-    </message>
-    <message>
-        <source>Light</source>
-        <translation>Claro</translation>
-    </message>
-    <message>
-        <source>Dark</source>
-        <translation>Oscuro</translation>
-    </message>
-    <message>
-        <source>Auto</source>
-        <translation>Automático</translation>
-    </message>
-    <message>
-        <source>Disable eye comfort</source>
-        <translation>Desactivar descanso visual</translation>
-    </message>
-    <message>
-        <source>Enable eye comfort</source>
-        <translation>Activar descanso visual</translation>
-    </message>
-    <message>
-        <source>Display Settings</source>
-        <translation>Ajustes de pantalla</translation>
-    </message>
-    <message>
-        <source>Eye comfort enabled</source>
-        <translation>Descanso visual activado</translation>
-    </message>
-    <message>
-        <source>Eye comfort disabled</source>
-        <translation>Descanso visual desactivado</translation>
-    </message>
-    <message>
-        <source>Theme: Light</source>
-        <translation>Tema: Claro</translation>
-    </message>
-    <message>
-        <source>Theme: Dark</source>
-        <translation>Tema: Oscuro</translation>
-    </message>
-    <message>
-        <source>Theme: Auto</source>
-        <translation>Tema: Automático</translation>
-    </message>
-    <message>
-        <source>Visual effect</source>
-        <translation>Descanso visual</translation>
-    </message>
-</context>
-<context>
-    <name>EyeComfortmodeApplet</name>
-    <message>
-        <source>Light</source>
-        <translation>Claro</translation>
-    </message>
-    <message>
-        <source>Dark</source>
-        <translation>Oscuro</translation>
-    </message>
-    <message>
-        <source>Auto</source>
-        <translation>Automático</translation>
-    </message>
-    <message>
-        <source>Theme</source>
-        <translation>Tema</translation>
+        <translation>Confirmar</translation>
     </message>
 </context>
 <context>
@@ -2394,26 +2205,26 @@ Inicie sesión en Deepin ID para obtener funciones y servicios personalizados de
     </message>
     <message>
         <source>Device idle power saving</source>
-        <translation type="unfinished"/>
+        <translation>Ahorro de energía de dispositivos inactivos</translation>
     </message>
     <message>
-        <source>Reduce the power consumption of idle USB, PCIe and SATA storage devices when using battery to extend battery life. May affect device response speed or stability.</source>
-        <translation type="unfinished"/>
+        <source>Reduce power consumption of some idle USB, PCIe, and SATA storage devices when running on battery to extend battery life. May affect device responsiveness or stability.</source>
+        <translation>Reduce el consumo de algunos dispositivos USB, PCIe y de almacenamiento SATA inactivos cuando el equipo funciona con batería, para prolongar su duración. Puede afectar a la respuesta o la estabilidad de los dispositivos.</translation>
     </message>
 </context>
 <context>
     <name>GroupObject</name>
     <message>
         <source>System</source>
-        <translation type="unfinished"/>
+        <translation>Sistema</translation>
     </message>
     <message>
         <source>Common settings</source>
-        <translation type="unfinished"/>
+        <translation>Ajustes comunes</translation>
     </message>
     <message>
         <source>Bluetooth and Devices</source>
-        <translation type="unfinished"/>
+        <translation>Bluetooth y dispositivos</translation>
     </message>
 </context>
 <context>
@@ -2476,11 +2287,11 @@ Inicie sesión en Deepin ID para obtener funciones y servicios personalizados de
     <name>KeyboardWorker</name>
     <message>
         <source>The shortcut service is unavailable. Please try again.</source>
-        <translation type="unfinished"/>
+        <translation>El servicio de atajos no está disponible. Inténtelo de nuevo.</translation>
     </message>
     <message>
         <source>Failed to save the shortcut. Please try again.</source>
-        <translation type="unfinished"/>
+        <translation>No se pudo guardar el atajo. Inténtelo de nuevo.</translation>
     </message>
 </context>
 <context>
@@ -2575,12 +2386,25 @@ Inicie sesión en Deepin ID para obtener funciones y servicios personalizados de
         <source>Reset password</source>
         <translation>Restablecer contraseña</translation>
     </message>
+
+    <message>
+        <source>Password Reset Settings</source>
+        <translation>Ajustes de restablecimiento de contraseña</translation>
+    </message>
+    <message>
+        <source>For logging in when you forget your password</source>
+        <translation>Para iniciar sesión cuando olvide su contraseña</translation>
+    </message>
+    <message>
+        <source>Settings</source>
+        <translation>Ajustes</translation>
+    </message>
 </context>
 <context>
     <name>LogoModule</name>
     <message>
         <source>Copyright© 2011-%1 Deepin Technology</source>
-        <translation type="unfinished"/>
+        <translation>Copyright© 2011-%1 Deepin Technology</translation>
     </message>
     <message>
         <source>Copyright© 2019-%1 UnionTech Software Technology Co., LTD</source>
@@ -2613,17 +2437,11 @@ Inicie sesión en Deepin ID para obtener funciones y servicios personalizados de
         <source>Input Device</source>
         <translation>Dispositivo de entrada</translation>
     </message>
-</context>
-<context>
-    <name>MonitorItemWidget</name>
     <message>
-        <source>Connecting</source>
-        <translation>Conectando</translation>
+        <source>Intelligent Noise Reduction</source>
+        <translation>Reducción inteligente de ruido</translation>
     </message>
-    <message>
-        <source>Cancel</source>
-        <translation>Cancelar</translation>
-    </message>
+
 </context>
 <context>
     <name>Mouse</name>
@@ -3031,13 +2849,6 @@ Inicie sesión en Deepin ID para obtener funciones y servicios personalizados de
     </message>
 </context>
 <context>
-    <name>PluginItemWidget</name>
-    <message>
-        <source>Disconnect</source>
-        <translation type="unfinished"/>
-    </message>
-</context>
-<context>
     <name>Power</name>
     <message>
         <source>Power saving settings, screen and suspend</source>
@@ -3326,6 +3137,70 @@ Inicie sesión en Deepin ID para obtener funciones y servicios personalizados de
         <comment>Language and region name, e.g. Chinese (China)</comment>
         <translation>%1 (%2)</translation>
     </message>
+    <message>
+        <source>What is the name of the city where you were born?</source>
+        <translation>¿Cómo se llama la ciudad donde nació?</translation>
+    </message>
+    <message>
+        <source>What is the name of your alma mater?</source>
+        <translation>¿Cómo se llama la institución donde estudió?</translation>
+    </message>
+    <message>
+        <source>Who is the person you love the most?</source>
+        <translation>¿Quién es la persona que más quiere?</translation>
+    </message>
+    <message>
+        <source>What is your favorite animal?</source>
+        <translation>¿Cuál es su animal favorito?</translation>
+    </message>
+    <message>
+        <source>What is your favorite music?</source>
+        <translation>¿Cuál es su música favorita?</translation>
+    </message>
+    <message>
+        <source>What is your nickname?</source>
+        <translation>¿Cuál es su apodo?</translation>
+    </message>
+    <message>
+        <source>Reset Password</source>
+        <translation>Restablecer contraseña</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Cancelar</translation>
+    </message>
+    <message>
+        <source>Confirm</source>
+        <translation>Confirmar</translation>
+    </message>
+    <message>
+        <source>Answer %1 (Required)</source>
+        <translation>Respuesta %1 (obligatoria)</translation>
+    </message>
+    <message>
+        <source>Content cannot be empty</source>
+        <translation>El contenido no puede estar vacío</translation>
+    </message>
+    <message>
+        <source>Remaining attempts: %1</source>
+        <translation>Intentos restantes: %1</translation>
+    </message>
+    <message>
+        <source>Too many failed attempts. Please try again later.</source>
+        <translation>Demasiados intentos fallidos. Inténtelo de nuevo más tarde.</translation>
+    </message>
+    <message>
+        <source>Too many failed attempts. Please try again in %1 minutes.</source>
+        <translation>Demasiados intentos fallidos. Inténtelo de nuevo dentro de %1 minutos.</translation>
+    </message>
+    <message>
+        <source>One or more answers are incorrect. You can try %1 more times.</source>
+        <translation>Una o más respuestas son incorrectas. Puede intentarlo %1 veces más.</translation>
+    </message>
+    <message>
+        <source>It cannot be empty</source>
+        <translation>No puede estar vacío</translation>
+    </message>
 </context>
 <context>
     <name>RegionFormatDialog</name>
@@ -3545,7 +3420,7 @@ Inicie sesión en Deepin ID para obtener funciones y servicios personalizados de
     </message>
     <message>
         <source>The name cannot exceed 128 characters.</source>
-        <translation type="unfinished"/>
+        <translation>El nombre no puede superar los 128 caracteres.</translation>
     </message>
     <message>
         <source>Change custom shortcut</source>
@@ -3569,19 +3444,19 @@ Inicie sesión en Deepin ID para obtener funciones y servicios personalizados de
     </message>
     <message>
         <source>Failed to start shortcut capture. Please try again.</source>
-        <translation type="unfinished"/>
+        <translation>No se pudo iniciar la captura del atajo. Inténtelo de nuevo.</translation>
     </message>
     <message>
         <source>Shortcut input timed out. Try again.</source>
-        <translation type="unfinished"/>
+        <translation>Se agotó el tiempo para introducir el atajo. Inténtelo de nuevo.</translation>
     </message>
     <message>
         <source>Invalid keyboard shortcut. Set a new one.</source>
-        <translation type="unfinished"/>
+        <translation>Atajo de teclado no válido. Establezca uno nuevo.</translation>
     </message>
     <message>
         <source>Failed to save the shortcut. Please try again.</source>
-        <translation type="unfinished"/>
+        <translation>No se pudo guardar el atajo. Inténtelo de nuevo.</translation>
     </message>
 </context>
 <context>
@@ -3636,19 +3511,19 @@ Inicie sesión en Deepin ID para obtener funciones y servicios personalizados de
     </message>
     <message>
         <source>Failed to start shortcut capture. Please try again.</source>
-        <translation type="unfinished"/>
+        <translation>No se pudo iniciar la captura del atajo. Inténtelo de nuevo.</translation>
     </message>
     <message>
         <source>Shortcut input timed out. Try again.</source>
-        <translation type="unfinished"/>
+        <translation>Se agotó el tiempo para introducir el atajo. Inténtelo de nuevo.</translation>
     </message>
     <message>
         <source>Invalid keyboard shortcut. Set a new one.</source>
-        <translation type="unfinished"/>
+        <translation>Atajo de teclado no válido. Establezca uno nuevo.</translation>
     </message>
     <message>
         <source>Failed to save the shortcut. Please try again.</source>
-        <translation type="unfinished"/>
+        <translation>No se pudo guardar el atajo. Inténtelo de nuevo.</translation>
     </message>
 </context>
 <context>
@@ -3660,21 +3535,6 @@ Inicie sesión en Deepin ID para obtener funciones y servicios personalizados de
     <message>
         <source>Output, input, sound effects, devices</source>
         <translation>Entradas y salidas de audio, efectos de sonido y dispositivos de audio</translation>
-    </message>
-</context>
-<context>
-    <name>SoundApplet</name>
-    <message>
-        <source>Volume</source>
-        <translation>Volumen</translation>
-    </message>
-    <message>
-        <source>Output</source>
-        <translation>Salida</translation>
-    </message>
-    <message>
-        <source>Sound settings</source>
-        <translation>Ajustes de sonido</translation>
     </message>
 </context>
 <context>
@@ -3782,33 +3642,14 @@ Inicie sesión en Deepin ID para obtener funciones y servicios personalizados de
     </message>
 </context>
 <context>
-    <name>SoundPlugin</name>
+    <name>SoundWorker</name>
     <message>
-        <source>Sound</source>
-        <translation>Sonido</translation>
-    </message>
-</context>
-<context>
-    <name>SoundView</name>
-    <message>
-        <source>Unmute</source>
-        <translation>Activar sonido</translation>
+        <source>Failed to enable intelligent noise reduction. Try again later.</source>
+        <translation>No se pudo activar la reducción inteligente de ruido. Inténtelo de nuevo más tarde.</translation>
     </message>
     <message>
-        <source>Mute</source>
-        <translation>Silenciar</translation>
-    </message>
-    <message>
-        <source>Sound settings</source>
-        <translation>Ajustes de sonido</translation>
-    </message>
-    <message>
-        <source>No output devices</source>
-        <translation>Sin dispositivos de salida</translation>
-    </message>
-    <message>
-        <source>Volume %1</source>
-        <translation>Volumen %1</translation>
+        <source>Failed to disable intelligent noise reduction. Try again later.</source>
+        <translation>No se pudo desactivar la reducción inteligente de ruido. Inténtelo de nuevo más tarde.</translation>
     </message>
 </context>
 <context>
@@ -3901,43 +3742,43 @@ Inicie sesión en Deepin ID para obtener funciones y servicios personalizados de
     </message>
     <message>
         <source>About This PC</source>
-        <translation type="unfinished"/>
+        <translation>Acerca de este equipo</translation>
     </message>
     <message>
         <source>System version, device information</source>
-        <translation type="unfinished"/>
+        <translation>Versión del sistema, información del dispositivo</translation>
     </message>
     <message>
         <source>Open Source Software Notice</source>
-        <translation type="unfinished"/>
+        <translation>Aviso de software de código abierto</translation>
     </message>
     <message>
         <source>View the notice of open source software</source>
-        <translation type="unfinished"/>
+        <translation>Ver el aviso de software de código abierto</translation>
     </message>
     <message>
         <source>User Experience Program</source>
-        <translation type="unfinished"/>
+        <translation>Programa de experiencia de usuario</translation>
     </message>
     <message>
         <source>Join the user experience program to help improve the product</source>
-        <translation type="unfinished"/>
+        <translation>Únase al programa de experiencia de usuario para ayudar a mejorar el producto</translation>
     </message>
     <message>
         <source>End User License Agreement</source>
-        <translation type="unfinished"/>
+        <translation>Contrato de licencia de usuario final</translation>
     </message>
     <message>
         <source>View the end  user license agreement</source>
-        <translation type="unfinished"/>
+        <translation>Ver el contrato de licencia de usuario final</translation>
     </message>
     <message>
         <source>Privacy Policy</source>
-        <translation type="unfinished"/>
+        <translation>Política de privacidad</translation>
     </message>
     <message>
         <source>View information about privacy policy</source>
-        <translation type="unfinished"/>
+        <translation>Ver información sobre la política de privacidad</translation>
     </message>
 </context>
 <context>
@@ -3987,7 +3828,7 @@ Inicie sesión en Deepin ID para obtener funciones y servicios personalizados de
     </message>
     <message>
         <source>Show seconds in the dock clock</source>
-        <translation type="unfinished"/>
+        <translation>Mostrar los segundos en el reloj del muelle</translation>
     </message>
     <message>
         <source>system time zone</source>
@@ -4106,7 +3947,7 @@ Inicie sesión en Deepin ID para obtener funciones y servicios personalizados de
     </message>
     <message>
         <source>Edge Touch Gestures</source>
-        <translation type="unfinished"/>
+        <translation>Gestos táctiles en los bordes</translation>
     </message>
     <message>
         <source>Three-finger gestures</source>
@@ -4419,6 +4260,14 @@ Inicie sesión en Deepin ID para obtener funciones y servicios personalizados de
         <translation>Aplica solo a barras de título de ventanas con tema nativo del sistema.</translation>
     </message>
     <message>
+        <source>Show application menu in the title bar</source>
+        <translation>Mostrar el menú de la aplicación en la barra de título</translation>
+    </message>
+    <message>
+        <source>Only suitable for application window title bars drawn by the window manager. Restart the application for changes to take effect.</source>
+        <translation>Aplica solo a barras de título de ventanas con tema nativo del sistema. Reinicie la aplicación para que los cambios surtan efecto.</translation>
+    </message>
+    <message>
         <source>Extremely small</source>
         <translation>Extremadamente pequeño</translation>
     </message>
@@ -4617,26 +4466,26 @@ Inicie sesión en Deepin ID para obtener funciones y servicios personalizados de
     </message>
     <message>
         <source>The shortcut no longer exists.</source>
-        <translation type="unfinished"/>
+        <translation>El atajo ya no existe.</translation>
     </message>
     <message>
         <source>The shortcut conflict is no longer current.</source>
-        <translation type="unfinished"/>
+        <translation>El conflicto de atajos ya no está vigente.</translation>
     </message>
     <message>
         <source>Please confirm the shortcut conflict again.</source>
-        <translation type="unfinished"/>
+        <translation>Vuelva a confirmar el conflicto de atajos.</translation>
     </message>
 </context>
 <context>
     <name>dccV25::KeyboardWorker</name>
     <message>
         <source>The shortcut conflict is no longer current.</source>
-        <translation type="unfinished"/>
+        <translation>El conflicto de atajos ya no está vigente.</translation>
     </message>
     <message>
         <source>Failed to save the shortcut. Please try again.</source>
-        <translation type="unfinished"/>
+        <translation>No se pudo guardar el atajo. Inténtelo de nuevo.</translation>
     </message>
 </context>
 <context>
@@ -4722,83 +4571,217 @@ Inicie sesión en Deepin ID para obtener funciones y servicios personalizados de
     </message>
 </context>
 <context>
-    <name>dde::wirelesscasting::StatePanel</name>
+    <name>SecurityQuestionVerificationDialog</name>
     <message>
-        <source>No available casting wireless monitors found</source>
-        <translation>No se encontraron monitores para transmisión inalámbrica</translation>
+        <source>Remaining attempts: %1</source>
+        <translation>Intentos restantes: %1</translation>
     </message>
     <message>
-        <source>Disconnect</source>
-        <translation>Desconectar</translation>
+        <source>Too many failed attempts. Please try again in %1 minutes.</source>
+        <translation>Demasiados intentos fallidos. Inténtelo de nuevo dentro de %1 minutos.</translation>
     </message>
     <message>
-        <source>Successfully cast the screen to %1</source>
-        <translation>Pantalla transmitida exitosamente a %1</translation>
+        <source>Content cannot be empty</source>
+        <translation>El contenido no puede estar vacío</translation>
     </message>
     <message>
-        <source>The wireless card doesn&apos;t support this feature, and cannot cast the screen to a wireless monitor</source>
-        <translation>La tarjeta inalámbrica no es compatible con esta función y no puede transmitir la pantalla a un monitor inalámbrico.</translation>
+        <source>Reset Password</source>
+        <translation>Restablecer contraseña</translation>
     </message>
     <message>
-        <source>You need to enable wireless network to cast the screen to a wireless monitor</source>
-        <translation>Debe activar la red inalámbrica para transmitir la pantalla a un monitor inalámbrico</translation>
-    </message>
-</context>
-<context>
-    <name>dde::wirelesscasting::WirelessCastingApplet</name>
-    <message>
-        <source>Wireless Casting</source>
-        <translation> Transmisión a pantalla inalámbrica</translation>
+        <source>Please answer the following security questions to reset your password</source>
+        <translation>Responda a las siguientes preguntas de seguridad para restablecer su contraseña</translation>
     </message>
     <message>
-        <source>Multiple Display options</source>
-        <translation>Opciones de pantalla múltiple</translation>
+        <source>question%1</source>
+        <translation>pregunta%1</translation>
     </message>
     <message>
-        <source>Display settings</source>
-        <translation>Ajustes de pantalla</translation>
+        <source>answer%1</source>
+        <translation>respuesta%1</translation>
     </message>
     <message>
-        <source>Duplicate</source>
-        <translation>Duplicado</translation>
+        <source>Required</source>
+        <translation>Obligatorio</translation>
     </message>
     <message>
-        <source>Extend</source>
-        <translation>Extender</translation>
+        <source>Too many failed attempts. Please try again later.</source>
+        <translation>Demasiados intentos fallidos. Inténtelo de nuevo más tarde.</translation>
     </message>
     <message>
-        <source>Only on %1</source>
-        <translation>Solo en %1</translation>
-    </message>
-</context>
-<context>
-    <name>dde::wirelesscasting::WirelessCastingItem</name>
-    <message>
-        <source>Multiple services started</source>
-        <translation>Múltiples servicios iniciados</translation>
+        <source>One or more answers are incorrect. You can try %1 more times.</source>
+        <translation>Una o más respuestas son incorrectas. Puede intentarlo %1 veces más.</translation>
     </message>
     <message>
-        <source>Connecting</source>
-        <translation>Conectando</translation>
+        <source>Cancel</source>
+        <translation>Cancelar</translation>
     </message>
     <message>
-        <source>Not connected</source>
-        <translation>Sin conexión</translation>
-    </message>
-    <message>
-        <source>Multiple Displays</source>
-        <translation>Múltiples pantallas</translation>
-    </message>
-    <message>
-        <source>Display settings</source>
-        <translation>Ajustes de pantalla</translation>
+        <source>Confirm</source>
+        <translation>Confirmar</translation>
     </message>
 </context>
 <context>
-    <name>dde::wirelesscasting::WirelessCastingPlugin</name>
+    <name>PasswordResetDialog</name>
     <message>
-        <source>Multiple Displays</source>
-        <translation>Múltiples pantallas</translation>
+        <source>Password cannot be empty</source>
+        <translation>La contraseña no puede estar vacía</translation>
+    </message>
+    <message>
+        <source>Passwords do not match</source>
+        <translation>Las contraseñas no coinciden</translation>
+    </message>
+    <message>
+        <source>The hint is visible to all users. Do not include the password here.</source>
+        <translation>La pista es visible para todos. No incluya la contraseña.</translation>
+    </message>
+    <message>
+        <source>Reset Password</source>
+        <translation>Restablecer contraseña</translation>
+    </message>
+    <message>
+        <source>Resetting the password will clear the data stored in the keyring.</source>
+        <translation>Restablecer la contraseña borrará los datos almacenados en el llavero.</translation>
+    </message>
+    <message>
+        <source>New password</source>
+        <translation>Nueva contraseña</translation>
+    </message>
+    <message>
+        <source>Repeat Password</source>
+        <translation>Repetir contraseña</translation>
+    </message>
+    <message>
+        <source>Password hint</source>
+        <translation>Pista de contraseña</translation>
+    </message>
+    <message>
+        <source>Failed to reset password, please try again.</source>
+        <translation>No se pudo restablecer la contraseña. Inténtelo de nuevo.</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Cancelar</translation>
+    </message>
+</context>
+<context>
+    <name>SecurityQuestionsLayout</name>
+    <message>
+        <source>What is the name of the city where you were born?</source>
+        <translation>¿Cómo se llama la ciudad donde nació?</translation>
+    </message>
+    <message>
+        <source>What is the name of your alma mater?</source>
+        <translation>¿Cómo se llama la institución donde estudió?</translation>
+    </message>
+    <message>
+        <source>Who is the person you love the most?</source>
+        <translation>¿Quién es la persona que más quiere?</translation>
+    </message>
+    <message>
+        <source>What is your favorite animal?</source>
+        <translation>¿Cuál es su animal favorito?</translation>
+    </message>
+    <message>
+        <source>What is your favorite music?</source>
+        <translation>¿Cuál es su música favorita?</translation>
+    </message>
+    <message>
+        <source>What is your nickname?</source>
+        <translation>¿Cuál es su apodo?</translation>
+    </message>
+    <message>
+        <source>Please select question%1</source>
+        <translation>Seleccione la pregunta %1</translation>
+    </message>
+    <message>
+        <source>Please select a security question first</source>
+        <translation>Seleccione primero una pregunta de seguridad</translation>
+    </message>
+    <message>
+        <source>This field is required</source>
+        <translation>Este campo es obligatorio</translation>
+    </message>
+    <message>
+        <source>question%1</source>
+        <translation>pregunta%1</translation>
+    </message>
+    <message>
+        <source>answer%1</source>
+        <translation>respuesta%1</translation>
+    </message>
+    <message>
+        <source>Required</source>
+        <translation>Obligatorio</translation>
+    </message>
+    <message>
+        <source>Answer cannot exceed 30 characters</source>
+        <translation>La respuesta no puede superar los 30 caracteres</translation>
+    </message>
+</context>
+<context>
+    <name>SecurityQuestionsDialog</name>
+    <message>
+        <source>Password Reset Settings</source>
+        <translation>Ajustes de restablecimiento de contraseña</translation>
+    </message>
+    <message>
+        <source>If you forget your password, you can reset it via the following security questions</source>
+        <translation>Si olvida su contraseña, puede restablecerla respondiendo a las siguientes preguntas de seguridad</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Cancelar</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Guardar</translation>
+    </message>
+</context>
+<context>
+    <name>PasswordWidget</name>
+    <message>
+        <source>New Password</source>
+        <translation>Nueva contraseña:</translation>
+    </message>
+    <message>
+        <source>Repeat Password</source>
+        <translation>Repita la contraseña</translation>
+    </message>
+    <message>
+        <source>Password Hint</source>
+        <translation>Pista de contraseña</translation>
+    </message>
+    <message>
+        <source>Required</source>
+        <translation>Requerido</translation>
+    </message>
+    <message>
+        <source>Optional</source>
+        <translation>Opcional</translation>
+    </message>
+    <message>
+        <source>Passwords do not match</source>
+        <translation>Las contraseñas no coinciden</translation>
+    </message>
+    <message>
+        <source>The hint is visible to all users. Do not include the password here.</source>
+        <translation>La pista es visible para todos. No incluya la contraseña.</translation>
+    </message>
+</context>
+<context>
+    <name>dcc::widgets::SecurityLevelItem</name>
+    <message>
+        <source>Weak</source>
+        <translation>Débil</translation>
+    </message>
+    <message>
+        <source>Medium</source>
+        <translation>Medio</translation>
+    </message>
+    <message>
+        <source>Strong</source>
+        <translation>Fuerte</translation>
     </message>
 </context>
 </TS>

@@ -298,6 +298,10 @@ UnionTech Software Technology Co., Ltd. is committed to research and improve the
 <context>
     <name>AuthenticationMain</name>
     <message>
+        <source>Automatically unlock and enter the desktop after successful face recognition</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
         <source>Biometric Authentication</source>
         <translation>Biometrische Authentifizierung</translation>
     </message>
@@ -525,28 +529,6 @@ UnionTech Software Technology Co., Ltd. is committed to research and improve the
     </message>
 </context>
 <context>
-    <name>BluetoothAdapterItem</name>
-    <message>
-        <source>My Devices</source>
-        <translation>Meine Geräte</translation>
-    </message>
-</context>
-<context>
-    <name>BluetoothApplet</name>
-    <message>
-        <source>Bluetooth settings</source>
-        <translation>Bluetooth-Einstellungen</translation>
-    </message>
-    <message>
-        <source>Disable [Airplane Mode](#) first if you want to connect to a Bluetooth</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <source>Turned off</source>
-        <translation>Ausgeschaltet</translation>
-    </message>
-</context>
-<context>
     <name>BluetoothCtl</name>
     <message>
         <source>Edit</source>
@@ -578,56 +560,6 @@ UnionTech Software Technology Co., Ltd. is committed to research and improve the
     <message>
         <source>Not connected</source>
         <translation>Nicht verbunden</translation>
-    </message>
-</context>
-<context>
-    <name>BluetoothItem</name>
-    <message>
-        <source>Bluetooth</source>
-        <translation>Bluetooth</translation>
-    </message>
-    <message>
-        <source>Turn off</source>
-        <translation>Ausschalten</translation>
-    </message>
-    <message>
-        <source>Turn on</source>
-        <translation>Einschalten</translation>
-    </message>
-    <message>
-        <source>Bluetooth settings</source>
-        <translation>Bluetooth-Einstellungen</translation>
-    </message>
-    <message>
-        <source>%1 connected</source>
-        <translation>%1 verbunden</translation>
-    </message>
-    <message>
-        <source>Connected %1</source>
-        <translation>%1 verbunden</translation>
-    </message>
-    <message>
-        <source>Connecting...</source>
-        <translation>Wird verbunden ...</translation>
-    </message>
-    <message>
-        <source>Not connected</source>
-        <translation>Nicht verbunden</translation>
-    </message>
-    <message>
-        <source>Turned off</source>
-        <translation>Ausgeschaltet</translation>
-    </message>
-    <message>
-        <source>Off</source>
-        <translation>Aus</translation>
-    </message>
-</context>
-<context>
-    <name>BluetoothPlugin</name>
-    <message>
-        <source>Bluetooth</source>
-        <translation>Bluetooth</translation>
     </message>
 </context>
 <context>
@@ -715,31 +647,6 @@ UnionTech Software Technology Co., Ltd. is committed to research and improve the
     <message>
         <source>Adjust the size of the logo animation on the system startup interface</source>
         <translation>Größe der Logo-Animation in der Startsequenz einstellen</translation>
-    </message>
-</context>
-<context>
-    <name>BrightnessApplet</name>
-    <message>
-        <source>Brightness</source>
-        <translation>Helligkeit</translation>
-    </message>
-    <message>
-        <source>Display settings</source>
-        <translation>Anzeigeeinstellungen</translation>
-    </message>
-</context>
-<context>
-    <name>BrightnessItem</name>
-    <message>
-        <source>Display settings</source>
-        <translation>Anzeigeeinstellungen</translation>
-    </message>
-</context>
-<context>
-    <name>BrightnessPlugin</name>
-    <message>
-        <source>Brightness</source>
-        <translation>Helligkeit</translation>
     </message>
 </context>
 <context>
@@ -897,7 +804,7 @@ UnionTech Software Technology Co., Ltd. is committed to research and improve the
     </message>
     <message>
         <source>Camera is not enabled</source>
-        <translation type="unfinished"/>
+        <translation>Kamera nicht angeschaltet</translation>
     </message>
 </context>
 <context>
@@ -1028,23 +935,23 @@ UnionTech Software Technology Co., Ltd. is committed to research and improve the
     <name>CommonInfo</name>
     <message>
         <source>Boot Menu</source>
-        <translation type="unfinished"/>
+        <translation>Systemstartmenü</translation>
     </message>
     <message>
         <source>Manage your boot menu</source>
-        <translation type="unfinished"/>
+        <translation>Verwalten Sie Ihr Systemstartmenü</translation>
     </message>
     <message>
         <source>Developer Options</source>
-        <translation type="unfinished"/>
+        <translation>Entwickleroptionen</translation>
     </message>
     <message>
         <source>Developer root permission management</source>
-        <translation type="unfinished"/>
+        <translation>Entwickler-Root-Rechteverwaltung </translation>
     </message>
     <message>
         <source>Developer debugging options</source>
-        <translation type="unfinished"/>
+        <translation>Entwickler-Debugging-Optionen</translation>
     </message>
 </context>
 <context>
@@ -1179,6 +1086,11 @@ UnionTech Software Technology Co., Ltd. is committed to research and improve the
         <source>Full name cannot contain colons</source>
         <translation>Voll-Namen dürfen keine Punkte enthalten</translation>
     </message>
+
+    <message>
+        <source>Set Up Security Questions for Password Reset</source>
+        <translation>Sicherheitsfragen zum Passwort-Zurücksetzen einrichten</translation>
+    </message>
 </context>
 <context>
     <name>CustomAvatarCropper</name>
@@ -1283,11 +1195,11 @@ UnionTech Software Technology Co., Ltd. is committed to research and improve the
     </message>
     <message>
         <source>Language and region</source>
-        <translation type="unfinished"/>
+        <translation>Sprache und Region</translation>
     </message>
     <message>
         <source>System language, regional formats</source>
-        <translation type="unfinished"/>
+        <translation>Systemsprache und Regionalformate</translation>
     </message>
 </context>
 <context>
@@ -1458,11 +1370,11 @@ UnionTech Software Technology Co., Ltd. is committed to research and improve the
     </message>
     <message>
         <source>Reset your local password via %1 ID in case you forget it.</source>
-        <translation type="unfinished"/>
+        <translation>Lokales Passwort über %1-ID zurücksetzen, für den Fall, dass Sie es vergessen.</translation>
     </message>
     <message>
         <source>To use the above features, please go to Control Center - Accounts and turn on the corresponding options.</source>
-        <translation type="unfinished"/>
+        <translation>Um obige Möglichkeiten nutzen zu können, rufen Sie bitte Kontrollzentrum – Konten auf und schalten die entsprechenden Möglichkeiten dazu.</translation>
     </message>
 </context>
 <context>
@@ -1485,7 +1397,8 @@ UnionTech Software Technology Co., Ltd. is committed to research and improve the
     <message>
         <source>Manage your %1 ID and sync your personal data across devices.
 Sign in to %1 ID to get personalized features and services of Browser, App Store, and more.</source>
-        <translation type="unfinished"/>
+        <translation>Verwalten Sie ihre %1-ID und synchronisieren Sie ihre persönlichen Daten geräteübergreifend.
+Melden Sie sich bei %1-ID an, um personalisierte Eigenschaften und Dienste für Browser, AppStore, u.a. zu erhalten.</translation>
     </message>
     <message>
         <source>Sign In to %1 ID</source>
@@ -1516,7 +1429,7 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
     <message>
         <source>Are you sure you want to clear your system settings and personal data saved in the cloud?</source>
-        <translation type="unfinished"/>
+        <translation>Sind Sie sicher, dass Sie die in der Cloud gespeicherten Systemeinstellungen und persönlichen Daten löschen möchten?</translation>
     </message>
     <message>
         <source>Once the data is cleared, it cannot be recovered!</source>
@@ -1608,7 +1521,7 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
     <message>
         <source>Subject to your local laws and regulations, it is currently unavailable in your region.</source>
-        <translation type="unfinished"/>
+        <translation>Aufgrund ihrer örtlichen Gesetze und Beschränkungen ist es in ihrer Region nicht verfügbar.</translation>
     </message>
 </context>
 <context>
@@ -1688,7 +1601,7 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
     <message>
         <source>After entering the developer mode, you can obtain root permissions, but it may also damage the system integrity, so please use it with caution.</source>
-        <translation type="unfinished"/>
+        <translation>Nach dem Betreten des Entwickler-Modus&apos; erhalten Sie Root-Zugriffsrechte, aber das kann die Systemintegrität beschädigen, daher bitt mit Vorsicht handeln.</translation>
     </message>
     <message>
         <source>Allowed</source>
@@ -1724,7 +1637,7 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
     <message>
         <source>Please sign in to your UOS ID first and continue</source>
-        <translation type="unfinished"/>
+        <translation>Bitte melden Sie sich zuerst mit Ihrer UOS-ID an und fahren Sie fort</translation>
     </message>
     <message>
         <source>1.Export PC Info</source>
@@ -1744,11 +1657,11 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
     <message>
         <source>System logging level</source>
-        <translation type="unfinished"/>
+        <translation>Ebene der Systemprotokollierung</translation>
     </message>
     <message>
         <source>Changing the options results in more detailed logging that may degrade system performance and/or take up more storage space.</source>
-        <translation type="unfinished"/>
+        <translation>Ein Ändern der Optionen bewirkt eine detailliertere Protokollierung und kann ihr System verlangsamen und/oder den Speicerbedarf erhöhen.</translation>
     </message>
     <message>
         <source>Off</source>
@@ -1760,15 +1673,15 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
     <message>
         <source>Changing the option may take up to a minute to process, after receiving a successful setting prompt, please reboot the device to take effect.</source>
-        <translation type="unfinished"/>
+        <translation>Das Einrichten der Änderung der Option kann bis zu einer Minute dauern, nach der Meldung des Erfolgs starten Sie bitte ihren Rechner neu, damit die Änderungen wirksam werden.</translation>
     </message>
     <message>
         <source>To install and run unsigned apps, please go to &lt;a style=&apos;text-decoration: none;&apos; href=&apos;Security Center&apos;&gt; Security Center &lt;/a&gt; to change the settings.</source>
-        <translation type="unfinished"/>
+        <translation>Um unsignierte Apps installieren und starten zu können, rufen Sie bitte das  &lt;a style=&apos;text-decoration: none;&apos; href=&apos;Security Center&apos;&gt; Sicherheits-Center &lt;/a&gt; auf, um die Einstellungen dementsprechend ändern zu können.</translation>
     </message>
     <message>
         <source>To install and run unsigned apps, please go to Security Center to change the settings.</source>
-        <translation type="unfinished"/>
+        <translation>Um unsignierte Apps installieren und starten zu können, rufen Sie bitte das Sicherheits-Center auf, um die Einstellungen dementsprechend ändern zu können.</translation>
     </message>
     <message>
         <source>You have entered developer mode</source>
@@ -1792,18 +1705,11 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
     <message>
         <source>Disabling protection unlocks system directories，This action carries a high risk of system damage.</source>
-        <translation type="unfinished"/>
+        <translation>Ein Aufheben des Schutzes entsperrt die System-Verzeichnisse, das birgt ein hohes Risiko für Systemschäden.</translation>
     </message>
     <message>
         <source>Enable protection to lock system directories and ensure optimal stability.</source>
-        <translation type="unfinished"/>
-    </message>
-</context>
-<context>
-    <name>DeviceControlWidget</name>
-    <message>
-        <source>Other Devices</source>
-        <translation>Andere Geräte</translation>
+        <translation>Schutz einrichten, um Systemverzeichnisse zu sperren und hohe Stabilität zu gewährleisten.</translation>
     </message>
 </context>
 <context>
@@ -2032,7 +1938,7 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
     <message>
         <source>Drag the display layout first to form a rectangle. If a rectangular layout is not possible, set all displays to the same resolution first.</source>
-        <translation type="unfinished"/>
+        <translation>Ziehen Sie zunächst ein Anzeige-Layout als Rechteck auf. Falls kein Rechteck-Laout möglich ist, stellen Sie zuerst alle Anzeigen auf die gleiche Auflösung ein.</translation>
     </message>
 </context>
 <context>
@@ -2146,112 +2052,18 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
     <message>
         <source>App icons are always grouped on the taskbar in Fashion Mode.</source>
-        <translation type="unfinished"/>
+        <translation>App-Symbole sind im Design-Modus immer in Gruppen im Dock angeordnet.</translation>
     </message>
     <message>
         <source>Fashion Mode</source>
-        <translation type="unfinished"/>
+        <translation>Design-Modus</translation>
     </message>
 </context>
 <context>
     <name>DomainPasswordErrorDialog</name>
     <message>
         <source>Confirm</source>
-        <translation type="unfinished"/>
-    </message>
-</context>
-<context>
-    <name>EyeComfortModeItem</name>
-    <message>
-        <source>Eye Comfort</source>
-        <translation>Augenkomfort</translation>
-    </message>
-    <message>
-        <source>Display settings</source>
-        <translation>Anzeigeeinstellungen</translation>
-    </message>
-    <message>
-        <source>Eye comfort</source>
-        <translation>Augenkomfort</translation>
-    </message>
-    <message>
-        <source>Theme</source>
-        <translation>Thema</translation>
-    </message>
-    <message>
-        <source>On</source>
-        <translation>Ein</translation>
-    </message>
-    <message>
-        <source>Off</source>
-        <translation>Aus</translation>
-    </message>
-    <message>
-        <source>Light</source>
-        <translation>Hell</translation>
-    </message>
-    <message>
-        <source>Dark</source>
-        <translation>Dunkel</translation>
-    </message>
-    <message>
-        <source>Auto</source>
-        <translation>Automatisch</translation>
-    </message>
-    <message>
-        <source>Disable eye comfort</source>
-        <translation>Augenkomfort deaktivieren</translation>
-    </message>
-    <message>
-        <source>Enable eye comfort</source>
-        <translation>Augenkomfort aktivieren</translation>
-    </message>
-    <message>
-        <source>Display Settings</source>
-        <translation>Anzeigeeinstellungen</translation>
-    </message>
-    <message>
-        <source>Eye comfort enabled</source>
-        <translation>Augenkomfort aktiviert</translation>
-    </message>
-    <message>
-        <source>Eye comfort disabled</source>
-        <translation>Augenkomfort deaktiviert</translation>
-    </message>
-    <message>
-        <source>Theme: Light</source>
-        <translation>Thema: Hell</translation>
-    </message>
-    <message>
-        <source>Theme: Dark</source>
-        <translation>Thema: Dunkel</translation>
-    </message>
-    <message>
-        <source>Theme: Auto</source>
-        <translation>Thema: Automatisch</translation>
-    </message>
-    <message>
-        <source>Visual effect</source>
-        <translation>Visueller Effekt</translation>
-    </message>
-</context>
-<context>
-    <name>EyeComfortmodeApplet</name>
-    <message>
-        <source>Light</source>
-        <translation>Hell</translation>
-    </message>
-    <message>
-        <source>Dark</source>
-        <translation>Dunkel</translation>
-    </message>
-    <message>
-        <source>Auto</source>
-        <translation>Automatisch</translation>
-    </message>
-    <message>
-        <source>Theme</source>
-        <translation>Thema</translation>
+        <translation>Bestätigen</translation>
     </message>
 </context>
 <context>
@@ -2376,26 +2188,26 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
     <message>
         <source>Device idle power saving</source>
-        <translation type="unfinished"/>
+        <translation>Energiesparen im Leerlauf</translation>
     </message>
     <message>
-        <source>Reduce the power consumption of idle USB, PCIe and SATA storage devices when using battery to extend battery life. May affect device response speed or stability.</source>
-        <translation type="unfinished"/>
+        <source>Reduce power consumption of some idle USB, PCIe, and SATA storage devices when running on battery to extend battery life. May affect device responsiveness or stability.</source>
+        <translation>Energieverbrauch im Akkubetrieb verringern durch ruhende USB-, PCIe-, und SATA-Speicher-Geräte. Das kann Geräte-Antwortszeiten verlängern oder auch deren Stabilität beeinträchtigen. </translation>
     </message>
 </context>
 <context>
     <name>GroupObject</name>
     <message>
         <source>System</source>
-        <translation type="unfinished"/>
+        <translation>System</translation>
     </message>
     <message>
         <source>Common settings</source>
-        <translation type="unfinished"/>
+        <translation>Allgemeine Einstellungen</translation>
     </message>
     <message>
         <source>Bluetooth and Devices</source>
-        <translation type="unfinished"/>
+        <translation>Bluetooth und Geräte</translation>
     </message>
 </context>
 <context>
@@ -2497,11 +2309,11 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
     <message>
         <source>Operating system and applications may provide you with local content based on your country and region</source>
-        <translation type="unfinished"/>
+        <translation>Betriebssystem und Programme zeigen ihnen möglicherweise standortbezogene Inhalte</translation>
     </message>
     <message>
         <source>Operating system and applications may set date and time formats based on regional formats</source>
-        <translation type="unfinished"/>
+        <translation>Betriebssystem und Programme stellen möglicherweise Zeit und Datum aufgrund ihres Standortes ein.</translation>
     </message>
     <message>
         <source>Regional format</source>
@@ -2557,12 +2369,25 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
         <source>Reset password</source>
         <translation>Passwort zurücksetzen</translation>
     </message>
+
+    <message>
+        <source>Password Reset Settings</source>
+        <translation>Einstellungen zum Zurücksetzen des Passwortes</translation>
+    </message>
+    <message>
+        <source>For logging in when you forget your password</source>
+        <translation>Zum Einloggen, wenn Sie das Passwort vergessen haben</translation>
+    </message>
+    <message>
+        <source>Settings</source>
+        <translation>Einstellungen</translation>
+    </message>
 </context>
 <context>
     <name>LogoModule</name>
     <message>
         <source>Copyright© 2011-%1 Deepin Technology</source>
-        <translation type="unfinished"/>
+        <translation>Copyright© 2011-%1 Deepin Technology</translation>
     </message>
     <message>
         <source>Copyright© 2019-%1 UnionTech Software Technology Co., LTD</source>
@@ -2595,17 +2420,11 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
         <source>Input Device</source>
         <translation>Eingabegerät</translation>
     </message>
-</context>
-<context>
-    <name>MonitorItemWidget</name>
     <message>
-        <source>Connecting</source>
-        <translation>Wird verbunden</translation>
+        <source>Intelligent Noise Reduction</source>
+        <translation>Intelligente Rauschen-Entfernung</translation>
     </message>
-    <message>
-        <source>Cancel</source>
-        <translation>Abbrechen</translation>
-    </message>
+
 </context>
 <context>
     <name>Mouse</name>
@@ -2681,7 +2500,7 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
     <message>
         <source>Some apps require logout or system restart to take effect</source>
-        <translation>Manche Programme benötigen für die Änderungen ein Ausloggen oder System-Neustart</translation>
+        <translation>Manche Programme benötigen ein Ausloggen oder System-Neustart, damit die Änderungen wirksam werden</translation>
     </message>
 </context>
 <context>
@@ -3013,13 +2832,6 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
 </context>
 <context>
-    <name>PluginItemWidget</name>
-    <message>
-        <source>Disconnect</source>
-        <translation type="unfinished"/>
-    </message>
-</context>
-<context>
     <name>Power</name>
     <message>
         <source>Power saving settings, screen and suspend</source>
@@ -3308,6 +3120,70 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
         <comment>Language and region name, e.g. Chinese (China)</comment>
         <translation>%1 (%2)</translation>
     </message>
+    <message>
+        <source>What is the name of the city where you were born?</source>
+        <translation>Wie heißt die Stadt, in der Sie geboren wurden?</translation>
+    </message>
+    <message>
+        <source>What is the name of your alma mater?</source>
+        <translation>Wie heißt ihre Alma Mater?</translation>
+    </message>
+    <message>
+        <source>Who is the person you love the most?</source>
+        <translation>Wer ist die Person, die Sie am meisten lieben?</translation>
+    </message>
+    <message>
+        <source>What is your favorite animal?</source>
+        <translation>Welches ist ihr Lieblingstier</translation>
+    </message>
+    <message>
+        <source>What is your favorite music?</source>
+        <translation>Welches ist ihr Lieblings-Musikstück</translation>
+    </message>
+    <message>
+        <source>What is your nickname?</source>
+        <translation>Wie lautet ihr Spitzname?</translation>
+    </message>
+    <message>
+        <source>Reset Password</source>
+        <translation>Passwort zurücksetzen</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Abbrechen</translation>
+    </message>
+    <message>
+        <source>Confirm</source>
+        <translation>Bestätigen</translation>
+    </message>
+    <message>
+        <source>Answer %1 (Required)</source>
+        <translation>Antwort %1 (erforderlich)</translation>
+    </message>
+    <message>
+        <source>Content cannot be empty</source>
+        <translation>Inhalt darf nicht leer sein</translation>
+    </message>
+    <message>
+        <source>Remaining attempts: %1</source>
+        <translation>Verbleibende Versuche: %1</translation>
+    </message>
+    <message>
+        <source>Too many failed attempts. Please try again later.</source>
+        <translation>Zu viele Fehlversuche. Bitte später erneut versuchen.</translation>
+    </message>
+    <message>
+        <source>Too many failed attempts. Please try again in %1 minutes.</source>
+        <translation>Zu viele Fehlversuche. Bitte in %1 Minuten erneut versuchen.</translation>
+    </message>
+    <message>
+        <source>One or more answers are incorrect. You can try %1 more times.</source>
+        <translation>Mindestens eine Antwort ist falsch. Sie haben %1 weitere Versuche.</translation>
+    </message>
+    <message>
+        <source>It cannot be empty</source>
+        <translation>Es darf nicht leer sein</translation>
+    </message>
 </context>
 <context>
     <name>RegionFormatDialog</name>
@@ -3527,7 +3403,7 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
     <message>
         <source>The name cannot exceed 128 characters.</source>
-        <translation type="unfinished"/>
+        <translation>Der Name darf nicht mehr als 128 Zeichen haben.</translation>
     </message>
     <message>
         <source>Change custom shortcut</source>
@@ -3551,15 +3427,15 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
     <message>
         <source>Failed to start shortcut capture. Please try again.</source>
-        <translation type="unfinished"/>
+        <translation>Tastenkürzel-Erfassung fehlgeschlagen. Bitte erneut probieren.</translation>
     </message>
     <message>
         <source>Shortcut input timed out. Try again.</source>
-        <translation type="unfinished"/>
+        <translation>Tastenkürzeleingabephase abgelaufen. Bitte erneut versuchen</translation>
     </message>
     <message>
         <source>Invalid keyboard shortcut. Set a new one.</source>
-        <translation type="unfinished"/>
+        <translation>Ungültiges Tastenkürzel. Wählen Sie ein anderes.</translation>
     </message>
     <message>
         <source>Failed to save the shortcut. Please try again.</source>
@@ -3618,15 +3494,15 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
     <message>
         <source>Failed to start shortcut capture. Please try again.</source>
-        <translation type="unfinished"/>
+        <translation>Tastenkürzel-Erfassung fehlgeschlagen. Bitte erneut probieren.</translation>
     </message>
     <message>
         <source>Shortcut input timed out. Try again.</source>
-        <translation type="unfinished"/>
+        <translation>Tastenkürzeleingabephase abgelaufen. Bitte erneut versuchen</translation>
     </message>
     <message>
         <source>Invalid keyboard shortcut. Set a new one.</source>
-        <translation type="unfinished"/>
+        <translation>Ungültiges Tastenkürzel. Wählen Sie ein anderes.</translation>
     </message>
     <message>
         <source>Failed to save the shortcut. Please try again.</source>
@@ -3641,22 +3517,7 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
     <message>
         <source>Output, input, sound effects, devices</source>
-        <translation>Ausgabe, Eingabe, Klangeffekte, Geräte</translation>
-    </message>
-</context>
-<context>
-    <name>SoundApplet</name>
-    <message>
-        <source>Volume</source>
-        <translation>Lautstärke</translation>
-    </message>
-    <message>
-        <source>Output</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <source>Sound settings</source>
-        <translation>Toneinstellungen</translation>
+        <translation>Ausgabe, Eingabe, Systemtöne, Geräte</translation>
     </message>
 </context>
 <context>
@@ -3678,7 +3539,7 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     <name>SoundEffectsPage</name>
     <message>
         <source>Sound Effects</source>
-        <translation>Toneffekte</translation>
+        <translation>Systemtöne</translation>
     </message>
 </context>
 <context>
@@ -3689,11 +3550,11 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
     <message>
         <source>Sound Effects</source>
-        <translation>Toneffekte</translation>
+        <translation>Systemtöne</translation>
     </message>
     <message>
         <source>Enable/disable sound effects</source>
-        <translation>Toneffekte aktivieren</translation>
+        <translation>Systemtöne aktivieren</translation>
     </message>
     <message>
         <source>Enable/disable audio devices</source>
@@ -3764,33 +3625,14 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
 </context>
 <context>
-    <name>SoundPlugin</name>
+    <name>SoundWorker</name>
     <message>
-        <source>Sound</source>
-        <translation>Ton</translation>
-    </message>
-</context>
-<context>
-    <name>SoundView</name>
-    <message>
-        <source>Unmute</source>
-        <translation>Stummschalten aufheben</translation>
+        <source>Failed to enable intelligent noise reduction. Try again later.</source>
+        <translation>Intelligente Rauschen-Entfernung konnte nicht dazugeschaltet werden, bitte später erneut versuchen.</translation>
     </message>
     <message>
-        <source>Mute</source>
-        <translation>Stummschalten</translation>
-    </message>
-    <message>
-        <source>Sound settings</source>
-        <translation>Toneinstellungen</translation>
-    </message>
-    <message>
-        <source>No output devices</source>
-        <translation>Keine Ausgabegeräte</translation>
-    </message>
-    <message>
-        <source>Volume %1</source>
-        <translation>Lautstärke %1</translation>
+        <source>Failed to disable intelligent noise reduction. Try again later.</source>
+        <translation>Intelligente Rauschen-Entfernung konnte nicht abgeschaltet werden, bitte später erneut versuchen.</translation>
     </message>
 </context>
 <context>
@@ -3883,43 +3725,43 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
     <message>
         <source>About This PC</source>
-        <translation type="unfinished"/>
+        <translation>Über diesen PC</translation>
     </message>
     <message>
         <source>System version, device information</source>
-        <translation type="unfinished"/>
+        <translation>Systemversion, Geräteinformationen</translation>
     </message>
     <message>
         <source>Open Source Software Notice</source>
-        <translation type="unfinished"/>
+        <translation>Hinweis zu Open-Source-Software</translation>
     </message>
     <message>
         <source>View the notice of open source software</source>
-        <translation type="unfinished"/>
+        <translation>Hinweise zu Open Source Software ansehen</translation>
     </message>
     <message>
         <source>User Experience Program</source>
-        <translation type="unfinished"/>
+        <translation>Benutzererfahrungsprogramm</translation>
     </message>
     <message>
         <source>Join the user experience program to help improve the product</source>
-        <translation type="unfinished"/>
+        <translation>Hilf uns das Produkt zu verbessern, indem Du dem Nutzererfahrungsprogramm beitrittst</translation>
     </message>
     <message>
         <source>End User License Agreement</source>
-        <translation type="unfinished"/>
+        <translation>Endbenutzer-Lizenzvertrag</translation>
     </message>
     <message>
         <source>View the end  user license agreement</source>
-        <translation type="unfinished"/>
+        <translation>Endbenutzer-Lizenzvertrag einsehen</translation>
     </message>
     <message>
         <source>Privacy Policy</source>
-        <translation type="unfinished"/>
+        <translation>Datenschutzerklärung</translation>
     </message>
     <message>
         <source>View information about privacy policy</source>
-        <translation type="unfinished"/>
+        <translation>Datenschutzerklärung einsehen</translation>
     </message>
 </context>
 <context>
@@ -3969,7 +3811,7 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
     <message>
         <source>Show seconds in the dock clock</source>
-        <translation type="unfinished"/>
+        <translation>Sekunden in der Dock-Uhr anzeigen</translation>
     </message>
     <message>
         <source>system time zone</source>
@@ -4049,7 +3891,7 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
     <message>
         <source>Set up here when connecting the touch screen</source>
-        <translation type="unfinished"/>
+        <translation>Hier einstellen, wenn Sie den Touch-Screen verbinden</translation>
     </message>
 </context>
 <context>
@@ -4088,7 +3930,7 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
     <message>
         <source>Edge Touch Gestures</source>
-        <translation type="unfinished"/>
+        <translation>Touch-Ecken-Gesten</translation>
     </message>
     <message>
         <source>Three-finger gestures</source>
@@ -4401,6 +4243,14 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
         <translation>Nur geeignet für Titelleisten von Anwendungsfenstern, die vom Fenstermanager gezeichnet werden.</translation>
     </message>
     <message>
+        <source>Show application menu in the title bar</source>
+        <translation>Programm-Menü in der Titelzeile anzeigen</translation>
+    </message>
+    <message>
+        <source>Only suitable for application window title bars drawn by the window manager. Restart the application for changes to take effect.</source>
+        <translation>Nur geeignet für Titelleisten von Anwendungsfenstern, die vom Fenstermanager gezeichnet werden. Programm erneut starten, damit die Änderungen wirksam werden.</translation>
+    </message>
+    <message>
         <source>Extremely small</source>
         <translation>Sehr klein</translation>
     </message>
@@ -4607,7 +4457,7 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
     <message>
         <source>Please confirm the shortcut conflict again.</source>
-        <translation type="unfinished"/>
+        <translation>Bitte bestätigen sie den Tastenkürzel-Konflikt erneut.</translation>
     </message>
 </context>
 <context>
@@ -4704,83 +4554,217 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
 </context>
 <context>
-    <name>dde::wirelesscasting::StatePanel</name>
+    <name>SecurityQuestionVerificationDialog</name>
     <message>
-        <source>No available casting wireless monitors found</source>
-        <translation type="unfinished"/>
+        <source>Remaining attempts: %1</source>
+        <translation>Verbleibende Versuche: %1</translation>
     </message>
     <message>
-        <source>Disconnect</source>
-        <translation>Trennen</translation>
+        <source>Too many failed attempts. Please try again in %1 minutes.</source>
+        <translation>Zu viele Fehlversuche. Bitte in %1 Minuten erneut versuchen.</translation>
     </message>
     <message>
-        <source>Successfully cast the screen to %1</source>
-        <translation type="unfinished"/>
+        <source>Content cannot be empty</source>
+        <translation>Inhalt darf nicht leer sein</translation>
     </message>
     <message>
-        <source>The wireless card doesn&apos;t support this feature, and cannot cast the screen to a wireless monitor</source>
-        <translation type="unfinished"/>
+        <source>Reset Password</source>
+        <translation>Passwort zurücksetzen</translation>
     </message>
     <message>
-        <source>You need to enable wireless network to cast the screen to a wireless monitor</source>
-        <translation>Sie müssen das Drahtlosnetzwerk aktivieren, um den Bildschirm an einen drahtlosen Monitor zu übertragen</translation>
-    </message>
-</context>
-<context>
-    <name>dde::wirelesscasting::WirelessCastingApplet</name>
-    <message>
-        <source>Wireless Casting</source>
-        <translation type="unfinished"/>
+        <source>Please answer the following security questions to reset your password</source>
+        <translation>Bitte beantworten Sie folgende Sicherheitsfragen um ihr Passwort zurücksetzen zu können</translation>
     </message>
     <message>
-        <source>Multiple Display options</source>
-        <translation type="unfinished"/>
+        <source>question%1</source>
+        <translation>Frage %1</translation>
     </message>
     <message>
-        <source>Display settings</source>
-        <translation>Anzeigeeinstellungen</translation>
+        <source>answer%1</source>
+        <translation>Antwort %1</translation>
     </message>
     <message>
-        <source>Duplicate</source>
-        <translation type="unfinished"/>
+        <source>Required</source>
+        <translation>Erforderlich</translation>
     </message>
     <message>
-        <source>Extend</source>
-        <translation type="unfinished"/>
+        <source>Too many failed attempts. Please try again later.</source>
+        <translation>Zu viele Fehlversuche. Bitte später erneut versuchen.</translation>
     </message>
     <message>
-        <source>Only on %1</source>
-        <translation type="unfinished"/>
-    </message>
-</context>
-<context>
-    <name>dde::wirelesscasting::WirelessCastingItem</name>
-    <message>
-        <source>Multiple services started</source>
-        <translation type="unfinished"/>
+        <source>One or more answers are incorrect. You can try %1 more times.</source>
+        <translation>Mindestens eine Antwort ist falsch. Sie haben %1 weitere Versuche.</translation>
     </message>
     <message>
-        <source>Connecting</source>
-        <translation>Wird verbunden</translation>
+        <source>Cancel</source>
+        <translation>Abbrechen</translation>
     </message>
     <message>
-        <source>Not connected</source>
-        <translation>Nicht verbunden</translation>
-    </message>
-    <message>
-        <source>Multiple Displays</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <source>Display settings</source>
-        <translation>Anzeigeeinstellungen</translation>
+        <source>Confirm</source>
+        <translation>Bestätigen</translation>
     </message>
 </context>
 <context>
-    <name>dde::wirelesscasting::WirelessCastingPlugin</name>
+    <name>PasswordResetDialog</name>
     <message>
-        <source>Multiple Displays</source>
-        <translation type="unfinished"/>
+        <source>Password cannot be empty</source>
+        <translation>Passwort darf nicht leer bleiben</translation>
+    </message>
+    <message>
+        <source>Passwords do not match</source>
+        <translation>Passwörter stimmen nicht überein</translation>
+    </message>
+    <message>
+        <source>The hint is visible to all users. Do not include the password here.</source>
+        <translation>Der Hinweis ist für alle Benutzer sichtbar. Geben Sie hier nicht das Passwort ein.</translation>
+    </message>
+    <message>
+        <source>Reset Password</source>
+        <translation>Passwort zurücksetzen</translation>
+    </message>
+    <message>
+        <source>Resetting the password will clear the data stored in the keyring.</source>
+        <translation>Durch das Zurücksetzen des Passworts werden die im Schlüsselbund gespeicherten Daten gelöscht.</translation>
+    </message>
+    <message>
+        <source>New password</source>
+        <translation>Neues Passwort</translation>
+    </message>
+    <message>
+        <source>Repeat Password</source>
+        <translation>Passwort wiederholen</translation>
+    </message>
+    <message>
+        <source>Password hint</source>
+        <translation>Passwort-Hinweis</translation>
+    </message>
+    <message>
+        <source>Failed to reset password, please try again.</source>
+        <translation>Passwort konnte nicht zurückgesetzt werden, bitte erneut versuchen.</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Abbrechen</translation>
+    </message>
+</context>
+<context>
+    <name>SecurityQuestionsLayout</name>
+    <message>
+        <source>What is the name of the city where you were born?</source>
+        <translation>Wie heißt die Stadt, in der Sie geboren wurden?</translation>
+    </message>
+    <message>
+        <source>What is the name of your alma mater?</source>
+        <translation>Wie heißt ihre Alma Mater?</translation>
+    </message>
+    <message>
+        <source>Who is the person you love the most?</source>
+        <translation>Wer ist die Person, die Sie am meisten lieben?</translation>
+    </message>
+    <message>
+        <source>What is your favorite animal?</source>
+        <translation>Welches ist ihr Lieblingstier</translation>
+    </message>
+    <message>
+        <source>What is your favorite music?</source>
+        <translation>Welches ist ihr Lieblings-Musikstück</translation>
+    </message>
+    <message>
+        <source>What is your nickname?</source>
+        <translation>Wie lautet ihr Spitzname?</translation>
+    </message>
+    <message>
+        <source>Please select question%1</source>
+        <translation>Bitte wählen Sie Fragen aus %1</translation>
+    </message>
+    <message>
+        <source>Please select a security question first</source>
+        <translation>Bitte wählen Sie zuerst eine Sicherheitsfrage aus</translation>
+    </message>
+    <message>
+        <source>This field is required</source>
+        <translation>Dieses Feld ist erforderlich</translation>
+    </message>
+    <message>
+        <source>question%1</source>
+        <translation>Frage %1</translation>
+    </message>
+    <message>
+        <source>answer%1</source>
+        <translation>Antwort %1</translation>
+    </message>
+    <message>
+        <source>Required</source>
+        <translation>Erforderlich</translation>
+    </message>
+    <message>
+        <source>Answer cannot exceed 30 characters</source>
+        <translation>Antwort darf höchstens 30 Zeichen haben</translation>
+    </message>
+</context>
+<context>
+    <name>SecurityQuestionsDialog</name>
+    <message>
+        <source>Password Reset Settings</source>
+        <translation>Einstellungen zum Zurücksetzen des Passwortes</translation>
+    </message>
+    <message>
+        <source>If you forget your password, you can reset it via the following security questions</source>
+        <translation>Falls Sie ihr Passwort vergessen, können Sie es mit folgenden Sicherheitsfragen zurücksetzen</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Abbrechen</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Speichern</translation>
+    </message>
+</context>
+<context>
+    <name>PasswordWidget</name>
+    <message>
+        <source>New Password</source>
+        <translation>Neues Passwort</translation>
+    </message>
+    <message>
+        <source>Repeat Password</source>
+        <translation>Passwort wiederholen</translation>
+    </message>
+    <message>
+        <source>Password Hint</source>
+        <translation>Passworthinweis</translation>
+    </message>
+    <message>
+        <source>Required</source>
+        <translation>Erforderlich</translation>
+    </message>
+    <message>
+        <source>Optional</source>
+        <translation>Optional</translation>
+    </message>
+    <message>
+        <source>Passwords do not match</source>
+        <translation>Passwörter stimmen nicht überein</translation>
+    </message>
+    <message>
+        <source>The hint is visible to all users. Do not include the password here.</source>
+        <translation>Der Hinweis ist für alle Benutzer sichtbar. Geben Sie hier nicht das Passwort ein.</translation>
+    </message>
+</context>
+<context>
+    <name>dcc::widgets::SecurityLevelItem</name>
+    <message>
+        <source>Weak</source>
+        <translation>Schwach</translation>
+    </message>
+    <message>
+        <source>Medium</source>
+        <translation>Mittel</translation>
+    </message>
+    <message>
+        <source>Strong</source>
+        <translation>Stark</translation>
     </message>
 </context>
 </TS>

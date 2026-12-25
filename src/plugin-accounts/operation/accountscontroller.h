@@ -12,6 +12,7 @@
 #include <QObject>
 #include <QSortFilterProxyModel>
 #include <QHash>
+#include <QSet>
 #include <QtQml/qqml.h>
 
 namespace dccV25 {
@@ -22,10 +23,13 @@ class AccountsController : public QObject
     Q_PROPERTY(QString currentUserName READ currentUserName NOTIFY currentUserNameChanged FINAL)
     Q_PROPERTY(QStringList userIdList READ userIdList NOTIFY userIdListChanged FINAL)
     Q_PROPERTY(QStringList onlineUserList READ onlineUserList NOTIFY onlineUserListChanged FINAL)
+    Q_PROPERTY(QStringList remoteUserIds READ remoteUserIds NOTIFY remoteUserIdsChanged FINAL)
     Q_PROPERTY(bool isQuickLoginVisible READ isQuickLoginVisible NOTIFY quickLoginVisibleChanged FINAL)
     Q_PROPERTY(bool loginSettingsEnabled READ loginSettingsEnabled NOTIFY loginSettingsEnabledChanged FINAL)
     Q_PROPERTY(bool domainUserModifyPasswordEnable READ domainUserModifyPasswordEnable NOTIFY domainUserModifyPasswordEnableChanged FINAL)
     Q_PROPERTY(bool hideUserlistForNonadmin READ hideUserlistForNonadmin NOTIFY hideUserlistForNonadminChanged FINAL)
+    Q_PROPERTY(QString securityQuestionsStatus READ securityQuestionsStatus NOTIFY securityQuestionsStatusChanged FINAL)
+    Q_PROPERTY(bool hasSecretKeyInterface READ hasSecretKeyInterface NOTIFY hasSecretKeyInterfaceChanged FINAL)
 public:
     explicit AccountsController(QObject *parent = nullptr);
     virtual ~AccountsController();
@@ -33,6 +37,7 @@ public:
     QString currentUserName() const;
     QStringList userIdList() const;
     QStringList onlineUserList() const;
+    QStringList remoteUserIds() const;
 
 public slots:
     QString currentUserId() const;
@@ -110,11 +115,22 @@ public slots:
     void deleteUserIcon(const QString &id, const QString &iconFile);
     void cleanupTempPreviewFiles(const QStringList &files);
 
+    // Security question password reset backend.
+    bool requestSecurityQuestionsAuth();
+    void cancelSecurityQuestions();
+    void setSecurityQuestions(const QString &id, const QVariantList &questions);
+    void asyncSecurityQuestionsCheck(const QString &id);
+    bool hasSecretKeyInterface() const;
+    QString encryptSecurityAnswer(const QString &answer);
+    // DConfig securityQuestions state: Enabled / Disabled / Hidden.
+    QString securityQuestionsStatus() const;
+
 signals:
     void currentUserNameChanged();
     void userIdListChanged();
     void userRemoved(const QString &userId);
     void onlineUserListChanged();
+    void remoteUserIdsChanged();
     void avatarChanged(const QString &userId, const QString &avatar);
     void customAvatarListChanged(const QString &userId);
     void userTypeChanged(const QString &userId, const int userType);
@@ -135,10 +151,19 @@ signals:
     void quickLoginVisibleChanged();
     void domainUserModifyPasswordEnableChanged();
     void hideUserlistForNonadminChanged();
+    void securityQuestionsAuthFinished(bool success, const QString &error);
+    void securityQuestionsSetFinished(const QString &error);
+    void securityQuestionsCheckReplied(const QString &userId, const QVariantList &questions);
+    void hasSecretKeyInterfaceChanged(bool available);
+    void securityQuestionsStatusChanged();
 protected:
     bool isSystemAdmin(const User *user) const;
     int adminCount() const;
     void checkPwdLimitLevel(int lvl);
+
+private:
+    QList<SecretQuestionItem> convertSecurityQuestions(const QVariantList &questions) const;
+
 private:
     AccountsWorker *m_worker = nullptr;
     UserModel      *m_model = nullptr;

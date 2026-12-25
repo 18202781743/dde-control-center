@@ -10,7 +10,8 @@ import org.deepin.dcc 1.0
 
 DccObject {
     id: root
-    property var screen: dccData.virtualScreens[0]
+    property var screenModel: (!dccData.isX11 && dccData.displayMode === "MERGE") ? dccData.screens : dccData.virtualScreens
+    property var screen: screenModel[0]
     property var activeDialogs: []
     property bool screensFormRect: dccData.screensFormRect
     property bool isExtendMode: dccData.displayMode === "EXTEND"
@@ -133,14 +134,11 @@ DccObject {
         }
         activeDialogs = validDialogs
     }
-    Connections {
-        target: dccData
-        function onVirtualScreensChanged() {
-            if (!dccData.virtualScreens.includes(screen)) {
-                screen = dccData.virtualScreens[0]
-            }
-            closeInvalidDialogs()
+    onScreenModelChanged: {
+        if (!root.screenModel.includes(screen)) {
+            screen = root.screenModel[0]
         }
+        closeInvalidDialogs()
     }
     DccTitleObject {
         name: "multipleDisplays"
@@ -226,6 +224,9 @@ DccObject {
                         onPositionChanged: monitorRepeater.positionChangedItem(this)
                         onReleased: monitorRepeater.releasedItem(this)
                         onUpdatePosition: {
+                            if (dccData.switching) {
+                                return
+                            }
                             x = screen.x * scale + translationX
                             y = screen.y * scale + translationY
                             width = screen.width * scale
@@ -272,6 +273,9 @@ DccObject {
                         monitorControl.effective = true
                     }
                     function adjustAll() {
+                        if (dccData.switching) {
+                            return
+                        }
                         if (monitorRepeater.count === 0 || monitorsGround.scale === 0 || monitorsGround.width === 0 || monitorsGround.height === 0) {
                             return
                         }
@@ -323,8 +327,8 @@ DccObject {
                             item.height = item.height / monitorsGround.scale * gScale
                         }
                         monitorsGround.scale = gScale
-                        monitorsGround.translationX = tX
-                        monitorsGround.translationY = tY
+                        monitorsGround.translationX = tX - gx * gScale
+                        monitorsGround.translationY = tY - gy * gScale
                     }
                 }
             }
@@ -552,7 +556,7 @@ DccObject {
         name: "screenTab"
         parentName: "display"
         weight: 50
-        visible: dccData.virtualScreens.length > 1
+        visible: root.screenModel.length > 1
         pageType: DccObject.Item
         Component {
             id: timeoutDialog
@@ -591,7 +595,7 @@ DccObject {
         }
 
         page: ScreenTab {
-            model: dccData.virtualScreens
+            model: root.screenModel
             screen: root.screen
             onScreenClicked: function (screen) {
                 if (screen && screen !== root.screen) {
@@ -759,9 +763,7 @@ DccObject {
                         return
                     }
                     screen.currentResolution = currentValue
-                    if (dccData.isX11) {
-                        dialogDelayTimer.showDelayed(this, getControlCenterScreen())
-                    }
+                    dialogDelayTimer.showDelayed(this, getControlCenterScreen())
                 }
             }
         }
@@ -847,9 +849,7 @@ DccObject {
                         return
                     }
                     screen.currentFillMode = currentValue
-                    if (dccData.isX11) {
-                        dialogDelayTimer.showDelayed(this, getControlCenterScreen())
-                    }
+                    dialogDelayTimer.showDelayed(this, getControlCenterScreen())
                 }
             }
         }
@@ -882,9 +882,7 @@ DccObject {
                         return
                     }
                     screen.currentRate = currentValue
-                    if (dccData.isX11) {
-                        dialogDelayTimer.showDelayed(this, getControlCenterScreen())
-                    }
+                    dialogDelayTimer.showDelayed(this, getControlCenterScreen())
                 }
             }
         }
@@ -928,9 +926,7 @@ DccObject {
                 onActivated: {
                     if (screen.rotate !== currentValue) {
                         screen.rotate = currentValue
-                        if (dccData.isX11) {
-                            dialogDelayTimer.showDelayed(this, getControlCenterScreen())
-                        }
+                        dialogDelayTimer.showDelayed(this, getControlCenterScreen())
                     }
                 }
             }
@@ -942,7 +938,7 @@ DccObject {
             displayName: qsTr("Scaling") //"缩放"
             description: screen.maxScale >= 1.25 ? "" : qsTr("The monitor only supports 100% display scaling")
             weight: 60
-            visible: !dccData.isX11 || dccData.virtualScreens.length === 1
+            visible: !dccData.isX11 || root.screenModel.length === 1
             pageType: DccObject.Editor
             page: ComboBox {
                 Accessible.id: "DisplayMain_ComboBox_4"
@@ -973,7 +969,7 @@ DccObject {
         displayName: qsTr("Scaling") //"缩放"
         description: dccData.maxGlobalScale >= 1.25 ? "" : qsTr("The monitor only supports 100% display scaling")
         weight: 80
-        visible: dccData.isX11 && dccData.virtualScreens.length > 1
+        visible: dccData.isX11 && root.screenModel.length > 1
         backgroundType: DccObject.Normal
         pageType: DccObject.Editor
         onParentItemChanged: item => { if (item) item.topInset = 6 }
